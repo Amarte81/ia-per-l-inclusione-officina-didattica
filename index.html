@@ -512,6 +512,92 @@
   }
   .warn-note { font-size: 11.5px; color: var(--red); font-weight: 600; margin-top: 4px; }
 
+  /* Sezioni introduttive spostate da N0 (Slide 2 e Slide 3) */
+  .intro-slides {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  details.intro-slide {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-left: 5px solid var(--green);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+  }
+  details.intro-slide summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    user-select: none;
+    font-size: 15.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  details.intro-slide summary::-webkit-details-marker { display: none; }
+  details.intro-slide summary:hover { background: #f8fafc; }
+  .intro-sum-left {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .intro-caret {
+    font-size: 12px;
+    color: var(--muted);
+    transition: transform 0.15s ease;
+  }
+  details.intro-slide[open] .intro-caret { transform: rotate(180deg); }
+  .intro-body {
+    padding: 4px 16px 16px;
+    border-top: 1px solid #eef0f3;
+  }
+  .intro-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 12px;
+  }
+  @media (max-width: 820px) {
+    .intro-two-col { grid-template-columns: 1fr; }
+  }
+  .intro-card {
+    background: #fafbfc;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .intro-card.accent {
+    background: var(--green-bg);
+    border-color: #a8dab5;
+  }
+  .intro-card h2 {
+    margin: 0 0 10px;
+    font-size: 15.5px;
+    color: var(--green);
+  }
+  .intro-card ul {
+    margin: 0;
+    padding-left: 20px;
+  }
+  .intro-card li {
+    font-size: 13.8px;
+    margin-bottom: 7px;
+    max-width: 58ch;
+  }
+  .intro-card code {
+    background: #eef2f6;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.92em;
+  }
+
   footer {
     max-width: 1180px;
     margin: 24px auto 36px;
@@ -563,6 +649,72 @@
 </div>
 
 <main>
+  <section class="intro-slides" aria-label="Accoglienza e orientamento sul Grafo">
+    <details class="intro-slide">
+      <summary>
+        <span class="intro-sum-left">
+          <span class="pill mandatory">Accoglienza · 10 min</span>
+          <span>Conosciamoci e formiamo coppie o gruppi affini</span>
+        </span>
+        <span class="intro-caret">▼</span>
+      </summary>
+      <div class="intro-body">
+        <div class="intro-two-col">
+          <div class="intro-card accent">
+            <h2>👋 Chi tiene il corso e chi sei tu</h2>
+            <ul>
+              <li><strong>Formatore:</strong> <strong>Prof. Marco R. Cristaldi</strong> — officina pratica al fianco dei docenti di sostegno.</li>
+              <li><strong>Giro lampo (1 minuto a testa):</strong> presentati al gruppo rispondendo a 3 punti:</li>
+              <li><strong>1.</strong> Il tuo nome e le <strong>classi</strong> in cui lavori (1ª, 2ª o 3ª media).</li>
+              <li><strong>2.</strong> Il tuo <strong>bisogno prioritario</strong> (es. testi facili, PEI, verifiche, Esame, studio a casa).</li>
+              <li><strong>3.</strong> Il tuo <strong>livello di partenza</strong> con l'IA (primo accesso, base o abituale).</li>
+            </ul>
+          </div>
+          <div class="intro-card">
+            <h2>🤝 Coppie o piccoli gruppi (2–3 docenti)</h2>
+            <ul>
+              <li><strong>Criterio principale:</strong> scegli colleghi con <strong>esigenze didattiche simili</strong> (es. Esame 3ª media, disabilità cognitiva, autismo/strutturazione, italiano L2).</li>
+              <li><strong>Criterio BYOD:</strong> assicuratevi almeno <strong>1 PC e 1 smartphone</strong> per tavolo.</li>
+              <li><strong>Vantaggio pratico:</strong> condividete lo stesso caso-studio, confrontate i prompt e portate in classe il doppio dei materiali pronti.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <details class="intro-slide">
+      <summary>
+        <span class="intro-sum-left">
+          <span class="pill mandatory">Orientamento · 5 min</span>
+          <span>Una sperimentazione su misura: il Grafo dinamico del corso</span>
+        </span>
+        <span class="intro-caret">▼</span>
+      </summary>
+      <div class="intro-body">
+        <div class="intro-two-col">
+          <div class="intro-card accent">
+            <h2>🧪 Perché personalizziamo l'intero percorso</h2>
+            <ul>
+              <li>Questo corso è una <strong>sperimentazione didattica</strong> resa possibile dal nostro <strong>gruppo ridotto</strong>.</li>
+              <li>Costruiamo e adattiamo <strong>dinamicamente l'intero percorso</strong> dentro il <strong>Grafo del Corso</strong>.</li>
+              <li>Le parti nate prima come "extra" oggi fanno parte del corso, integrate nei rami e nei bivi del grafo.</li>
+              <li>Seguiamo la <strong>regola 25/75</strong>: poca teoria (25%) e tanta officina pratica (75%) sul tuo caso reale.</li>
+            </ul>
+          </div>
+          <div class="intro-card">
+            <h2>🗺️ Come funziona (e il vantaggio del materiale extra)</h2>
+            <ul>
+              <li><strong>Base comune:</strong> privacy (<code>N0</code>), glossario (<code>N0b</code>), prompt (<code>N1</code>) e autonomia a casa (<code>N5</code>).</li>
+              <li><strong>Scelta dinamica:</strong> votiamo insieme i rami del grafo (PEI, materiali, prove scritte o orali, tutor o uso etico, agenti IA).</li>
+              <li><strong>Materiale extra sempre pronto:</strong> tutti i nodi del grafo hanno già slide e dispense complete.</li>
+              <li>Chi desidera approfondire un ramo in autonomia ha già tutto il <strong>materiale extra</strong> pronto all'uso.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </details>
+  </section>
+
   <div class="summary-ribbon">
     <div>
       <strong>Percorso attualmente selezionato dall'aula:</strong>
