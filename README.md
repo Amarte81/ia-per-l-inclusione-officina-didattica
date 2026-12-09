@@ -23,7 +23,7 @@ Ogni nodo del corso contiene nella propria cartella:
 | `N0b` | **20 min** + 50 min | [`N0b_LIM.html`](02_N0b_Glossario_IA/N0b_LIM.html) | [`N0b_Dispensa.md`](02_N0b_Glossario_IA/N0b_Dispensa.md) | **v2 Completo con esempi** (Incontro 1) |
 | ↳ `E_C` | 50 min | [`E_C_LIM.html`](02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read/E_C_LIM.html) | [`E_C_Dispensa.md`](02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read/E_C_Dispensa.md) | Bozza v1 |
 | `N1` | **100 min** | [`N1_LIM.html`](03_N1_Prompt_RCOV_Caso_Studio/N1_LIM.html) | [`N1_Dispensa.md`](03_N1_Prompt_RCOV_Caso_Studio/N1_Dispensa.md) | **v2 Completo con esempi** (Incontro 1) |
-| `N2` | **90 min** + 55 min | [`N2_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2_LIM.html) | [`N2_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2_Dispensa.md) | Bozza v1 |
+| `N2` | **90 min** + 55 min | [`N2_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2_LIM.html) | [`N2_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2_Dispensa.md) | **v2 Completo con esempi** (Incontro 2) |
 | ↳ `N2a` | 55 min | [`N2a_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_LIM.html) | [`N2a_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_Dispensa.md) | Bozza v1 |
 | `N3` | **90 min** + 50 min + 50 min + 50 min + 50 min + 80 min + 45 min + 45 min + 80 min | [`N3_LIM.html`](05_N3_Materiali_Multimodali/N3_LIM.html) | [`N3_Dispensa.md`](05_N3_Materiali_Multimodali/N3_Dispensa.md) | Bozza v1 |
 | ↳ `N3a` | 50 min | [`N3a_LIM.html`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_LIM.html) | [`N3a_Dispensa.md`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_Dispensa.md) | Bozza v1 |
