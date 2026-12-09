@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Albero Navigabile del Corso — L'IA per l'inclusione (C2110831)</title>
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #202124;
+    --muted: #5f6368;
+    --border: #dadce0;
+    --line: #c5ccd6;
+    --blue: #1a73e8;
+    --blue-dark: #174ea6;
+    --blue-bg: #e8f0fe;
+    --green: #137333;
+    --green-bg: #e6f4ea;
+    --amber: #b06000;
+    --amber-border: #f9ab00;
+    --amber-bg: #fef7e0;
+    --purple: #673ab7;
+    --purple-dark: #4527a0;
+    --purple-bg: #ede7f6;
+    --red: #c5221f;
+    --red-bg: #fce8e6;
+    --leaf-bg: #f8f9fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+
+  /* Header & Controls */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 22px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+  }
+  .header-top {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 {
+    margin: 0;
+    font-size: 18px;
+    color: var(--blue);
+  }
+  header p {
+    margin: 2px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .toolbar {
+    max-width: 1180px;
+    margin: 10px auto 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eef0f3;
+  }
+  .legend, .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    border: 1.5px solid transparent;
+  }
+  .pill.mandatory { background: var(--green-bg); color: var(--green); border-color: var(--green); }
+  .pill.core { background: var(--blue-bg); color: var(--blue-dark); border-color: var(--blue); }
+  .pill.bivio { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+  .pill.leaf { background: var(--leaf-bg); color: var(--muted); border: 1.5px dashed var(--muted); }
+  .pill.agent { background: var(--purple-bg); color: var(--purple-dark); border-color: var(--purple); }
+
+  button {
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    padding: 6px 11px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    transition: all 0.14s ease;
+  }
+  button:hover { background: #f1f3f4; border-color: #bdc1c6; }
+  button.primary { background: var(--blue); color: #fff; border-color: var(--blue); }
+  button.primary:hover { background: #1557b0; }
+  button.success { background: var(--green); color: #fff; border-color: var(--green); }
+  button.success:hover { background: #0d652d; }
+
+  /* Main Container */
+  main {
+    max-width: 1180px;
+    margin: 18px auto 48px;
+    padding: 0 22px;
+  }
+
+  /* Summary Ribbon */
+  .summary-ribbon {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .summary-ribbon strong { color: var(--blue-dark); }
+  .summary-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 4px;
+  }
+  .mini-chip {
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    cursor: pointer;
+  }
+  .mini-chip:hover { filter: brightness(0.95); }
+
+  /* Tree Structure */
+  .tree-root, .tree-children {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tree-children {
+    margin-left: 26px;
+    padding-left: 22px;
+    border-left: 2px solid var(--line);
+    margin-top: 8px;
+  }
+  .tree-item {
+    position: relative;
+    margin-bottom: 12px;
+  }
+  .tree-children > .tree-item::before {
+    content: "";
+    position: absolute;
+    left: -24px;
+    top: 22px;
+    width: 24px;
+    height: 2px;
+    background: var(--line);
+  }
+  .tree-children > .tree-item:last-child::after {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 24px;
+    bottom: -14px;
+    width: 4px;
+    background: var(--bg);
+  }
+  .tree-children.collapsed {
+    display: none;
+  }
+
+  /* Node Card */
+  .node-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-left-width: 5px;
+    border-radius: 12px;
+    padding: 12px 14px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: box-shadow 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+  }
+  .node-card.mandatory { border-left-color: var(--green); }
+  .node-card.core { border-left-color: var(--blue); }
+  .node-card.bivio { border-left-color: var(--amber-border); }
+  .node-card.leaf { border-left-color: var(--muted); border-style: dashed; border-left-style: solid; }
+  .node-card.agent { border-left-color: var(--purple); }
+
+  .node-card.selected {
+    box-shadow: 0 0 0 2px rgba(19,115,51,0.22), 0 3px 10px rgba(0,0,0,0.06);
+  }
+  .node-card.flash {
+    animation: flashRing 1.4s ease;
+  }
+  @keyframes flashRing {
+    0% { box-shadow: 0 0 0 0 rgba(26,115,232,0.75); background: #e8f0fe; }
+    50% { box-shadow: 0 0 0 8px rgba(26,115,232,0.18); background: #f3f7fe; }
+    100% { box-shadow: 0 1px 3px rgba(0,0,0,0.04); background: #fff; }
+  }
+
+  .node-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .node-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 1 1 380px;
+  }
+  .branch-toggle {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    background: #f1f3f4;
+    border: 1.5px solid var(--border);
+    color: var(--text);
+    margin-top: 2px;
+  }
+  .branch-toggle.has-hidden {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(26,115,232,0.32);
+  }
+  .branch-toggle.empty {
+    visibility: hidden;
+  }
+  .sub-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 13px;
+    font-size: 12.8px;
+    font-weight: 700;
+    border-radius: 9px;
+    border: 2px solid var(--blue);
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 2px 8px rgba(26,115,232,0.28);
+  }
+  .sub-toggle-btn:hover {
+    background: #1557b0;
+    border-color: #1557b0;
+    transform: translateY(-1px);
+  }
+  .sub-toggle-btn.is-open {
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    border-color: var(--blue);
+    box-shadow: none;
+  }
+  .sub-toggle-btn.is-open:hover {
+    background: #d2e3fc;
+  }
+  .sub-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    background: rgba(255,255,255,0.24);
+    color: #fff;
+  }
+  .sub-toggle-btn.is-open .sub-count-pill {
+    background: var(--blue);
+    color: #fff;
+  }
+  .node-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+  .enc-badge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f1f3f4;
+    padding: 2px 7px;
+    border-radius: 5px;
+  }
+  .dur-badge {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .children-count {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--blue);
+    background: var(--blue-bg);
+    padding: 1px 7px;
+    border-radius: 999px;
+  }
+  .node-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .node-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .vote-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .vote-group button {
+    border: none;
+    border-radius: 0;
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+  .vote-count {
+    padding: 0 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    min-width: 34px;
+    text-align: center;
+  }
+  .select-btn.active {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+
+  /* Dropdowns (<details>) inside each node */
+  .dropdowns-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+    padding-left: 38px;
+  }
+  @media (max-width: 780px) {
+    .dropdowns-grid { grid-template-columns: 1fr; padding-left: 0; }
+    .tree-children { margin-left: 12px; padding-left: 14px; }
+  }
+
+  details.dd {
+    border: 1px solid #e2e5e9;
+    border-radius: 9px;
+    background: #fafbfc;
+    overflow: hidden;
+    transition: border-color 0.15s ease;
+  }
+  details.dd[open] {
+    border-color: #c2cad4;
+    background: #fff;
+  }
+  details.dd.dd-utility[open] {
+    border-color: #a8dab5;
+    background: #f7fcf8;
+  }
+  details.dd.dd-prereq[open] {
+    border-color: #aecbfa;
+    background: #f8fbff;
+  }
+  details.dd summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 8px 11px;
+    font-size: 12.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    user-select: none;
+    color: var(--text);
+  }
+  details.dd summary::-webkit-details-marker { display: none; }
+  details.dd summary .caret {
+    transition: transform 0.15s ease;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  details.dd[open] summary .caret {
+    transform: rotate(180deg);
+  }
+  .dd-summary-left {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .dd-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: #e8eaed;
+    color: var(--muted);
+  }
+  .dd-badge.warn {
+    background: var(--red-bg);
+    color: var(--red);
+  }
+  .dd-body {
+    padding: 0 11px 10px;
+    font-size: 12.8px;
+    color: var(--text);
+    border-top: 1px solid #eef0f3;
+    padding-top: 8px;
+  }
+  .prereq-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+  .prereq-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: var(--blue-bg);
+    color: var(--blue-dark);
+    border: 1px solid #c6dafc;
+    cursor: pointer;
+  }
+  .prereq-chip:hover { background: #d2e3fc; }
+  .prereq-chip.missing {
+    background: var(--red-bg);
+    color: var(--red);
+    border-color: #f6aea9;
+  }
+  .tools-line {
+    margin-top: 7px;
+    padding-top: 6px;
+    border-top: 1px dashed #dce3dc;
+    font-size: 11.8px;
+    color: var(--muted);
+  }
+  .warn-note {
+    font-size: 11.5px;
+    color: var(--red);
+    font-weight: 600;
+    margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <h1>Albero Navigabile del Corso — L'IA per l'inclusione (C2110831)</h1>
+      <p>Espandi i rami dell'albero e apri i menù a tendina di ogni nodo per esplorare <strong>prerequisiti</strong> e <strong>utilità pratica</strong> con l'aula.</p>
+    </div>
+    <div class="legend">
+      <span class="pill mandatory">Obbligatorio (GDPR / 2h+)</span>
+      <span class="pill core">Spina Dorsale</span>
+      <span class="pill bivio">Bivio d'Aula</span>
+      <span class="pill leaf">Foglia / Extra</span>
+      <span class="pill agent">IA Agentica</span>
+    </div>
+  </div>
+  <div class="toolbar">
+    <div class="controls">
+      <button id="btnExpandTree">▾ Espandi tutti i rami</button>
+      <button id="btnCollapseTree">▸ Comprimi sotto-rami</button>
+      <button id="btnOpenDD">Apri tutte le tendine</button>
+      <button id="btnCloseDD">Chiudi tendine</button>
+    </div>
+    <div class="controls">
+      <button id="btnReset">Reset selezione</button>
+      <button class="primary" id="btnCopy">Copia percorso scelto</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="summary-ribbon">
+    <div>
+      <strong>Percorso attualmente selezionato dall'aula:</strong>
+      <div class="summary-chips" id="summaryChips"></div>
+    </div>
+    <div style="font-size:12px; color:var(--muted);" id="summaryStats"></div>
+  </div>
+
+  <ul class="tree-root" id="treeRoot"></ul>
+</main>
+
+<script>
+const NODES = {
+  N0: {
+    id: "N0", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "40 min",
+    title: "Privacy ICF, GDPR & Sfida 60s da Smartphone",
+    prereqs: [],
+    prereqNote: "Punto di partenza obbligatorio per tutti: azzera i rischi legali (art. 9 GDPR) e coinvolge subito chi ha solo lo smartphone.",
+    tools: "Gemini App (voce/fotocamera), Protocollo Zero Dati Sensibili",
+    source: "Spina dorsale obbligatoria",
+    utility: "Impari subito a usare Gemini dallo smartphone (fotografi una pagina del libro e ottieni sintesi + glossario in 1 minuto) e applichi la regola d'oro sulla privacy per lavorare in sicurezza su casi reali.",
+    children: [],
+    defaultSelected: true
+  },
+  N0b: {
+    id: "N0b", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "15–20 min",
+    title: "Glossario Essenziale sull'IA (Linguaggio Comune)",
+    prereqs: ["N0"],
+    prereqNote: "Allinea subito novizi ed esperti sugli 8–10 termini chiave prima di scrivere prompt o usare NotebookLM e Antigravity.",
+    tools: "Scheda Glossario (tratta dalla Parte 7 del Modulo Extra C su Drive)",
+    source: "Spina dorsale obbligatoria (base da valutare-per-crescere-ia)",
+    utility: "Condividi un linguaggio comune chiaro e senza tecnicismi (IA Generativa, LLM, Prompt, Contesto, Allucinazione, RAG/NotebookLM, Gem, Agente IA) così nessuno resta indietro nei laboratori.",
+    children: ["E_C"],
+    defaultSelected: true
+  },
+  E_C: {
+    id: "E_C", enc: "Incontro 1 (10 Dic)", type: "leaf", duration: "45–60 min",
+    title: "Sezione Facoltativa (Extra C): Introduzione Teorica all'IA (Easy-to-Read)",
+    prereqs: ["N0b"],
+    prereqNote: "Approfondimento facoltativo del Glossario se il gruppo desidera capire la storia e il funzionamento tecnico dell'IA.",
+    tools: "Dispensa illustrata Easy-to-Read (Google Doc su Drive)",
+    source: "Importato da valutare-per-crescere-ia",
+    utility: "Capisci 'come funziona sotto il cofano' (Machine Learning, Reti Neurali, IA Generativa, Chatbot vs Agente) con spiegazioni semplici da riusare anche in classe con gli studenti.",
+    children: [],
+    defaultSelected: false
+  },
+  N1: {
+    id: "N1", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "1h 40m",
+    title: "Prompt Engineering Inclusivo (R.C.O.V.) & Scheda Caso-Studio ICF",
+    prereqs: ["N0", "N0b"],
+    prereqNote: "Richiede N0 (privacy) e N0b (linguaggio comune) per compilare la Scheda Caso-Studio e scrivere prompt efficaci.",
+    tools: "Gemini Web/App, Google Drive, Google Docs",
+    source: "Spina dorsale obbligatoria",
+    utility: "Smetti di ottenere risposte generiche dall'IA: costruisci il 'contesto fisso' anonimizzato del tuo alunno (punti di forza, barriere, facilitatori) che alimenta tutti i laboratori successivi.",
+    children: [],
+    defaultSelected: true
+  },
+  N2: {
+    id: "N2", enc: "Incontro 2 (14 Dic)", type: "core", duration: "1h 30m",
+    title: "Laboratorio PEI, Osservazione ICF & Micro-step",
+    prereqs: ["N1"],
+    prereqNote: "Richiede la Scheda Caso-Studio ICF (N1) per generare obiettivi realistici e non generici.",
+    tools: "Gemini, Google Docs",
+    source: "Spina dorsale",
+    utility: "Trasformi appunti sparsi di classe in bozze di obiettivi PEI misurabili, micro-step operativi e descrittori chiari, dimezzando i tempi progettuali restando Human-in-the-loop.",
+    children: ["N2a"],
+    defaultSelected: true
+  },
+  N2a: {
+    id: "N2a", enc: "Incontro 2 (14 Dic)", type: "leaf", duration: "45–60 min",
+    title: "Foglia ai Tavoli: Co-docenza, GLO & Mediazione col Consiglio di Classe",
+    prereqs: ["N2"],
+    prereqNote: "Parte dagli obiettivi PEI definiti in N2 per tradurli in strumenti di dialogo con i colleghi.",
+    tools: "Gemini, Google Docs / Slides",
+    source: "Nuovo nodo specialistico",
+    utility: "Prepari in pochi minuti schede-ponte concrete per i docenti disciplinari e sintesi operative anonimizzate per il GLO, migliorando il coordinamento del team docente.",
+    children: [],
+    defaultSelected: false
+  },
+  N3: {
+    id: "N3", enc: "Incontro 2 (14 Dic)", type: "core", duration: "1h 30m",
+    title: "Materiali Multimodali ad Alta Leggibilità & Mappe",
+    prereqs: ["N1"],
+    prereqNote: "Richiede il profilo ICF (N1) per calibrare correttamente il livello linguistico e i facilitatori.",
+    tools: "Gemini, Google Docs, Google Slides",
+    source: "Spina dorsale",
+    utility: "Adatti un capitolo del libro in 2 livelli di lettura + glossario quotidiano + mappa Slides, subito pronto per DSA, disabilità cognitiva, ADHD e NAI.",
+    children: ["N3a", "N4", "E_B"],
+    defaultSelected: true
+  },
+  N3a: {
+    id: "N3a", enc: "Incontro 2 (14 Dic)", type: "leaf", duration: "45–60 min",
+    title: "Foglia ai Tavoli: Storie Sociali, CAA & Supporti Visivi Strutturati",
+    prereqs: ["N3"],
+    prereqNote: "Estende i principi di accessibilità visiva di N3 a bisogni comunicativi complessi.",
+    tools: "Gemini, Google Slides, layout visivi/pittogrammi",
+    source: "Nuovo nodo specialistico",
+    utility: "Crei agende visive, routine strutturate e brevi storie sociali per alunni nello spettro autistico o con ansia scolastica, rendendo prevedibili i momenti critici della giornata.",
+    children: [],
+    defaultSelected: false
+  },
+  N4: {
+    id: "N4", enc: "Incontro 3 (17 Dic)", type: "bivio", duration: "80 min",
+    title: "Bivio 1A: Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)",
+    prereqs: ["N2", "N3"],
+    prereqNote: "Richiede sia gli obiettivi PEI (N2) sia i criteri di alta leggibilità (N3) per non banalizzare la verifica.",
+    tools: "Gemini Thinking, Canvas, Google Docs",
+    source: "Importato da valutare-per-crescere-ia (Lavoro Pratico 2)",
+    utility: "Fai la 'radiografia' di una verifica reale della classe e la trasformi con Prompt Chaining in versione equipollente o differenziata (scala LOTS→HOTS), inclusiva ma mai svuotata di significato.",
+    children: ["N4a", "N4b"],
+    defaultSelected: true
+  },
+  N4a: {
+    id: "N4a", enc: "Incontro 3 (17 Dic)", type: "leaf", duration: "45 min",
+    title: "Foglia ai Tavoli: Rubriche KSM (40/40/20) & Feedback Formativo Anti-Ansia",
+    prereqs: ["N4"],
+    prereqNote: "Utilizzabile anche a valle di E_B (Prova Orale): serve una prova reale su cui tarare la griglia.",
+    tools: "Gemini, Google Fogli / Docs, Classroom",
+    source: "Importato da valutare-per-crescere-ia (Lavoro Pratico 3)",
+    utility: "Costruisci rubriche trasparenti (Conoscenze 40%, Abilità 40%, Metacognizione 20%) e feedback incoraggianti che riducono l'ansia da voto e guidano il recupero.",
+    children: [],
+    defaultSelected: false
+  },
+  N4b: {
+    id: "N4b", enc: "Incontro 3 (17 Dic)", type: "leaf", duration: "45 min",
+    title: "Foglia ai Tavoli: Quiz Digitali Accessibili & Ramificati con Scaffolding",
+    prereqs: ["N4"],
+    prereqNote: "Richiede gli item adattati in N4 per costruire i percorsi di recupero automatico.",
+    tools: "Moduli Google (sezioni ramificate), Gemini Canvas",
+    source: "Importato da valutare-per-crescere-ia (Lavoro Pratico 4B)",
+    utility: "Crei un quiz digitale che, quando lo studente sbaglia, lo porta automaticamente a un aiuto guidato e gli fa riprovare, invece di fermarsi al punteggio negativo.",
+    children: [],
+    defaultSelected: false
+  },
+  E_B: {
+    id: "E_B", enc: "Incontro 3 (17 Dic)", type: "bivio", duration: "80 min",
+    title: "Bivio 1B (Extra B): Prova Orale Inclusiva & Colloquio Esame 3ª Media",
+    prereqs: ["N3"],
+    prereqNote: "Richiede i contenuti semplificati di N3 da trasformare in parole-gancio per l'esposizione orale.",
+    tools: "Gemini, NotebookLM, Google Docs",
+    source: "Importato da valutare-per-crescere-ia (Modulo Extra B)",
+    utility: "Elimini il 'foglio bianco vocale' generando Scalette 'Semi-Mute' per parole-gancio, domande progressive LOTS→HOTS e collegamenti interdisciplinari per l'Esame di 3ª media.",
+    children: [],
+    defaultSelected: false
+  },
+  N5: {
+    id: "N5", enc: "Incontro 3 (17 Dic)", type: "mandatory", duration: "2h",
+    title: "OBBLIGATORIO (2h+): Autonomia a Casa — Canale A (Senza Account IA)",
+    prereqs: ["N3"],
+    prereqNote: "Richiede i testi adattati di N3 come fonti pulite da caricare in NotebookLM. Copre il modulo obbligatorio del corso.",
+    tools: "NotebookLM (Audio Overview, Mappe, FAQ), QR Code, Chrome/Docs Accessibilità",
+    source: "Modulo assorbito obbligatorio (Accessibilità, autonomia e studio 2h)",
+    utility: "Consegni allo studente 11–14enne podcast audio di ripasso, flashcard HTML e strumenti di sintesi/dettatura vocale usabili a casa in totale autonomia SENZA bisogno di account IA.",
+    children: ["N6", "E_A"],
+    defaultSelected: true
+  },
+  N6: {
+    id: "N6", enc: "Incontro 4 (21 Dic)", type: "bivio", duration: "75 min",
+    title: "Bivio 2A: Gem Tutor Socratico ('Anti-Copia') & Mini-Guida Famiglie",
+    prereqs: ["N1", "N5"],
+    prereqNote: "Completa il Canale A (N5) introducendo l'uso guidato a casa con la mediazione dei genitori (11–14 anni).",
+    tools: "Gemini Gems, Google Docs",
+    source: "Corso base (Canale B — Studio con la famiglia)",
+    utility: "Progetti un Gem che guida il ragazzo a casa per piccole domande senza mai dare la risposta pronta, accompagnato da una Mini-Guida rassicurante di 1 pagina per i genitori.",
+    children: [],
+    defaultSelected: true
+  },
+  E_A: {
+    id: "E_A", enc: "Incontro 4 (21 Dic)", type: "bivio", duration: "75 min",
+    title: "Bivio 2B (Extra A): Uso Etico a Casa, AI Detector & Compiti AI-Resilient",
+    prereqs: ["N1", "N5"],
+    prereqNote: "Alternativa o integrazione a N6 se l'aula chiede un Patto di Classe e strategie anti-copia pronte.",
+    tools: "Gemini, Patto di Classe e Scheda Famiglie (Google Doc su Drive)",
+    source: "Importato da valutare-per-crescere-ia (Modulo Extra A)",
+    utility: "Smonti il falso mito degli AI Detector (pericolosi per i DSA), riprogetti compiti a casa impossibili da copiare passivamente e porti via un Patto di Classe modificabile subito pronto.",
+    children: [],
+    defaultSelected: false
+  },
+  N7: {
+    id: "N7", enc: "Incontro 4 (21 Dic)", type: "agent", duration: "85 min",
+    title: "IA Agentica Base (Google Antigravity + Workspace & Kit Inclusione)",
+    prereqs: ["N2", "N3", "N5"],
+    prereqNote: "Richiede la cartella Drive 'Kit Inclusione' popolata (dati 100% anonimizzati) + account Google personale.",
+    tools: "Google Antigravity (account personale) + Plugin Drive, Docs, Gmail",
+    source: "Novità IA Agentica + valutare-per-crescere-ia (Lavoro 4A)",
+    utility: "Passi dal 'copia-incolla' alla delega agentica: Antigravity legge la cartella Drive, impagina il documento di sintesi del Kit in Docs e prepara la bozza Gmail per la famiglia (con tuo ok finale).",
+    children: ["E_D"],
+    defaultSelected: true
+  },
+  E_D: {
+    id: "E_D", enc: "Incontro 4 (21 Dic)", type: "agent", duration: "120 min",
+    title: "Bivio 3B (Extra D): Deep-Dive Antigravity & Skill Sostegno",
+    prereqs: ["N7"],
+    prereqNote: "Per gruppi già molto esperti: estende N7 alla creazione di automazioni e Skill riutilizzabili.",
+    tools: "Google Antigravity (Skills) + Drive, Docs, Sheets",
+    source: "Modulo Extra Avanzato",
+    utility: "Costruisci una Skill riutilizzabile per il dipartimento di sostegno e automatizzi il monitoraggio degli obiettivi ICF anonimizzati tra Drive, Docs e Sheets.",
+    children: [],
+    defaultSelected: false
+  },
+  N8: {
+    id: "N8", enc: "Incontro 4 (21 Dic)", type: "mandatory", duration: "45 min",
+    title: "Showcase Finale, Peer Review & Libreria Condivisa",
+    prereqs: ["N7"],
+    prereqNote: "Chiusura dell'officina con il Kit Inclusione assemblato (da N7 o E_D).",
+    tools: "Google Drive condiviso, Classroom",
+    source: "Chiusura Officina (obbligatoria)",
+    utility: "Presenti in 3 minuti il tuo Kit Inclusione e porti a casa i prompt, i Gem e i materiali migliori creati dai colleghi per partire subito a gennaio.",
+    children: [],
+    defaultSelected: true
+  }
+};
+
+// Tutte le parti obbligatorie / spina dorsale sono di pari livello (Livello 0)
+const ROOT_NODES = ["N0", "N0b", "N1", "N2", "N3", "N5", "N7", "N8"];
+
+const TYPE_LABELS = {
+  mandatory: "Obbligatorio",
+  core: "Spina Dorsale",
+  bivio: "Bivio d'Aula",
+  leaf: "Foglia / Extra",
+  agent: "IA Agentica"
+};
+
+const state = {
+  votes: {},
+  selected: new Set(Object.values(NODES).filter(n => n.defaultSelected).map(n => n.id)),
+  // Sottoparti richiudibili: partono chiuse per mostrare subito le parti obbligatorie di pari livello
+  collapsedBranches: new Set(Object.values(NODES).filter(n => n.children.length > 0).map(n => n.id))
+};
+Object.keys(NODES).forEach(id => state.votes[id] = 0);
+
+function countDescendants(id) {
+  let c = 0;
+  for (const ch of NODES[id].children) c += 1 + countDescendants(ch);
+  return c;
+}
+
+function getUnlocks(id) {
+  return Object.values(NODES).filter(n => n.prereqs.includes(id));
+}
+
+function buildTreeItem(id) {
+  const n = NODES[id];
+  const li = document.createElement("li");
+  li.className = "tree-item";
+  li.dataset.nodeId = id;
+
+  const hasChildren = n.children.length > 0;
+  const isCollapsed = state.collapsedBranches.has(id);
+  const isSelected = state.selected.has(id);
+  const missingPrereqs = n.prereqs.filter(p => !state.selected.has(p));
+  const unlocks = getUnlocks(id);
+  const descCount = hasChildren ? countDescendants(id) : 0;
+
+  const prereqHtml = n.prereqs.length
+    ? `<div class="prereq-chips">
+        ${n.prereqs.map(pid => {
+          const miss = !state.selected.has(pid);
+          return `<span class="prereq-chip ${miss ? "missing" : ""}" onclick="jumpToNode('${pid}')" title="Clicca per andare al nodo ${pid}">
+            ${miss ? "⚠ " : "✓ "}${pid} · ${NODES[pid].title}
+          </span>`;
+        }).join("")}
+      </div>
+      <div>${n.prereqNote}</div>
+      ${missingPrereqs.length && isSelected ? `<div class="warn-note">Attenzione: manca un prerequisito nel percorso scelto (${missingPrereqs.join(", ")}).</div>` : ""}`
+    : `<div><strong>Nessun prerequisito</strong> — ${n.prereqNote}</div>`;
+
+  const unlocksHtml = unlocks.length
+    ? `<div class="tools-line"><strong>Sblocca:</strong> ${unlocks.map(u => `<a href="#" onclick="jumpToNode('${u.id}');return false;" style="color:#137333;font-weight:700;text-decoration:none;">${u.id}</a>`).join(" · ")}</div>`
+    : "";
+
+  const subToggleBtn = hasChildren
+    ? `<button class="sub-toggle-btn ${isCollapsed ? "" : "is-open"}" onclick="toggleBranch('${id}')">
+        <span>${isCollapsed ? "▸ Apri sottoparti" : "▾ Chiudi sottoparti"}</span>
+        <span class="sub-count-pill">${descCount}</span>
+      </button>`
+    : "";
+
+  const card = document.createElement("div");
+  card.className = `node-card ${n.type} ${isSelected ? "selected" : ""}`;
+  card.id = `card-${id}`;
+  card.innerHTML = `
+    <div class="node-header">
+      <div class="node-left">
+        <button class="branch-toggle ${hasChildren ? (isCollapsed ? "has-hidden" : "") : "empty"}" onclick="toggleBranch('${id}')" title="${isCollapsed ? "Espandi sottoparti" : "Richiudi sottoparti"}">
+          ${isCollapsed ? "▸" : "▾"}
+        </button>
+        <div>
+          <div class="node-meta-row">
+            <span class="pill ${n.type}">${n.id} · ${TYPE_LABELS[n.type]}</span>
+            <span class="enc-badge">${n.enc}</span>
+            <span class="dur-badge">⏱ ${n.duration}</span>
+          </div>
+          <div class="node-title">${n.title}</div>
+        </div>
+      </div>
+      <div class="node-actions">
+        ${subToggleBtn}
+        <div class="vote-group">
+          <button onclick="vote('${id}', -1)" title="Rimuovi voto">−</button>
+          <span class="vote-count">★ ${state.votes[id]}</span>
+          <button onclick="vote('${id}', 1)" title="Aggiungi voto aula">+1</button>
+        </div>
+        <button class="select-btn ${isSelected ? "active" : ""}" onclick="toggleSelect('${id}')">
+          ${isSelected ? "✓ Nel percorso" : "+ Includi"}
+        </button>
+      </div>
+    </div>
+
+    <div class="dropdowns-grid">
+      <details class="dd dd-prereq">
+        <summary>
+          <span class="dd-summary-left">
+            <span>🔗 Prerequisiti</span>
+            <span class="dd-badge ${missingPrereqs.length && isSelected ? "warn" : ""}">
+              ${n.prereqs.length === 0 ? "Nessuno" : (missingPrereqs.length && isSelected ? `${missingPrereqs.length} mancanti` : `${n.prereqs.length}`)}
+            </span>
+          </span>
+          <span class="caret">▼</span>
+        </summary>
+        <div class="dd-body">
+          ${prereqHtml}
+          ${unlocksHtml}
+        </div>
+      </details>
+
+      <details class="dd dd-utility">
+        <summary>
+          <span class="dd-summary-left">
+            <span>💡 Utilità pratica (Perché sceglierlo)</span>
+          </span>
+          <span class="caret">▼</span>
+        </summary>
+        <div class="dd-body">
+          <div>${n.utility}</div>
+          <div class="tools-line"><strong>Strumenti:</strong> ${n.tools}<br/><strong>Fonte:</strong> ${n.source}</div>
+        </div>
+      </details>
+    </div>
+  `;
+
+  li.appendChild(card);
+
+  if (hasChildren) {
+    const ul = document.createElement("ul");
+    ul.className = `tree-children ${isCollapsed ? "collapsed" : ""}`;
+    n.children.forEach(childId => ul.appendChild(buildTreeItem(childId)));
+    li.appendChild(ul);
+  }
+  return li;
+}
+
+function render(preserveOpen = true) {
+  // Remember open <details>
+  const openMap = new Set();
+  if (preserveOpen) {
+    document.querySelectorAll(".node-card").forEach(c => {
+      const nid = c.id.replace("card-", "");
+      c.querySelectorAll("details").forEach((d, idx) => {
+        if (d.open) openMap.add(`${nid}-${idx}`);
+      });
+    });
+  }
+
+  const root = document.getElementById("treeRoot");
+  root.innerHTML = "";
+  ROOT_NODES.forEach(id => root.appendChild(buildTreeItem(id)));
+
+  if (preserveOpen) {
+    openMap.forEach(key => {
+      const [nid, idx] = key.split("-");
+      const card = document.getElementById(`card-${nid}`);
+      if (card) {
+        const d = card.querySelectorAll("details")[Number(idx)];
+        if (d) d.open = true;
+      }
+    });
+  }
+
+  // Update summary ribbon
+  const ordered = Object.keys(NODES).filter(id => state.selected.has(id));
+  document.getElementById("summaryChips").innerHTML = ordered
+    .map(id => `<span class="mini-chip" onclick="jumpToNode('${id}')">${id}</span>`)
+    .join("");
+  const totalVotes = Object.values(state.votes).reduce((a, b) => a + b, 0);
+  document.getElementById("summaryStats").textContent = `${ordered.length} nodi selezionati • ${totalVotes} voti registrati`;
+}
+
+function toggleBranch(id) {
+  if (state.collapsedBranches.has(id)) state.collapsedBranches.delete(id);
+  else state.collapsedBranches.add(id);
+  render(true);
+}
+
+function vote(id, delta) {
+  state.votes[id] = Math.max(0, state.votes[id] + delta);
+  render(true);
+}
+
+function toggleSelect(id) {
+  if (state.selected.has(id)) state.selected.delete(id);
+  else state.selected.add(id);
+  render(true);
+}
+
+function jumpToNode(id) {
+  // Expand all ancestors so target is visible
+  state.collapsedBranches.clear();
+  render(true);
+  const el = document.getElementById(`card-${id}`);
+  if (el) {
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    el.classList.remove("flash");
+    void el.offsetWidth;
+    el.classList.add("flash");
+  }
+}
+
+document.getElementById("btnExpandTree").addEventListener("click", () => {
+  state.collapsedBranches.clear();
+  render(true);
+});
+document.getElementById("btnCollapseTree").addEventListener("click", () => {
+  Object.values(NODES).forEach(n => {
+    if (n.children.length > 0) state.collapsedBranches.add(n.id);
+  });
+  render(true);
+});
+document.getElementById("btnOpenDD").addEventListener("click", () => {
+  document.querySelectorAll("details.dd").forEach(d => d.open = true);
+});
+document.getElementById("btnCloseDD").addEventListener("click", () => {
+  document.querySelectorAll("details.dd").forEach(d => d.open = false);
+});
+document.getElementById("btnReset").addEventListener("click", () => {
+  state.selected = new Set(Object.values(NODES).filter(n => n.defaultSelected).map(n => n.id));
+  Object.keys(NODES).forEach(id => state.votes[id] = 0);
+  state.collapsedBranches = new Set(Object.values(NODES).filter(n => n.children.length > 0).map(n => n.id));
+  render(false);
+});
+document.getElementById("btnCopy").addEventListener("click", () => {
+  const ordered = Object.keys(NODES).filter(id => state.selected.has(id));
+  const lines = ordered.map(id => {
+    const n = NODES[id];
+    return `- ${n.id} (${n.enc}, ${n.duration}): ${n.title} [Voti: ${state.votes[id]}]`;
+  });
+  navigator.clipboard?.writeText("Percorso scelto dall'aula (C2110831):\n" + lines.join("\n"));
+  alert("Riepilogo del percorso copiato negli appunti!");
+});
+
+render(false);
+</script>
+</body>
+</html>
