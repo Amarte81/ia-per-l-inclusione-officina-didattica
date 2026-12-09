@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N3c — CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book) (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #37474f;
+    --soft: #eceff1;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .cover-title {
+    font-size: clamp(26px, 3.2vw, 40px);
+    color: var(--accent);
+    margin: 8px 0 10px;
+    line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-title {
+    font-size: clamp(23px, 2.7vw, 33px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .card h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent); line-height: 1.3; }
+  .card p { margin: 0 0 12px; font-size: 17.5px; }
+  .big-text { font-size: 19.5px !important; font-weight: 600; }
+  .small-note { font-size: 15.5px !important; color: var(--muted); margin-top: 14px !important; }
+  ul, ol { margin: 0; padding-left: 24px; }
+  li { font-size: 17.5px; margin-bottom: 11px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  .toc-link {
+    background: none; border: none; padding: 0; font-family: inherit; font-size: inherit;
+    color: var(--text); text-align: left; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px;
+  }
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+
+  /* Widget Prompt Personalizzabile */
+  .prompt-customizer {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 12px; margin: 0 0 12px;
+  }
+  .prompt-customizer-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .prompt-reset-btn {
+    background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1; border-radius: 8px;
+    padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
+  .prompt-fields {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .prompt-field input {
+    font-family: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px;
+    border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text);
+  }
+  .prompt-field input:focus, .prompt-editor:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(55, 71, 79, 0.14);
+  }
+  .prompt-editor {
+    width: 100%; min-height: 110px; background: #ffffff; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px; line-height: 1.5; color: #0f172a; resize: vertical;
+  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Barra di navigazione a scomparsa (Desktop + Mobile) */
+  .nav-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.96); border-top: 2px solid var(--border);
+    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; z-index: 20;
+    transform: translateY(115%); opacity: 0; pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
+  .nav-btn {
+    font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px;
+    border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--text);
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
+  .menu-fab {
+    position: fixed; right: 20px; bottom: 16px; z-index: 35;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+    border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 5px; background: var(--accent);
+    transition: width 0.2s ease; z-index: 30;
+  }
+  @media (max-width: 780px) {
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
+  }
+  @media print {
+    .nav-bar, .menu-fab, .progress, .copy-btn, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">N3c · OPZIONALE / FOGLIA</span>
+        <span class="meta">Incontro 2 · Nodo Opzionale &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
+      </div>
+      <h1 class="cover-title">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Fornisce un ponte comunicativo immediato per studenti con disabilità complessa, autismo non verbale, disturbi del linguaggio o alunni NAI appena arrivati.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N3 (Materiali Multimodali ad Alta Leggibilità)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> ARASAAC (arasaac.org), Cboard (cboard.io), AsTeRICS Grid, Google Slides, Google Gemini</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li><button class="toc-link" onclick="show(1)">Cos&#x27;è la CAA (Comunicazione Aumentativa Alternativa)</button></li><li><button class="toc-link" onclick="show(2)">Le regole visive della CAA (rispettose dell&#x27;età 11–14)</button></li><li><button class="toc-link" onclick="show(3)">Strumenti gratuiti e pronti per costruire materiali CAA</button></li><li><button class="toc-link" onclick="show(4)">Come usare Gemini come ponte verso la CAA</button></li>
+            <li><button class="toc-link" onclick="show(5)">Prompt personalizzabili e Checklist</button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">N3c · Slide 2 di 6</span>
+        <span class="meta">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</span>
+      </div>
+      <h1 class="slide-title">Cos&#x27;è la CAA (Comunicazione Aumentativa Alternativa)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Due parole chiave molto chiare</h2>
+          <ul><li><strong>Aumentativa</strong>: potenzia e sostiene la comunicazione che la persona già possiede (voce, gesti, sguardo).</li><li><strong>Alternativa</strong>: offre un canale visivo (pittogrammi, foto, simboli) quando la parola parlata fatica.</li><li><strong>Mito da sfatare</strong>: la CAA <strong>favorisce</strong> lo sviluppo del linguaggio orale e abbassa la frustrazione.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>A chi serve nella scuola media (11–14 anni)</h2>
+          <ul><li>Studenti con <strong>autismo minimamente verbale</strong> o disabilità intellettiva media/grave.</li><li>Studenti con <strong>disturbi complessi del linguaggio</strong> o motori.</li><li>Alunni <strong>NAI neo-arrivati</strong>: le immagini creano comprensione immediata dal primo giorno.</li><li>Studenti con forte <strong>ansia scolastica</strong> o mutismo selettivo.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">N3c · Slide 3 di 6</span>
+        <span class="meta">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</span>
+      </div>
+      <h1 class="slide-title">Le regole visive della CAA (rispettose dell&#x27;età 11–14)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Codice colori (Chiave Fitzgerald)</h2>
+          <ul><li>🟦 <strong>Giallo</strong>: Persone e pronomi (<em>io, docente, compagno</em>).</li><li>🟩 <strong>Verde</strong>: Verbi e azioni (<em>leggere, chiedere pausa, ascoltare</em>).</li><li>🟧 <strong>Arancione</strong>: Nomi e oggetti (<em>quaderno, computer, bagno</em>).</li><li>🟦 <strong>Blu</strong>: Aggettivi ed emozioni (<em>calmo, stanco, difficile</em>).</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Adattare la CAA ai preadolescenti</h2>
+          <ul><li>Scegli simboli puliti e sobri (<strong>ARASAAC</strong>), evitando grafiche infantili da scuola dell&#x27;infanzia.</li><li>Usa <strong>fotografie reali</strong> dei luoghi della scuola (laboratorio, palestra, mensa).</li><li>Scrivi la parola in <strong>carattere stampato minuscolo leggibile</strong> (font <strong>Lexend</strong>) sopra o sotto il simbolo.</li><li>Mantieni sempre la <strong>stessa posizione</strong> dei simboli chiave (es. <em>Aiuto</em>, <em>Pausa</em>, <em>Sì</em>, <em>No</em>).</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">N3c · Slide 4 di 6</span>
+        <span class="meta">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</span>
+      </div>
+      <h1 class="slide-title">Strumenti gratuiti e pronti per costruire materiali CAA</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Librerie e comunicatore digitale</h2>
+          <ul><li><strong>ARASAAC (<code>arasaac.org</code>)</strong>: migliaia di pittogrammi gratuiti in italiano; personalizzi sfondo, cornice e colore pelle.</li><li><strong>Cboard (<code>cboard.io</code>)</strong>: comunicatore web gratuito con pittogrammi e <strong>sintesi vocale in italiano</strong> (funziona su tablet, PC e LIM).</li><li><strong>AsTeRICS Grid</strong>: tabelle comunicative interattive gratuite, anche offline.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>3 materiali CAA da portare subito in classe</h2>
+          <ul><li><strong>1. Tabella a tema</strong> (1 pagina A4 plastificata): 12–16 simboli per una situazione (es. <em>Laboratorio di Scienze</em>, <em>Intervallo</em>, <em>Verifica</em>).</li><li><strong>2. Passaporto Comunicativo</strong>: 1 pagina che spiega ai colleghi come l&#x27;alunno dice <em>Sì, No, Pausa, Ho capito</em>.</li><li><strong>3. Mini-testo in simboli (stile In-Book)</strong>: frasi da 4–6 parole accompagnate da pittogrammi.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">N3c · Slide 5 di 6</span>
+        <span class="meta">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</span>
+      </div>
+      <h1 class="slide-title">Come usare Gemini come ponte verso la CAA</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Cosa fa bene Gemini per la CAA</h2>
+          <ul><li>Scompone un testo di studio in <strong>micro-frasi da 4–6 parole</strong> (Soggetto + Verbo + Oggetto).</li><li>Estrae per ogni frase l&#x27;elenco esatto delle <strong>parole chiave da cercare su ARASAAC</strong>.</li><li>Organizza una <strong>Tabella a tema 4×4</strong> già divisa per colori Fitzgerald.</li><li>Genera in <strong>Canvas</strong> una tavola HTML cliccabile con emoji/immagini e sintesi vocale!</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Laboratorio pratico (35 minuti)</h2>
+          <ul><li><strong>1.</strong> Personalizza il <strong>Prompt A</strong> (Tabella a tema 4×4) oppure il <strong>Prompt B</strong> (testo in micro-frasi + lista simboli ARASAAC).</li><li><strong>2.</strong> Scarica 6–8 pittogrammi da <strong>arasaac.org</strong> e montali in una griglia pulita su <strong>Google Slides</strong> (o testa <strong>Cboard</strong>).</li><li><strong>3.</strong> Salva nel tuo Kit come <code>03c_Tavola_CAA</code>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <span class="badge">N3c · Operativo</span>
+        <span class="meta">Prompt personalizzabili e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt personalizzabili e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          
+          <h2>📋 Prompt A — Tabella CAA a tema (16 caselle con codice colori Fitzgerald)</h2>
+          <pre class="prompt-box" id="promptN3cA">Agisci come esperto di Comunicazione Aumentativa Alternativa (CAA) per la scuola secondaria di I grado (11–14 anni).
+Contesto scolastico: [contesto: es. Laboratorio di Scienze / Lezione di Arte / Intervallo].
+Progetta una Tabella Comunicativa di 16 caselle (4×4) in formato tabella Markdown con 4 colonne:
+(1) Parola scritta breve, (2) Categoria e Colore Fitzgerald (Giallo=Persona, Verde=Verbo, Arancione=Oggetto, Blu=Stato/Emozione),
+(3) Parola esatta da cercare su ARASAAC, (4) Frase di esempio d&#x27;uso. Includi sempre &#x27;Aiuto&#x27;, &#x27;Pausa&#x27;, &#x27;Finito&#x27;, &#x27;Ripeti&#x27;.</pre>
+          <h2 style="margin-top:16px;">📋 Prompt B — Traduci un testo di studio in frasi CAA + lista pittogrammi ARASAAC</h2>
+          <pre class="prompt-box" id="promptN3cB">Agisci come esperto di testi accessibili e CAA per la scuola media.
+Testo di partenza: [incolla 5–8 righe del capitolo di studio].
+Trasforma il testo in 6 micro-frasi CAA (massimo 5–6 parole ciascuna, struttura Soggetto-Verbo-Oggetto, forma attiva).
+Sotto ogni frase elenca i 3–4 termini chiave esatti da cercare su ARASAAC per costruire la striscia illustrata su Google Slides.</pre>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo N3c</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ho scelto pittogrammi sobri o foto reali adatti all&#x27;età 11–14 anni.</li><li><span class='chk'>☐</span> La tabella include sempre i simboli essenziali di autoregolazione (<em>Aiuto, Pausa, Sì, No</em>).</li><li><span class='chk'>☐</span> I colori seguono in modo coerente la chiave Fitzgerald (Giallo, Verde, Arancione, Blu).</li><li><span class='chk'>☐</span> Ho salvato la tabella CAA (o il Passaporto Comunicativo) nella cartella del Kit.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 6</span></button>
+<nav class="nav-bar">
+  <div class="nav-group">
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/N3c_CAA_Comunicare_con_le_Immagini/N3c_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn nav-close-btn" onclick="setNavOpen(false)" title="Nascondi menù" aria-label="Nascondi menù">✕</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    const txt = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('counter').textContent = txt;
+    if (fabCounterEl) fabCounterEl.textContent = txt;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function setNavOpen(open) {
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') document.activeElement.blur();
+      return;
+    }
+    if (e.key === 'Escape') { setNavOpen(false); return; }
+    if (e.key === 'm' || e.key === 'M') { setNavOpen(!navBarEl.classList.contains('open')); return; }
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  function copyTextRobust(text, btn) {
+    const done = () => {
+      const old = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = old;
+      btn.textContent = '✓ Prompt copiato!';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function initInteractivePrompts() {
+    const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
+    document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
+      const template = pre.textContent.trim();
+      const origId = pre.id || ('promptEd_' + idx);
+      const rawMatches = template.match(/\[[^\]]+\]/g) || [];
+      const placeholders = [];
+      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-customizer';
+      const bar = document.createElement('div');
+      bar.className = 'prompt-customizer-bar';
+      bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn);
+      wrap.appendChild(bar);
+
+      const inputs = [];
+      if (placeholders.length > 0) {
+        const fieldsDiv = document.createElement('div');
+        fieldsDiv.className = 'prompt-fields';
+        placeholders.forEach((tok, fIdx) => {
+          const clean = tok.slice(1, -1);
+          const parts = clean.split(':');
+          const labelTxt = parts[0].trim();
+          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+          const fWrap = document.createElement('div');
+          fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label');
+          const inpId = origId + '_f_' + fIdx;
+          lbl.setAttribute('for', inpId);
+          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
+          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap);
+          inputs.push(inp);
+        });
+        wrap.appendChild(fieldsDiv);
+      }
+
+      const ta = document.createElement('textarea');
+      ta.className = 'prompt-editor'; ta.id = origId; ta.value = template;
+      ta.setAttribute('aria-label', 'Prompt modificabile');
+      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2));
+      wrap.appendChild(ta);
+
+      const rebuildFromInputs = () => {
+        let out = template;
+        inputs.forEach(inp => {
+          const val = inp.value.trim();
+          if (val) out = out.split(inp.dataset.token).join(val);
+        });
+        ta.value = out;
+      };
+      inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
+      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.textContent = '📋 Copia prompt modificato';
+      copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
+      const actDiv = document.createElement('div');
+      actDiv.className = 'prompt-actions';
+      actDiv.appendChild(copyBtn);
+      wrap.appendChild(actDiv);
+
+      pre.parentNode.replaceChild(wrap, pre);
+    });
+  }
+  initInteractivePrompts();
+  show(0);
+</script>
+</body>
+</html>

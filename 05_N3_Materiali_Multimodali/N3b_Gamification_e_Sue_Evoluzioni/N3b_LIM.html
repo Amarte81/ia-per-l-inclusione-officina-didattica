@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N3b — Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #37474f;
+    --soft: #eceff1;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .cover-title {
+    font-size: clamp(26px, 3.2vw, 40px);
+    color: var(--accent);
+    margin: 8px 0 10px;
+    line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-title {
+    font-size: clamp(23px, 2.7vw, 33px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .card h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent); line-height: 1.3; }
+  .card p { margin: 0 0 12px; font-size: 17.5px; }
+  .big-text { font-size: 19.5px !important; font-weight: 600; }
+  .small-note { font-size: 15.5px !important; color: var(--muted); margin-top: 14px !important; }
+  ul, ol { margin: 0; padding-left: 24px; }
+  li { font-size: 17.5px; margin-bottom: 11px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  .toc-link {
+    background: none; border: none; padding: 0; font-family: inherit; font-size: inherit;
+    color: var(--text); text-align: left; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px;
+  }
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+
+  /* Widget Prompt Personalizzabile */
+  .prompt-customizer {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 12px; margin: 0 0 12px;
+  }
+  .prompt-customizer-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .prompt-reset-btn {
+    background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1; border-radius: 8px;
+    padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
+  .prompt-fields {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .prompt-field input {
+    font-family: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px;
+    border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text);
+  }
+  .prompt-field input:focus, .prompt-editor:focus {
+    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(55, 71, 79, 0.14);
+  }
+  .prompt-editor {
+    width: 100%; min-height: 110px; background: #ffffff; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px; line-height: 1.5; color: #0f172a; resize: vertical;
+  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Barra di navigazione a scomparsa (Desktop + Mobile) */
+  .nav-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.96); border-top: 2px solid var(--border);
+    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 12px; z-index: 20;
+    transform: translateY(115%); opacity: 0; pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
+  .nav-btn {
+    font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px;
+    border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--text);
+    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
+  .menu-fab {
+    position: fixed; right: 20px; bottom: 16px; z-index: 35;
+    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
+    border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 5px; background: var(--accent);
+    transition: width 0.2s ease; z-index: 30;
+  }
+  @media (max-width: 780px) {
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
+  }
+  @media print {
+    .nav-bar, .menu-fab, .progress, .copy-btn, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">N3b · OPZIONALE / FOGLIA</span>
+        <span class="meta">Incontro 2–3 · Nodo Opzionale &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
+      </div>
+      <h1 class="cover-title">Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Trasforma il ripasso in una sfida cooperativa senza ansia da cronometro, attivando la motivazione anche degli alunni più stanchi o demotivati.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N3 (Materiali Multimodali ad Alta Leggibilità)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Wordwall, Wayground (Quizizz) / Kahoot (modalità senza timer), Moduli Google Escape Room, Gemini Canvas</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li><button class="toc-link" onclick="show(1)">Gamification vs Game-Based Learning</button></li><li><button class="toc-link" onclick="show(2)">Le 3 evoluzioni della Gamification</button></li><li><button class="toc-link" onclick="show(3)">5 regole d&#x27;oro per la Gamification Inclusiva</button></li><li><button class="toc-link" onclick="show(4)">Laboratorio pratico: Crea il tuo gioco inclusivo (35 min)</button></li>
+            <li><button class="toc-link" onclick="show(5)">Prompt personalizzabili e Checklist</button></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">N3b · Slide 2 di 6</span>
+        <span class="meta">Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo</span>
+      </div>
+      <h1 class="slide-title">Gamification vs Game-Based Learning</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Gamification (elementi di gioco)</h2>
+          <ul><li>Inserisce <strong>meccaniche ludiche</strong> dentro attività di studio reali.</li><li>Esempi: missioni a tappe, badge di progresso, barre di avanzamento, ruoli di squadra.</li><li>L&#x27;obiettivo resta l&#x27;apprendimento della disciplina.</li><li>Aumenta la partecipazione e il senso di competenza.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Game-Based Learning (imparare giocando)</h2>
+          <ul><li>Usa un <strong>vero gioco completo</strong> (da tavolo o digitale) per far scoprire concetti.</li><li>Esempi: <strong>Escape Room didattica</strong>, <strong>Libro-game</strong> a scelte, memory storico.</li><li>L&#x27;errore diventa parte naturale del gioco: <strong>riprovi subito</strong> senza vergogna.</li><li>Ideale per consolidare il metodo di studio nelle ore pomeridiane.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">N3b · Slide 3 di 6</span>
+        <span class="meta">Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo</span>
+      </div>
+      <h1 class="slide-title">Le 3 evoluzioni della Gamification</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Dalla 1.0 (classifiche) alla 2.0 (cooperativa)</h2>
+          <ul><li><strong>Gamification 1.0 (PBL)</strong>: Punti, Badge e Classifiche veloci. <em>Rischio</em>: chi legge piano (DSA, NAI) finisce sempre ultimo e si scoraggia.</li><li><strong>Gamification 2.0 (Narrativa e Cooperativa)</strong>: sfide a <strong>squadre</strong>, missioni con storia, <strong>Escape Room</strong> dove ognuno porta un talento diverso.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Gamification 3.0 (Adattiva con l&#x27;IA)</h2>
+          <ul><li><strong>Mini-giochi su misura</strong> costruiti in 2 minuti con <strong>Gemini Canvas</strong>.</li><li>Storia e sfide ambientate negli <strong>interessi reali</strong> dell&#x27;alunno (calcio, anime, spazio, musica).</li><li>Singolo file HTML con font <strong>Lexend</strong>, sintesi vocale e <strong>zero login</strong>.</li><li>Difficoltà calibrata sul PEI del singolo studente.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">N3b · Slide 4 di 6</span>
+        <span class="meta">Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo</span>
+      </div>
+      <h1 class="slide-title">5 regole d&#x27;oro per la Gamification Inclusiva</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Come eliminare l&#x27;ansia da gioco</h2>
+          <ul><li><strong>1. Disattiva il timer punitivo</strong>: su Kahoot, Wayground (Quizizz) e Wordwall togli i punti legati alla velocità.</li><li><strong>2. Premia il miglioramento personale</strong>: conta il progresso rispetto a ieri, invece del podio unico.</li><li><strong>3. Offri tentativi multipli</strong>: ogni errore sblocca un piccolo indizio.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Strumenti pronti per la scuola media</h2>
+          <ul><li><strong>Wordwall</strong> (gratuito fino a 5 risorse): abbinamenti visivi, ruota, carte.</li><li><strong>Wayground (ex Quizizz) / Kahoot</strong>: usa la modalità <em>Assegna a casa</em> o <em>Squadre</em> con lettura vocale.</li><li><strong>Moduli Google (Escape Room)</strong>: 3 sezioni bloccate da parole chiave o indovinelli.</li><li><strong>Gemini Canvas</strong>: genera Memory, Cruciverba facilitati e Avventure a scelte in HTML.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">N3b · Slide 5 di 6</span>
+        <span class="meta">Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo</span>
+      </div>
+      <h1 class="slide-title">Laboratorio pratico: Crea il tuo gioco inclusivo (35 min)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Scegli una delle 2 piste</h2>
+          <ul><li><strong>Pista A — Escape Room su Moduli Google</strong>: usa il Prompt A per progettare 3 stanze con 3 enigmi facili sul capitolo di <code>N3</code>.</li><li><strong>Pista B — Mini-Gioco HTML in Gemini Canvas</strong>: usa il Prompt B per generare subito un Memory o una mini-avventura a scelte.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Collaudo in coppia</h2>
+          <ul><li>Fai provare il gioco al collega di banco in 3 minuti.</li><li>Controlla: pulsanti grandi? Frasi corte? Zero ansia da cronometro?</li><li>Salva il file HTML o il link nel tuo Kit come <code>03b_Gioco_Inclusivo</code>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <span class="badge">N3b · Operativo</span>
+        <span class="meta">Prompt personalizzabili e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt personalizzabili e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          
+          <h2>📋 Prompt A — Progetta una Mini-Escape Room in 3 stanze (Moduli Google)</h2>
+          <pre class="prompt-box" id="promptN3bA">Agisci come docente di scuola media esperto di gamification inclusiva.
+Argomento: [argomento: es. L&#x27;Antico Egitto] — Classe: [classe: es. 1ª media] — Tema narrativo: [ambientazione: es. esplorazione di una piramide misteriosa].
+Progetta una Mini-Escape Room di 3 stanze (durata 15 minuti) realizzabile con Moduli Google.
+Per ogni stanza scrivi: (1) breve testo narrativo di 3 righe in forma attiva, (2) 1 enigma facile a scelta multipla o parola chiave,
+(3) 1 indizio gentile se lo studente sbaglia. Evita enigmi ambigui o doppie negazioni.</pre>
+          <h2 style="margin-top:16px;">📋 Prompt B — Avventura Interattiva / Memory HTML inclusivo (Gemini Canvas)</h2>
+          <pre class="prompt-box" id="promptN3bB">Attiva Canvas e crea un mini-gioco web in singolo file HTML per uno studente di [classe: es. 2ª media].
+Argomento: [argomento: es. Le fonti di energia rinnovabile] — Passione dello studente: [interesse: es. calcio / videogiochi / spazio].
+Tipo di gioco: [tipo: es. Memory a 6 coppie termine-definizione / Avventura a 5 scelte].
+Vincoli inclusivi: font Lexend grande, alto contrasto, zero timer, feedback incoraggiante a ogni mossa,
+pulsante &#x27;Leggi ad alta voce&#x27; in italiano (Web Speech API) e compatibilità con smartphone.</pre>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo N3b</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Il gioco elimina il cronometro punitivo e valorizza ogni tentativo.</li><li><span class='chk'>☐</span> Il linguaggio usa frasi brevi, font leggibile e consegne chiare.</li><li><span class='chk'>☐</span> Lo studente può giocare anche a casa da smartphone o tablet senza login.</li><li><span class='chk'>☐</span> Ho salvato il gioco (HTML o link Modulo) nella cartella del Kit.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 6</span></button>
+<nav class="nav-bar">
+  <div class="nav-group">
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/N3b_Gamification_e_Sue_Evoluzioni/N3b_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn nav-close-btn" onclick="setNavOpen(false)" title="Nascondi menù" aria-label="Nascondi menù">✕</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    const txt = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('counter').textContent = txt;
+    if (fabCounterEl) fabCounterEl.textContent = txt;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function setNavOpen(open) {
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') document.activeElement.blur();
+      return;
+    }
+    if (e.key === 'Escape') { setNavOpen(false); return; }
+    if (e.key === 'm' || e.key === 'M') { setNavOpen(!navBarEl.classList.contains('open')); return; }
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  function copyTextRobust(text, btn) {
+    const done = () => {
+      const old = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = old;
+      btn.textContent = '✓ Prompt copiato!';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function initInteractivePrompts() {
+    const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
+    document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
+      const template = pre.textContent.trim();
+      const origId = pre.id || ('promptEd_' + idx);
+      const rawMatches = template.match(/\[[^\]]+\]/g) || [];
+      const placeholders = [];
+      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-customizer';
+      const bar = document.createElement('div');
+      bar.className = 'prompt-customizer-bar';
+      bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn);
+      wrap.appendChild(bar);
+
+      const inputs = [];
+      if (placeholders.length > 0) {
+        const fieldsDiv = document.createElement('div');
+        fieldsDiv.className = 'prompt-fields';
+        placeholders.forEach((tok, fIdx) => {
+          const clean = tok.slice(1, -1);
+          const parts = clean.split(':');
+          const labelTxt = parts[0].trim();
+          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+          const fWrap = document.createElement('div');
+          fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label');
+          const inpId = origId + '_f_' + fIdx;
+          lbl.setAttribute('for', inpId);
+          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
+          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap);
+          inputs.push(inp);
+        });
+        wrap.appendChild(fieldsDiv);
+      }
+
+      const ta = document.createElement('textarea');
+      ta.className = 'prompt-editor'; ta.id = origId; ta.value = template;
+      ta.setAttribute('aria-label', 'Prompt modificabile');
+      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2));
+      wrap.appendChild(ta);
+
+      const rebuildFromInputs = () => {
+        let out = template;
+        inputs.forEach(inp => {
+          const val = inp.value.trim();
+          if (val) out = out.split(inp.dataset.token).join(val);
+        });
+        ta.value = out;
+      };
+      inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
+      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.textContent = '📋 Copia prompt modificato';
+      copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
+      const actDiv = document.createElement('div');
+      actDiv.className = 'prompt-actions';
+      actDiv.appendChild(copyBtn);
+      wrap.appendChild(actDiv);
+
+      pre.parentNode.replaceChild(wrap, pre);
+    });
+  }
+  initInteractivePrompts();
+  show(0);
+</script>
+</body>
+</html>

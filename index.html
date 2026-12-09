@@ -827,18 +827,42 @@ const NODES = {
     tools: "Gemini, Google Docs (font Lexend), Google Slides",
     source: "Spina dorsale",
     utility: "Adatti un capitolo del libro in 2 livelli di lettura + glossario quotidiano + mappa Slides, subito pronto per DSA, disabilità cognitiva, ADHD e NAI.",
-    children: ["N3a", "N4", "E_B"],
+    children: ["N3a", "N3b", "N3c", "N4", "E_B"],
     defaultSelected: true
   },
   N3a: {
     id: "N3a", enc: "Incontro 2 (14 Dic)", type: "leaf", duration: "45–60 min",
     folder: "05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi",
-    title: "Foglia ai Tavoli: Storie Sociali, CAA & Supporti Visivi Strutturati",
+    title: "Foglia ai Tavoli: Storie Sociali & Supporti Visivi Strutturati",
     prereqs: ["N3"],
     prereqNote: "Estende i principi di accessibilità visiva di N3 a bisogni comunicativi complessi.",
     tools: "Gemini, Google Slides, ARASAAC",
     source: "Nodo specialistico",
     utility: "Crei agende visive, routine strutturate e brevi storie sociali per alunni nello spettro autistico o con ansia scolastica, rendendo prevedibili i momenti critici della giornata.",
+    children: [],
+    defaultSelected: false
+  },
+  N3b: {
+    id: "N3b", enc: "Incontro 2–3 · Opzionale", type: "leaf", duration: "45–60 min",
+    folder: "05_N3_Materiali_Multimodali/N3b_Gamification_e_Sue_Evoluzioni",
+    title: "Opzionale: Gamification e Sue Evoluzioni (dal Quiz al Game-Based Learning)",
+    prereqs: ["N3"],
+    prereqNote: "Trasforma i contenuti semplificati di N3 in sfide cooperative senza ansia da cronometro.",
+    tools: "Wordwall, Wayground (Quizizz)/Kahoot senza timer, Moduli Google Escape Room, Gemini Canvas",
+    source: "Nodo opzionale",
+    utility: "Passi dalle classifiche ansiogene (1.0) alle Escape Room cooperative (2.0) fino ai mini-giochi HTML su misura con Gemini Canvas (3.0), motivando anche gli alunni più stanchi.",
+    children: [],
+    defaultSelected: false
+  },
+  N3c: {
+    id: "N3c", enc: "Incontro 2 · Opzionale", type: "leaf", duration: "45–60 min",
+    folder: "05_N3_Materiali_Multimodali/N3c_CAA_Comunicare_con_le_Immagini",
+    title: "Opzionale: CAA — Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)",
+    prereqs: ["N3"],
+    prereqNote: "Complementare a N3a: traduce bisogni e contenuti in pittogrammi ARASAAC, tabelle a colori Fitzgerald e comunicatori digitali.",
+    tools: "ARASAAC, Cboard, AsTeRICS Grid, Google Slides, Gemini",
+    source: "Nodo opzionale",
+    utility: "Costruisci tabelle comunicative a tema, Passaporto Comunicativo e testi in simboli adatti agli 11–14 anni per autismo non verbale, disabilità complessa e alunni NAI neo-arrivati.",
     children: [],
     defaultSelected: false
   },
@@ -899,8 +923,20 @@ const NODES = {
     tools: "NotebookLM (Audio Overview, Mappe, FAQ), QR Code, Chrome/Docs Accessibilità",
     source: "Modulo assorbito obbligatorio (Accessibilità, autonomia e studio 2h)",
     utility: "Consegni allo studente 11–14enne podcast audio di ripasso, flashcard HTML e strumenti di sintesi/dettatura vocale usabili a casa in totale autonomia SENZA bisogno di account IA.",
-    children: ["N6", "E_A"],
+    children: ["N5a", "N6", "E_A"],
     defaultSelected: true
+  },
+  N5a: {
+    id: "N5a", enc: "Incontro 3 · Opzionale", type: "leaf", duration: "45–60 min",
+    folder: "06_N5_Autonomia_Casa_CanaleA/N5a_Strumenti_Digitali_Inclusivi_No_IA",
+    title: "Opzionale: Strumenti Digitali Inclusivi NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)",
+    prereqs: ["N5"],
+    prereqNote: "Completa l'autonomia con strumenti gratuiti ammessi anche durante verifiche ufficiali ed Esame di Stato (senza IA).",
+    tools: "Chrome Modalità lettura, LeggiXme, Read Aloud, Docs Digitazione vocale, Gboard, LibroAID, Polypad, GeoGebra, Time Timer",
+    source: "Nodo opzionale",
+    utility: "Costruisci una cassetta degli attrezzi 100% gratuita e indipendente dall'IA (lettura vocale, dettatura, libri digitali, matematica visiva, timer) usabile a scuola, alle verifiche e a casa.",
+    children: [],
+    defaultSelected: false
   },
   N6: {
     id: "N6", enc: "Incontro 4 (21 Dic)", type: "bivio", duration: "75 min",
