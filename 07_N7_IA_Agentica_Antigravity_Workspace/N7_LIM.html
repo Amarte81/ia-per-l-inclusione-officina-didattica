@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N7 — IA Agentica Base: Google Antigravity + Google Workspace (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #5e35b1;
+    --soft: #ede7f6;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--accent);
+    margin: 8px 0 24px;
+    line-height: 1.25;
+  }
+  .slide-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .accent-card {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  .big-text {
+    font-size: 20px !important;
+    font-weight: 600;
+  }
+  .small-note {
+    font-size: 16px !important;
+    color: var(--muted);
+    margin-top: 16px !important;
+  }
+  ul, ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+  .toc-list li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .chk-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .chk {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 0 0 14px;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Navigation bar */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 90px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
+  @media print {
+    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">N7 · IA AGENTICA</span>
+        <span class="meta">Incontro 4 · 21 Dicembre (Bivio 3A) &nbsp;•&nbsp; ⏱ 85 minuti</span>
+      </div>
+      <h1 class="cover-title">IA Agentica Base: Google Antigravity + Google Workspace</h1>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Passa dal copia-incolla manuale alla delega sicura: l&#x27;agente legge la tua cartella Drive anonimizzata, impagina il riepilogo del Kit in Docs e prepara la bozza Gmail.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N2 (PEI) + N3 (Materiali) + N5 (Autonomia) — Cartella Kit popolata</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Google Antigravity (account personale) + Plugin Drive, Docs, Gmail (Piano B: Gemini Gems)</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li>Dal Chatbot all&#x27;Agente IA</li><li>Sicurezza e Account Personale</li><li>Confronto nell&#x27;ecosistema Google</li><li>Laboratorio 8 — Assemblaggio Agentico (65 minuti)</li>
+            <li>Prompt pronto e Checklist operativa</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">N7 · Slide 2 di 6</span>
+        <span class="meta">IA Agentica Base: Google Antigravity + Google Workspace</span>
+      </div>
+      <h1 class="slide-title">Dal Chatbot all&#x27;Agente IA</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Come lavoriamo con un Chatbot</h2>
+          <ul><li>Apri la chat, incolli il testo e copi la risposta.</li><li>Apri Google Drive, crei un nuovo documento e incolli.</li><li>Apri Gmail, scrivi l&#x27;email e incolli tutti i link uno a uno.</li><li>Ogni passaggio manuale consuma tempo prezioso.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Come lavoriamo con Google Antigravity</h2>
+          <ul><li><strong>Google Antigravity</strong> collega l&#x27;IA direttamente a <strong>Drive, Docs, Sheets e Gmail</strong>.</li><li>Tu dai un obiettivo chiaro in più passi.</li><li>L&#x27;agente legge i file della tua cartella e crea il documento formattato.</li><li>L&#x27;agente si ferma prima di inviare email: <strong>tu controlli e approvi</strong>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">N7 · Slide 3 di 6</span>
+        <span class="meta">IA Agentica Base: Google Antigravity + Google Workspace</span>
+      </div>
+      <h1 class="slide-title">Sicurezza e Account Personale</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Perché usiamo l&#x27;account personale oggi</h2>
+          <ul><li>Molti domini scolastici bloccano ancora i connettori OAuth esterni.</li><li>Con l&#x27;account personale colleghi i plugin <strong>gdrive, gdocs, gmail</strong> in 2 minuti.</li><li>Chi preferisce restare su account scuola segue la demo live e usa il <strong>Piano B</strong> (Gemini + Drive).</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Le 3 regole ferree per gli Agenti IA</h2>
+          <ul><li><strong>1. Solo cartelle anonime</strong>: punta l&#x27;agente solo su <code>Kit_Inclusione_[Pseudonimo]</code>.</li><li><strong>2. Zero invii automatici</strong>: chiedi sempre <em>&quot;crea una bozza, fermati prima di inviare&quot;</em>.</li><li><strong>3. Verifica ogni file</strong>: apri sempre il Google Doc generato e controllalo.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">N7 · Slide 4 di 6</span>
+        <span class="meta">IA Agentica Base: Google Antigravity + Google Workspace</span>
+      </div>
+      <h1 class="slide-title">Confronto nell&#x27;ecosistema Google</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Gemini Gems &amp; Workspace Flows</h2>
+          <ul><li><strong>Gemini Gems</strong>: ottimi per conversazioni ripetibili (es. Tutor Socratico).</li><li><strong>Workspace Flows</strong>: automazioni a regole dentro Workspace a pagamento.</li><li>Ideali per compiti semplici e lineari.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Google Antigravity</h2>
+          <ul><li>Agente completo che <strong>ragiona, legge file, crea documenti e siti HTML</strong>.</li><li>Gestisce progetti organici multi-file in autonomia supervisionata.</li><li>Supporta <strong>Skills</strong> personalizzate per salvare le tue regole didattiche.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">N7 · Slide 5 di 6</span>
+        <span class="meta">IA Agentica Base: Google Antigravity + Google Workspace</span>
+      </div>
+      <h1 class="slide-title">Laboratorio 8 — Assemblaggio Agentico (65 minuti)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Il flusso in 4 passi</h2>
+          <ul><li><strong>1.</strong> Collega i plugin <code>gdrive</code>, <code>gdocs</code> e <code>gmail</code> su Antigravity.</li><li><strong>2.</strong> Chiedi di leggere tutti i file dentro <code>Kit_Inclusione_[Pseudonimo]</code>.</li><li><strong>3.</strong> Fai generare <code>Scheda_Sintesi_Kit_[Pseudonimo]</code> in Google Docs (indice + tabella obiettivi + link).</li><li><strong>4.</strong> Fai preparare una <strong>bozza Gmail</strong> (senza invio) per presentare il Kit.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Piano B (se qualcuno ha limiti tecnici)</h2>
+          <ul><li>Lavora in coppia con un collega che ha collegato Antigravity.</li><li>Oppure organizza la cartella Drive e la bozza su <strong>Google Classroom</strong> con Gemini.</li><li>Tutti chiudono il laboratorio con il <strong>Kit Inclusione</strong> completo e ordinato.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <span class="badge">N7 · Operativo</span>
+        <span class="meta">Prompt pronto e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>📋 Prompt pronto (copia in Antigravity)</h2>
+          <pre class="prompt-box" id="promptText">Lavora solo sui file anonimizzati nella mia cartella Google Drive &#x27;Kit_Inclusione_[Pseudonimo]&#x27;.
+Esegui questi 4 passaggi in ordine e fermati prima di qualsiasi invio o condivisione:
+1. Leggi i file presenti nella cartella (Scheda Caso-Studio ICF, materiale adattato e verifica).
+2. Crea nella stessa cartella un Google Doc ordinato chiamato &#x27;Scheda_Sintesi_Kit_[Pseudonimo]&#x27;
+   con indice dei materiali, tabella obiettivi PEI e guida rapida per lo studio a casa.
+3. Salva una BOZZA in Gmail (fermati prima dell&#x27;invio) con tono accogliente per la famiglia.
+4. Dammi i link diretti ai file creati così li controllo di persona.</pre>
+          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ho verificato che la cartella letta dall&#x27;agente sia anonimizzata al 100%.</li><li><span class='chk'>☐</span> L&#x27;agente ha creato la Scheda di Sintesi in Google Docs dentro la cartella giusta.</li><li><span class='chk'>☐</span> La comunicazione Gmail resta salvata in <strong>Bozze</strong> pronta per la mia revisione.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<nav class="nav-bar">
+  <div class="nav-group">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  function copyPrompt() {
+    const txt = document.getElementById('promptText').textContent;
+    navigator.clipboard?.writeText(txt);
+    alert('Prompt copiato negli appunti!');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

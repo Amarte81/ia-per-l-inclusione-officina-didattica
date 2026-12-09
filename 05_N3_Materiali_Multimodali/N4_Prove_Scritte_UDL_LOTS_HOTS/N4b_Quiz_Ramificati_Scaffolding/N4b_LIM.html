@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N4b — Quiz Digitali Accessibili e Ramificati con Scaffolding (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #37474f;
+    --soft: #eceff1;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--accent);
+    margin: 8px 0 24px;
+    line-height: 1.25;
+  }
+  .slide-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .accent-card {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  .big-text {
+    font-size: 20px !important;
+    font-weight: 600;
+  }
+  .small-note {
+    font-size: 16px !important;
+    color: var(--muted);
+    margin-top: 16px !important;
+  }
+  ul, ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+  .toc-list li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .chk-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .chk {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 0 0 14px;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Navigation bar */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 90px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
+  @media print {
+    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">N4b · FOGLIA / EXTRA</span>
+        <span class="meta">Incontro 3 · Foglia ai Tavoli &nbsp;•&nbsp; ⏱ 45 minuti</span>
+      </div>
+      <h1 class="cover-title">Quiz Digitali Accessibili e Ramificati con Scaffolding</h1>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Trasforma l&#x27;errore in un aiuto immediato: se lo studente sbaglia, il quiz apre un suggerimento guidato e gli permette di riprovare.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N4 (Prove Scritte UDL)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Moduli Google (sezioni ramificate), Google Gemini (Canvas)</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li>Dal quiz punitivo al quiz con Scaffolding</li><li>Costruirlo in 15 minuti su Moduli Google</li><li>Laboratorio ai tavoli (45 minuti)</li>
+            <li>Prompt pronto e Checklist operativa</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">N4b · Slide 2 di 5</span>
+        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+      </div>
+      <h1 class="slide-title">Dal quiz punitivo al quiz con Scaffolding</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Il limite del quiz classico</h2>
+          <ul><li>Lo studente risponde, vede una croce rossa e accumula frustrazione.</li><li>Il voto finale chiude la prova e ferma l&#x27;apprendimento.</li><li>L&#x27;alunno con ADHD o ansia abbandona dopo due errori di fila.</li><li>Manca il ponte tra errore e spiegazione chiara.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Come funziona la ramificazione</h2>
+          <ul><li><strong>Risposta corretta</strong> → messaggio di conferma e passaggio alla domanda successiva.</li><li><strong>Risposta errata</strong> → salto automatico a una <strong>Sezione Aiuto</strong>.</li><li>La Sezione Aiuto mostra un indizio breve (o un&#x27;immagine/audio).</li><li>Poi il modulo riporta lo studente a <strong>riprovare con successo</strong>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">N4b · Slide 3 di 5</span>
+        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+      </div>
+      <h1 class="slide-title">Costruirlo in 15 minuti su Moduli Google</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Struttura minima (3 domande pilota)</h2>
+          <ul><li><strong>Sezione 1</strong>: Domanda 1 a scelta multipla (3 opzioni chiare).</li><li><strong>Sezione 2 (Aiuto 1)</strong>: breve spiegazione + esempio concreto → rimanda a Sezione 1.</li><li><strong>Sezione 3</strong>: Domanda 2 → se corretta avanza, se errata va ad <strong>Aiuto 2</strong>.</li><li>Attiva nei 3 puntini della domanda: <em>&quot;Vai alla sezione in base alla risposta&quot;</em>.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Alternativa ultra-rapida: Gemini Canvas</h2>
+          <ul><li>Puoi chiedere a <strong>Gemini Canvas</strong> un file <strong>HTML interattivo</strong>.</li><li>Include pulsanti grandi, font <strong>Lexend</strong> e pulsante <strong>Leggi ad alta voce</strong>.</li><li>Funziona su smartphone, tablet e PC <strong>senza login</strong>.</li><li>Perfetto per l&#x27;allenamento a casa in autonomia.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">N4b · Slide 4 di 5</span>
+        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+      </div>
+      <h1 class="slide-title">Laboratorio ai tavoli (45 minuti)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Passaggi pratici</h2>
+          <ul><li>1. Chiedi a Gemini 3 domande con <strong>indizio di recupero</strong> per ogni errore.</li><li>2. Crea il mini-modulo ramificato su <strong>Moduli Google</strong> (oppure HTML in Canvas).</li><li>3. Fai il <strong>collaudo in coppia</strong>: il collega sbaglia apposta per testare il salto.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Consigli di accessibilità</h2>
+          <ul><li>Usa massimo <strong>3 opzioni</strong> per ogni domanda chiusa.</li><li>Disattiva timer ansiogeni e limiti di tempo rigidi.</li><li>Inserisci il link del modulo nel tuo Kit Inclusione su Drive.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">N4b · Operativo</span>
+        <span class="meta">Prompt pronto e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>📋 Prompt pronto (copia in Gemini)</h2>
+          <pre class="prompt-box" id="promptText">Parti dal testo semplificato di N3: [incolla testo].
+Progetta 3 domande a scelta multipla (3 opzioni ciascuna) per un Modulo Google ramificato.
+Per ogni domanda scrivi:
+(1) consegna breve in forma attiva,
+(2) messaggio breve di rinforzo per la risposta corretta,
+(3) una &#x27;Sezione Aiuto&#x27; di 3 righe con un esempio concreto per guidare lo studente se sbaglia.</pre>
+          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ogni domanda ha massimo 3 opzioni chiare e brevi.</li><li><span class='chk'>☐</span> Ogni risposta errata porta a un aiuto concreto prima di riprovare.</li><li><span class='chk'>☐</span> Ho testato tutti i collegamenti in modalità Anteprima.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<nav class="nav-bar">
+  <div class="nav-group">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 5</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  function copyPrompt() {
+    const txt = document.getElementById('promptText').textContent;
+    navigator.clipboard?.writeText(txt);
+    alert('Prompt copiato negli appunti!');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

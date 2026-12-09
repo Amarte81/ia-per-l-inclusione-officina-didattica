@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E_C — Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #37474f;
+    --soft: #eceff1;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--accent);
+    margin: 8px 0 24px;
+    line-height: 1.25;
+  }
+  .slide-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .accent-card {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  .big-text {
+    font-size: 20px !important;
+    font-weight: 600;
+  }
+  .small-note {
+    font-size: 16px !important;
+    color: var(--muted);
+    margin-top: 16px !important;
+  }
+  ul, ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+  .toc-list li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .chk-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .chk {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 0 0 14px;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Navigation bar */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 90px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
+  @media print {
+    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">E_C · FOGLIA / EXTRA</span>
+        <span class="meta">Incontro 1 · Sezione Facoltativa &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
+      </div>
+      <h1 class="cover-title">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</h1>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Aiuta chi parte da zero a capire davvero cosa succede sotto il cofano. Offre spunti chiari da spiegare anche agli alunni.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N0b (Glossario Essenziale sull&#x27;IA)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Dispensa illustrata Modulo Extra C (già importata in questa cartella Drive)</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li>Dalla nascita dell&#x27;IA a oggi (1956–2026)</li><li>Le macchine pensano davvero?</li><li>Machine Learning, Reti Neurali e Deep Learning</li><li>Dalla teoria alla pratica in classe</li>
+            <li>Prompt pronto e Checklist operativa</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">E_C · Slide 2 di 6</span>
+        <span class="meta">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</span>
+      </div>
+      <h1 class="slide-title">Dalla nascita dell&#x27;IA a oggi (1956–2026)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Come nasce il termine</h2>
+          <ul><li>Nel <strong>1956</strong> John McCarthy conia il nome <em>Artificial Intelligence</em> al Dartmouth College.</li><li>L&#x27;<strong>IA debole</strong> risolve compiti precisi (tradurre, classificare, riassumere).</li><li>L&#x27;<strong>IA forte</strong> resta un obiettivo teorico: una macchina con coscienza propria.</li><li>Tutti gli strumenti scolastici odierni appartengono all&#x27;<strong>IA debole</strong>.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Dai Sistemi Esperti all&#x27;IA moderna</h2>
+          <ul><li>Negli anni &#x27;60–&#x27;80 i <strong>Sistemi Esperti</strong> seguivano regole fisse <em>Se → Allora</em>.</li><li>I limiti di queste regole portarono agli <em>inverni dell&#x27;IA</em>.</li><li>Oggi le macchine imparano direttamente dai <strong>dati</strong> (<strong>Machine Learning</strong>).</li><li>La grande potenza di calcolo ha reso possibile l&#x27;<strong>IA Generativa</strong>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">E_C · Slide 3 di 6</span>
+        <span class="meta">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</span>
+      </div>
+      <h1 class="slide-title">Le macchine pensano davvero?</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Test di Turing e Stanza Cinese</h2>
+          <ul><li>Nel <strong>1950</strong> Alan Turing propone il <em>Gioco dell&#x27;Imitazione</em>.</li><li>Una macchina supera il test se dialoga in modo indistinguibile da un umano.</li><li>Il filosofo <strong>John Searle</strong> risponde con la <strong>Stanza Cinese</strong>.</li><li>Manipolare simboli con abilità <strong>equivale a calcolo</strong>, distinto dalla comprensione reale.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Implicazione per la scuola</h2>
+          <ul><li>L&#x27;IA simula bene il linguaggio ma <strong>prova zero emozioni</strong>.</li><li>Luciano Floridi parla di <strong>Quarta Rivoluzione</strong> informazionale.</li><li>La relazione educativa resta una competenza solo umana.</li><li>Usiamo l&#x27;IA come <strong>strumento amplificatore</strong> del docente.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">E_C · Slide 4 di 6</span>
+        <span class="meta">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</span>
+      </div>
+      <h1 class="slide-title">Machine Learning, Reti Neurali e Deep Learning</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Come impara una macchina</h2>
+          <ul><li><strong>Apprendimento Supervisionato</strong>: il sistema studia esempi con risposta corretta.</li><li><strong>Apprendimento Non Supervisionato</strong>: il sistema raggruppa dati simili da solo.</li><li><strong>Apprendimento con Rinforzo</strong>: il sistema migliora tramite premi ed errori.</li><li>Ogni decisione dipende dalla qualità dei <strong>dati di addestramento</strong>.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Reti Neurali e Deep Learning</h2>
+          <ul><li>Il <strong>Percettrone</strong> imita in modo semplice un neurone biologico.</li><li>Il <strong>Deep Learning</strong> impila molti strati di neuroni artificiali.</li><li>La <strong>Backpropagation</strong> corregge gli errori a ritroso durante l&#x27;addestramento.</li><li>Così nascono i traduttori, la sintesi vocale e <strong>Google Gemini</strong>.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">E_C · Slide 5 di 6</span>
+        <span class="meta">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</span>
+      </div>
+      <h1 class="slide-title">Dalla teoria alla pratica in classe</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Bias e limiti da conoscere</h2>
+          <ul><li>Se i dati contengono stereotipi, l&#x27;IA ripete gli stereotipi (<strong>bias</strong>).</li><li>Il modello statistico può sbagliare calcoli complessi o citazioni.</li><li>La verifica critica del docente protegge la qualità didattica.</li><li>Insegnare questi limiti costruisce <strong>cittadinanza digitale</strong>.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Risorsa completa pronta</h2>
+          <ul><li>Trovi la versione integrale illustrata in questa cartella.</li><li>File: <strong>Modulo Extra C - Introduzione Teorica all&#x27;IA</strong>.</li><li>Contiene 7 parti Easy-to-Read e il glossario completo.</li><li>Puoi usare singole sezioni per lezioni di Educazione Civica.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="5">
+      <div class="slide-header">
+        <span class="badge">E_C · Operativo</span>
+        <span class="meta">Prompt pronto e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>📋 Prompt pronto (copia in Gemini)</h2>
+          <pre class="prompt-box" id="promptText">Trasforma il concetto di &#x27;Apprendimento Supervisionato&#x27; in un breve gioco di 5 minuti
+per una classe di 1ª media con alunni con BES.
+Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre>
+          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Distingue chiaramente <strong>IA debole</strong> e <strong>IA forte</strong>.</li><li><span class='chk'>☐</span> Capisce la differenza tra <strong>programmazione tradizionale</strong> e <strong>Machine Learning</strong>.</li><li><span class='chk'>☐</span> Sa spiegare agli alunni perché l&#x27;IA calcola statistiche ma prova zero emozioni.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<nav class="nav-bar">
+  <div class="nav-group">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  function copyPrompt() {
+    const txt = document.getElementById('promptText').textContent;
+    navigator.clipboard?.writeText(txt);
+    alert('Prompt copiato negli appunti!');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

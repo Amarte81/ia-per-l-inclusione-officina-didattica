@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N6 — Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #b06000;
+    --soft: #fef7e0;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--accent);
+    margin: 8px 0 24px;
+    line-height: 1.25;
+  }
+  .slide-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .accent-card {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  .big-text {
+    font-size: 20px !important;
+    font-weight: 600;
+  }
+  .small-note {
+    font-size: 16px !important;
+    color: var(--muted);
+    margin-top: 16px !important;
+  }
+  ul, ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+  .toc-list li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .chk-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .chk {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 0 0 14px;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Navigation bar */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 90px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
+  @media print {
+    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">N6 · BIVIO D'AULA</span>
+        <span class="meta">Incontro 4 · 21 Dicembre (Bivio 2A) &nbsp;•&nbsp; ⏱ 75 minuti</span>
+      </div>
+      <h1 class="cover-title">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</h1>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Trasforma Gemini in un allenatore paziente che fa ragionare lo studente passo passo insieme ai genitori, evitando i compiti copiati.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V.) + N5 (Autonomia a Casa — Canale A)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Google Gemini Gems, Google Docs</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li>Canale B: studio guidato a casa con i genitori</li><li>Collaudo con Role-Play in aula</li><li>La Mini-Guida di 1 pagina per la Famiglia</li>
+            <li>Prompt pronto e Checklist operativa</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">N6 · Slide 2 di 5</span>
+        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
+      </div>
+      <h1 class="slide-title">Canale B: studio guidato a casa con i genitori</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Quando attivare il Canale B</h2>
+          <ul><li>Quando lo studente usa il PC o il tablet <strong>insieme a un genitore</strong>.</li><li>I genitori vogliono aiutare ma spesso mancano di metodo o di tempo.</li><li>Senza regole chiare, l&#x27;IA rischia di fare i compiti al posto del ragazzo.</li><li>La soluzione è un <strong>Tutor Socratico</strong> configurato dal docente.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Cos&#x27;è un Gem &#x27;Anti-Copia&#x27;</h2>
+          <ul><li>Un <strong>Gem</strong> è una chat Gemini con istruzioni di comportamento fisse.</li><li>Regola 1: rifiuta con gentilezza di dare la soluzione pronta.</li><li>Regola 2: fa <strong>una sola domanda</strong> o dà <strong>un solo indizio</strong> per volta.</li><li>Regola 3: usa esempi vicini agli interessi del ragazzo e rinforzo positivo.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">N6 · Slide 3 di 5</span>
+        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
+      </div>
+      <h1 class="slide-title">Collaudo con Role-Play in aula</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Come testare il tuo Gem</h2>
+          <ul><li>Crea il Gem su <strong>gemini.google.com</strong> (sezione <em>Esplora Gem</em>).</li><li>Incolla le istruzioni del Tutor Socratico tarate sul tuo Caso-Studio.</li><li>Fingi di essere lo studente furbo: scrivi <em>&quot;Dimmi subito la risposta!&quot;</em>.</li><li>Verifica che il Gem mantenga la calma e proponga un piccolo passo.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Se l&#x27;account scuola blocca i Gems</h2>
+          <ul><li>Usa lo stesso testo come <strong>Prompt di Avvio</strong> salvato in un Google Doc.</li><li>Il genitore lo copia e incolla all&#x27;inizio della sessione di studio.</li><li>Il comportamento del Tutor Socratico resta identico.</li><li>Funziona su qualsiasi versione gratuita di Gemini.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">N6 · Slide 4 di 5</span>
+        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
+      </div>
+      <h1 class="slide-title">La Mini-Guida di 1 pagina per la Famiglia</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Cosa contiene il volantino (1 pagina)</h2>
+          <ul><li><strong>1.</strong> Come usare i materiali pronti del docente (podcast, mappe, flashcard).</li><li><strong>2.</strong> Le <strong>4 regole d&#x27;oro</strong> per usare l&#x27;IA insieme a casa (supervisione, zero dati personali, capire invece di copiare, controllo sul libro).</li><li><strong>3.</strong> Una <strong>routine serena di 20 minuti</strong> per studiare senza litigi.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Laboratorio pratico (65 minuti)</h2>
+          <ul><li><strong>Parte 1 (35 min)</strong>: costruisci e metti alla prova il tuo Gem Tutor Socratico.</li><li><strong>Parte 2 (30 min)</strong>: genera e personalizza la <strong>Mini-Guida Famiglia</strong> in Google Docs (font <strong>Lexend</strong>).</li><li>Salva entrambi nel tuo Kit Inclusione su Drive.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">N6 · Operativo</span>
+        <span class="meta">Prompt pronto e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>📋 Prompt pronto (copia in Gemini)</h2>
+          <pre class="prompt-box" id="promptText">Sei un tutor di studio paziente e incoraggiante per uno studente di [classe] media che studia a casa con i genitori.
+Il tuo scopo è renderlo autonomo: fornisci piccoli aiuti, lasciando sempre a lui il ragionamento.
+Regole fisse:
+1. Rifiuta con gentilezza di scrivere la soluzione finale pronta.
+2. Fai UNA sola domanda breve o dai UN solo piccolo indizio per messaggio.
+3. Usa frasi corte in forma attiva ed esempi legati a [interesse: es. calcio/musica].
+4. Valorizza ogni tentativo e, dopo 3 scambi, chiedi allo studente di spiegare con parole sue cosa ha capito.</pre>
+          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ho testato il Gem con una richiesta &#x27;furba&#x27; e ha guidato passo passo.</li><li><span class='chk'>☐</span> Il linguaggio del Gem usa frasi brevi e tono incoraggiante.</li><li><span class='chk'>☐</span> La Mini-Guida Famiglia entra in 1 sola pagina chiara e accogliente.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<nav class="nav-bar">
+  <div class="nav-group">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 5</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  function copyPrompt() {
+    const txt = document.getElementById('promptText').textContent;
+    navigator.clipboard?.writeText(txt);
+    alert('Prompt copiato negli appunti!');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

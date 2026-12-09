@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>E_D — Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #5e35b1;
+    --soft: #ede7f6;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 15px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .cover-title {
+    font-size: clamp(28px, 3.4vw, 42px);
+    color: var(--accent);
+    margin: 8px 0 24px;
+    line-height: 1.25;
+  }
+  .slide-title {
+    font-size: clamp(24px, 2.8vw, 34px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+  }
+  .accent-card {
+    background: var(--soft);
+    border-color: var(--accent);
+  }
+  .card h2 {
+    margin: 0 0 14px;
+    font-size: 20px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .card p {
+    margin: 0 0 12px;
+    font-size: 18px;
+  }
+  .big-text {
+    font-size: 20px !important;
+    font-weight: 600;
+  }
+  .small-note {
+    font-size: 16px !important;
+    color: var(--muted);
+    margin-top: 16px !important;
+  }
+  ul, ol {
+    margin: 0;
+    padding-left: 24px;
+  }
+  li {
+    font-size: 18px;
+    margin-bottom: 12px;
+    max-width: 58ch;
+  }
+  .toc-list li {
+    font-size: 16px;
+    margin-bottom: 8px;
+  }
+  .chk-list {
+    list-style: none;
+    padding-left: 0;
+  }
+  .chk {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.92em;
+  }
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    margin: 0 0 14px;
+  }
+  .copy-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Navigation bar */
+  .nav-bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+  }
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .nav-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .nav-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .counter {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--muted);
+    min-width: 90px;
+    text-align: center;
+  }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
+  @media print {
+    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+  
+    <section class="slide active" data-index="0">
+      <div class="slide-header">
+        <span class="badge">E_D · IA AGENTICA</span>
+        <span class="meta">Incontro 4 · 21 Dicembre (Bivio 3B — Avanzato) &nbsp;•&nbsp; ⏱ 120 minuti (estensione Lab 8)</span>
+      </div>
+      <h1 class="cover-title">Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App</h1>
+      <div class="two-col">
+        <div class="card accent-card">
+          <h2>🎯 Perché questo nodo serve</h2>
+          <p class="big-text">Per gruppi esperti: salva le tue regole Easy-to-Read come Skill riutilizzabile e automatizza il tracciamento ICF su Drive → Docs → Sheets.</p>
+          <p class="small-note"><strong>Prerequisiti:</strong> N7 (IA Agentica Base con Google Antigravity)</p>
+        </div>
+        <div class="card">
+          <h2>🧰 Strumenti e percorso</h2>
+          <p><strong>Strumenti:</strong> Google Antigravity (Skills), Google Drive, Google Docs, Google Sheets</p>
+          <p><strong>Indice delle slide:</strong></p>
+          <ol class="toc-list">
+            <li>Cos&#x27;è una Skill in Google Antigravity</li><li>Flusso Multi-App: Drive → Docs → Sheets</li><li>Laboratorio Avanzato (estensione Lab 8)</li>
+            <li>Prompt pronto e Checklist operativa</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+    
+    <section class="slide" data-index="1">
+      <div class="slide-header">
+        <span class="badge">E_D · Slide 2 di 5</span>
+        <span class="meta">Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App</span>
+      </div>
+      <h1 class="slide-title">Cos&#x27;è una Skill in Google Antigravity</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Il problema dei prompt ripetuti</h2>
+          <ul><li>Ogni settimana ripeti le stesse regole: font Lexend, frasi brevi, forma attiva, privacy ICF.</li><li>Ricopiare istruzioni lunghe ogni volta fa perdere tempo.</li><li>A volte dimentichi una regola importante.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>La potenza delle Skills</h2>
+          <ul><li>Una <strong>Skill</strong> è un piccolo manuale di istruzioni salvato nell&#x27;agente.</li><li>Quando chiedi un materiale didattico, Antigravity legge la Skill in automatico.</li><li>Ogni documento esce subito coerente con i tuoi standard inclusivi.</li><li>Puoi condividere la stessa Skill con tutto il dipartimento di sostegno.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="2">
+      <div class="slide-header">
+        <span class="badge">E_D · Slide 3 di 5</span>
+        <span class="meta">Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App</span>
+      </div>
+      <h1 class="slide-title">Flusso Multi-App: Drive → Docs → Sheets</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Cosa automatizzi in 1 richiesta</h2>
+          <ul><li><strong>Drive</strong>: l&#x27;agente legge le nuove unità didattiche nella cartella condivisa.</li><li><strong>Docs</strong>: genera la scheda Easy-to-Read e la verifica UDL nella cartella dell&#x27;alunno.</li><li><strong>Sheets</strong>: aggiorna un registro anonimo (<em>Pseudonimo | UDA | Obiettivo ICF | Stato</em>).</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Monitoraggio senza stress</h2>
+          <ul><li>A fine quadrimestre hai già lo storico pulito dei progressi.</li><li>Prepari i dati per il GLO in pochi minuti.</li><li>Ricorda: usa sempre <strong>codici pseudonimi</strong> (es. <code>ALUNNO_01</code>) sul foglio Sheets.</li><li>La tabella di corrispondenza nomi resta solo sul registro ufficiale della scuola.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="3">
+      <div class="slide-header">
+        <span class="badge">E_D · Slide 4 di 5</span>
+        <span class="meta">Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App</span>
+      </div>
+      <h1 class="slide-title">Laboratorio Avanzato (estensione Lab 8)</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>Sfida pratica</h2>
+          <ul><li><strong>1.</strong> Chiedi ad Antigravity di creare la tua Skill <code>didattica-inclusiva-easy-to-read</code>.</li><li><strong>2.</strong> Crea un Google Sheet <code>Monitoraggio_ICF_Anonimo</code> con 5 colonne.</li><li><strong>3.</strong> Testa la Skill generando una nuova scheda e aggiornando automaticamente una riga del foglio.</li></ul>
+        </div>
+        <div class="card soft-card">
+          <h2>Condivisione nel team</h2>
+          <ul><li>Esporta il file <code>SKILL.md</code> nella cartella condivisa del corso.</li><li>Ogni collega può importare la stessa Skill sul proprio Antigravity.</li><li>Così il dipartimento costruisce uno standard inclusivo condiviso.</li></ul>
+        </div>
+      </div>
+    </section>
+        
+    <section class="slide" data-index="4">
+      <div class="slide-header">
+        <span class="badge">E_D · Operativo</span>
+        <span class="meta">Prompt pronto e verifica finale</span>
+      </div>
+      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+      <div class="two-col">
+        <div class="card">
+          <h2>📋 Prompt pronto (copia in Antigravity)</h2>
+          <pre class="prompt-box" id="promptText">Crea una nuova Skill chiamata &#x27;sostegno-easy-to-read&#x27; con queste regole fisse:
+- scrivi sempre frasi brevi in forma attiva e zero doppie negazioni;
+- usa sempre pseudonimi e descrizioni ICF (zero dati sensibili);
+- quando preparo una nuova UDA, crea il Google Doc adattato nella cartella Drive del caso
+  e aggiungi una riga di monitoraggio nel Google Sheet &#x27;Monitoraggio_ICF_Anonimo&#x27;.</pre>
+          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+        </div>
+        <div class="card accent-card">
+          <h2>✅ Checklist del nodo</h2>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ho salvato una Skill riutilizzabile con le regole Easy-to-Read e Privacy ICF.</li><li><span class='chk'>☐</span> Ho collegato il flusso multi-app Drive → Docs → Sheets su dati anonimi.</li><li><span class='chk'>☐</span> Ho verificato manualmente il Google Doc e la riga aggiunta in Sheets.</li></ul>
+        </div>
+      </div>
+    </section>
+    
+</main>
+
+<nav class="nav-bar">
+  <div class="nav-group">
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 5</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  function copyPrompt() {
+    const txt = document.getElementById('promptText').textContent;
+    navigator.clipboard?.writeText(txt);
+    alert('Prompt copiato negli appunti!');
+  }
+  document.addEventListener('keydown', (e) => {
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+  show(0);
+</script>
+</body>
+</html>

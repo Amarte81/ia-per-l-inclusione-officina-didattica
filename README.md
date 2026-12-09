@@ -1,31 +1,36 @@
 # L'IA per l'inclusione: officina didattica (C2110831)
 
-Corso pomeridiano operativo di **15 ore** (4 incontri: 10, 14, 17 e 21 dicembre) per **docenti di sostegno della Scuola Secondaria di Primo Grado** (alunni 11–14 anni).
+Corso pomeridiano operativo di **15 ore** (4 incontri: 10, 14, 17 e 21 dicembre) per **docenti di sostegno della Scuola Secondaria di Primo Grado** (alunni 11–14 anni).  
 Ecosistema: **Google Gemini**, **NotebookLM**, **Google Antigravity (IA Agentica)** e **Google Workspace for Education**.
 
-## Standard dei materiali
-Ogni nodo del corso prevede due file nella propria cartella:
-- **`<ID>_LIM.html`**: presentazione widescreen per la proiezione sulla LIM (font **Lexend**, due colonne ben ordinate, alto contrasto).
-- **`<ID>_Dispensa.md`**: parte discorsiva **Easy-to-Read** per la lettura e la stampa (frasi brevi, forma attiva, nessuna doppia negazione).
+## Standard Easy-to-Read dei materiali
+Ogni nodo del corso contiene nella propria cartella:
+- **`<ID>_LIM.html`**: presentazione widescreen per la proiezione sulla LIM (font **Lexend**, due colonne ben ordinate, alto contrasto, vista completa/stampa).
+- **`<ID>_Dispensa.md`**: parte discorsiva **Easy-to-Read** per la lettura e la stampa (frasi brevi, forma attiva, zero doppie negazioni).
 
-## Struttura ad albero del corso (allineata a Google Drive)
+## Progettazione e Mappa del Corso
+- [Progettazione completa del corso (Markdown)](00_Progettazione_e_Mappa/Progettazione_Corso_C2110831.md)
+- [Albero interattivo navigabile per l'aula (`mappa_grafo_corso.html`)](00_Progettazione_e_Mappa/mappa_grafo_corso.html)
 
-- `00_Progettazione_e_Mappa/` — Progettazione completa e [mappa interattiva navigabile](00_Progettazione_e_Mappa/mappa_grafo_corso.html)
-- `01_N0_Privacy_ICF_Sfida_60s/` — Privacy ICF, GDPR e Sfida 60s da Smartphone *(Obbligatorio)*
-- `02_N0b_Glossario_IA/` — Glossario Essenziale sull'IA *(Obbligatorio)*
-  - `E_C_Teoria_IA_Easy_to_Read/` — Sezione facoltativa: Introduzione Teorica all'IA
-- `03_N1_Prompt_RCOV_Caso_Studio/` — Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF *(Obbligatorio)*
-- `04_N2_PEI_ICF_Obiettivi/` — Laboratorio PEI, Osservazione ICF e Micro-step
-  - `N2a_Co_docenza_GLO_Consiglio_Classe/` — Co-docenza, GLO e Mediazione col Consiglio di Classe
-- `05_N3_Materiali_Multimodali/` — Materiali Multimodali ad Alta Leggibilità e Mappe
-  - `N3a_Storie_Sociali_CAA_Supporti_Visivi/` — Storie Sociali, CAA e Supporti Visivi
-  - `N4_Prove_Scritte_UDL_LOTS_HOTS/` — Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)
-    - `N4a_Rubriche_KSM_Feedback_Anti_Ansia/` — Rubriche KSM (40/40/20) e Feedback Anti-Ansia
-    - `N4b_Quiz_Ramificati_Scaffolding/` — Quiz Digitali Accessibili e Ramificati
-  - `E_B_Prova_Orale_Inclusiva_Esame_3Media/` — Prova Orale Inclusiva e Colloquio Esame 3ª Media
-- `06_N5_Autonomia_Casa_CanaleA/` — Autonomia a Casa (Canale A senza account IA: NotebookLM, Audio, QR, Accessibilità) *(Obbligatorio 2h+)*
-  - `N6_Gem_Tutor_Socratico_Guida_Famiglie/` — Gem Tutor Socratico ('Anti-Copia') e Mini-Guida Famiglie
-  - `E_A_Uso_Etico_AI_Detector_Compiti_AI_Resilient/` — Uso Etico, AI Detector e Compiti AI-Resilient
-- `07_N7_IA_Agentica_Antigravity_Workspace/` — IA Agentica con Google Antigravity + Google Workspace
-  - `E_D_Deep_Dive_Antigravity_Skill_Sostegno/` — Deep-Dive Antigravity e Skill per il Sostegno
-- `08_N8_Showcase_Libreria_Dipartimento/` — Showcase Finale, Peer Review e Libreria Condivisa *(Obbligatorio)*
+## Indice completo dei 18 nodi (36 file — Bozza v1)
+
+| Nodo | Proiezione LIM (`.html`) | Dispensa Stampa (`.md`) |
+| :--- | :--- | :--- |
+| `N0` | [`N0_LIM.html`](01_N0_Privacy_ICF_Sfida_60s/N0_LIM.html) | [`N0_Dispensa.md`](01_N0_Privacy_ICF_Sfida_60s/N0_Dispensa.md) |
+| `N0b` | [`N0b_LIM.html`](02_N0b_Glossario_IA/N0b_LIM.html) | [`N0b_Dispensa.md`](02_N0b_Glossario_IA/N0b_Dispensa.md) |
+| `E_C` | [`E_C_LIM.html`](02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read/E_C_LIM.html) | [`E_C_Dispensa.md`](02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read/E_C_Dispensa.md) |
+| `N1` | [`N1_LIM.html`](03_N1_Prompt_RCOV_Caso_Studio/N1_LIM.html) | [`N1_Dispensa.md`](03_N1_Prompt_RCOV_Caso_Studio/N1_Dispensa.md) |
+| `N2` | [`N2_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2_LIM.html) | [`N2_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2_Dispensa.md) |
+| `N2a` | [`N2a_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_LIM.html) | [`N2a_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_Dispensa.md) |
+| `N3` | [`N3_LIM.html`](05_N3_Materiali_Multimodali/N3_LIM.html) | [`N3_Dispensa.md`](05_N3_Materiali_Multimodali/N3_Dispensa.md) |
+| `N3a` | [`N3a_LIM.html`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_LIM.html) | [`N3a_Dispensa.md`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_Dispensa.md) |
+| `N4` | [`N4_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4_LIM.html) | [`N4_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4_Dispensa.md) |
+| `N4a` | [`N4a_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4a_Rubriche_KSM_Feedback_Anti_Ansia/N4a_LIM.html) | [`N4a_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4a_Rubriche_KSM_Feedback_Anti_Ansia/N4a_Dispensa.md) |
+| `N4b` | [`N4b_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4b_Quiz_Ramificati_Scaffolding/N4b_LIM.html) | [`N4b_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4b_Quiz_Ramificati_Scaffolding/N4b_Dispensa.md) |
+| `E_B` | [`E_B_LIM.html`](05_N3_Materiali_Multimodali/E_B_Prova_Orale_Inclusiva_Esame_3Media/E_B_LIM.html) | [`E_B_Dispensa.md`](05_N3_Materiali_Multimodali/E_B_Prova_Orale_Inclusiva_Esame_3Media/E_B_Dispensa.md) |
+| `N5` | [`N5_LIM.html`](06_N5_Autonomia_Casa_CanaleA/N5_LIM.html) | [`N5_Dispensa.md`](06_N5_Autonomia_Casa_CanaleA/N5_Dispensa.md) |
+| `N6` | [`N6_LIM.html`](06_N5_Autonomia_Casa_CanaleA/N6_Gem_Tutor_Socratico_Guida_Famiglie/N6_LIM.html) | [`N6_Dispensa.md`](06_N5_Autonomia_Casa_CanaleA/N6_Gem_Tutor_Socratico_Guida_Famiglie/N6_Dispensa.md) |
+| `E_A` | [`E_A_LIM.html`](06_N5_Autonomia_Casa_CanaleA/E_A_Uso_Etico_AI_Detector_Compiti_AI_Resilient/E_A_LIM.html) | [`E_A_Dispensa.md`](06_N5_Autonomia_Casa_CanaleA/E_A_Uso_Etico_AI_Detector_Compiti_AI_Resilient/E_A_Dispensa.md) |
+| `N7` | [`N7_LIM.html`](07_N7_IA_Agentica_Antigravity_Workspace/N7_LIM.html) | [`N7_Dispensa.md`](07_N7_IA_Agentica_Antigravity_Workspace/N7_Dispensa.md) |
+| `E_D` | [`E_D_LIM.html`](07_N7_IA_Agentica_Antigravity_Workspace/E_D_Deep_Dive_Antigravity_Skill_Sostegno/E_D_LIM.html) | [`E_D_Dispensa.md`](07_N7_IA_Agentica_Antigravity_Workspace/E_D_Deep_Dive_Antigravity_Skill_Sostegno/E_D_Dispensa.md) |
+| `N8` | [`N8_LIM.html`](08_N8_Showcase_Libreria_Dipartimento/N8_LIM.html) | [`N8_Dispensa.md`](08_N8_Showcase_Libreria_Dipartimento/N8_Dispensa.md) |
