@@ -16,11 +16,20 @@
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +73,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +81,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -91,9 +96,9 @@
     color: var(--muted);
   }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +106,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,90 +117,107 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
     margin-bottom: 12px;
-    max-width: 58ch;
+    color: #334155;
   }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
-    color: var(--accent);
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
     font-weight: 700;
-    margin-right: 6px;
+    margin-right: 4px;
   }
+  .pill-r { background: #dbeafe; color: #1e40af; }
+  .pill-c { background: #dcfce7; color: #166534; }
+  .pill-o { background: #fef3c7; color: #92400e; }
+  .pill-v { background: #f3e8ff; color: #6b21a8; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Navigation bar */
   .nav-bar {
     position: fixed;
     left: 0;
@@ -210,11 +232,7 @@
     gap: 12px;
     z-index: 20;
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +248,9 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-    min-width: 90px;
-    text-align: center;
-  }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -261,158 +269,299 @@
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N1 · OBBLIGATORIO</span>
-        <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 1h 40 minuti</span>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N1 · OBBLIGATORIO · v2</span>
+      <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 1h 40 minuti (Lab 1 + Lab 2)</span>
+    </div>
+    <h1 class="cover-title">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l\'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Trasforma richieste generiche in materiali precisi. Costruisce la Scheda Caso-Studio anonimizzata che alimenta tutto il corso.</p>
+        <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF) + N0b (Glossario Essenziale IA)</p>
+        <p class="small-note"><strong>Output oggi:</strong> cartella Drive + Scheda ICF + primi 2 prompt testati.</p>
       </div>
-      <h1 class="cover-title">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Trasforma richieste generiche in materiali precisi. Costruisce la Scheda Caso-Studio anonimizzata che alimenta tutto il corso.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF) + N0b (Glossario Essenziale IA)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini (Web o App), Google Drive, Google Docs</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Perché i prompt brevi deludono</li><li>Il Metodo R.C.O.V. in 4 passi</li><li>La Scheda Caso-Studio Anonimizzata</li><li>Tre profili-esempio pronti per l&#x27;aula</li><li>Laboratorio a 3 livelli (50 minuti)</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso</h2>
+        <p><strong>Strumenti:</strong> Google Gemini (Web o App), Google Drive, Google Docs</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: La fotosintesi clorofilliana</button></li>
+          <li><button class="toc-link" onclick="show(2)">Il Metodo R.C.O.V. in 4 passi con esempi pronti</button></li>
+          <li><button class="toc-link" onclick="show(3)">Iterazione in 2 messaggi e dettatura vocale</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti: Caso A (Marco) e Caso B (Sofia)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronto: Caso C (Youssef) — Esame 3ª media</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio 2: Cartella Drive e Template Scheda ICF</button></li>
+          <li><button class="toc-link" onclick="show(7)">Tre Schede Caso-Studio compilate (Marco, Sofia, Youssef)</button></li>
+          <li><button class="toc-link" onclick="show(8)">Laboratorio a 3 livelli, Zaino 14 Dicembre e Checklist</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N1 · Slide 2 di 7</span>
-        <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</span>
-      </div>
-      <h1 class="slide-title">Perché i prompt brevi deludono</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Prompt generico (da evitare)</h2>
-          <ul><li><em>&quot;Semplifica questo testo di storia per un ragazzo con sostegno.&quot;</em></li><li>Gemini ignora l&#x27;età esatta e la classe.</li><li>Gemini ignora i punti di forza e gli interessi dell&#x27;alunno.</li><li>Il risultato esce piatto, troppo facile o ancora difficile.</li></ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CONFRONTO PRIMA E DOPO -->
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 2 di 9</span>
+      <span class="meta">Esempio reale · Scienze 2ª media</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: La fotosintesi clorofilliana</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Prompt generico</h2>
+        <p><em>"Spiega la fotosintesi in modo semplice per un ragazzo con sostegno."</em></p>
+        <div class="quote-box">
+          "La fotosintesi clorofilliana è il processo biochimico attraverso il quale gli organismi vegetali autotrofi convertono l'energia luminosa solare in energia chimica, sintetizzando glucosio..."
         </div>
-        <div class="card soft-card">
-          <h2>Prompt inclusivo (metodo R.C.O.V.)</h2>
-          <ul><li>Dai all&#x27;IA una struttura chiara in <strong>4 blocchi</strong>.</li><li>Definisci chi parla, per chi lavora, cosa produce e con quali limiti.</li><li>Il risultato calza subito sulle esigenze reali del banco.</li><li>Riduci del 70% il tempo di correzione manuale.</li></ul>
-        </div>
+        <ul>
+          <li>Una sola frase da <strong>42 parole</strong>.</li>
+          <li>Parole astratte (<em>autotrofi, sintetizzando</em>).</li>
+          <li>Nessun aggancio a classe o interessi.</li>
+        </ul>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N1 · Slide 3 di 7</span>
-        <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</span>
+      <div class="card accent-card">
+        <h2>✅ DOPO — Output con metodo R.C.O.V.</h2>
+        <ol>
+          <li>Le <strong>piante</strong> preparano il cibo dentro le <strong>foglie</strong>.</li>
+          <li>Le radici bevono <strong>acqua</strong> dal terreno.</li>
+          <li>Le foglie prendono <strong>luce</strong> e <strong>anidride carbonica</strong>.</li>
+          <li>La <strong>clorofilla</strong> crea <strong>zuccheri</strong> per nutrire la pianta.</li>
+          <li>Alla fine le foglie liberano <strong>ossigeno</strong> nell'aria.</li>
+        </ol>
+        <p class="small-note"><strong>Esempio calcio (per Marco):</strong> la foglia prepara la merenda energetica della squadra nell'intervallo!</p>
       </div>
-      <h1 class="slide-title">Il Metodo R.C.O.V. in 4 passi</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>R = Ruolo · C = Contesto ICF</h2>
-          <ul><li><strong>R — Ruolo</strong>: assegna la competenza (<em>&quot;Agisci come docente di sostegno delle medie&quot;</em>).</li><li><strong>C — Contesto ICF</strong>: incolla il profilo anonimizzato dello studente.</li><li>Indica classe, punti di forza, barriere e facilitatori efficaci.</li><li>Aggiungi l&#x27;argomento e il materiale di partenza.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>O = Obiettivo · V = Vincoli</h2>
-          <ul><li><strong>O — Obiettivo</strong>: specifica il prodotto esatto (<em>testo facile, glossario, mappa</em>).</li><li><strong>V — Vincoli</strong>: fissa le regole di qualità Easy-to-Read.</li><li>Esempi di vincoli: frasi da 12 parole, forma attiva, grassetto, formato tabella.</li><li>L&#x27;iterazione in 2 messaggi raffina ancora meglio la risposta.</li></ul>
-        </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 3: METODO RCOV -->
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 3 di 9</span>
+      <span class="meta">Metodo R.C.O.V. · Struttura del prompt</span>
+    </div>
+    <h1 class="slide-title">Il Metodo R.C.O.V. in 4 passi</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2><span class="pill pill-r">R</span> Ruolo &nbsp;+&nbsp; <span class="pill pill-c">C</span> Contesto ICF</h2>
+        <ul>
+          <li><strong>R — Ruolo:</strong> assegna la competenza esatta.
+            <br><em>Es. "Agisci come docente di sostegno delle medie" oppure "esperto di italiano L2".</em></li>
+          <li><strong>C — Contesto ICF:</strong> incolla la Scheda anonima.
+            <br><em>Indica classe, punti di forza, interessi, barriere e facilitatori.</em></li>
+          <li>Aggiungi sempre la materia e il brano di partenza.</li>
+        </ul>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N1 · Slide 4 di 7</span>
-        <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</span>
+      <div class="card soft-card">
+        <h2><span class="pill pill-o">O</span> Obiettivo &nbsp;+&nbsp; <span class="pill pill-v">V</span> Vincoli</h2>
+        <ul>
+          <li><strong>O — Obiettivo:</strong> chiedi un prodotto concreto.
+            <br><em>Es. "5 punti chiave + tabella + 3 passi numerati".</em></li>
+          <li><strong>V — Vincoli Easy-to-Read:</strong> fissa le regole di qualità.
+            <br><em>Es. "Frasi di max 12 parole, forma attiva, parole chiave in grassetto, zero doppie negazioni".</em></li>
+          <li>Un buon vincolo elimina il 70% delle correzioni manuali.</li>
+        </ul>
       </div>
-      <h1 class="slide-title">La Scheda Caso-Studio Anonimizzata</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa inserire nella scheda (10–15 righe)</h2>
-          <ul><li><strong>Pseudonimo e classe</strong>: es. <em>Studente M., 2ª media</em>.</li><li><strong>Punti di forza e interessi</strong>: sport, musica, video, disegno.</li><li><strong>Barriere principali</strong>: lettura, attenzione, memoria di lavoro, L2.</li><li><strong>Facilitatori efficaci</strong>: audio, mappe, frasi corte, esempi concreti.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Contesto a casa e cartella Drive</h2>
-          <ul><li>Aggiungi i <strong>dispositivi disponibili a casa</strong> (smartphone, tablet, PC).</li><li>Indica il livello di <strong>supporto familiare</strong> presente nel pomeriggio.</li><li>Crea su Google Drive la cartella <strong>Kit_Inclusione_[Pseudonimo]</strong>.</li><li>Salva la scheda come primo Google Doc della tua officina.</li></ul>
-        </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 4: ITERAZIONE IN 2 MESSAGGI + VOCE -->
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 4 di 9</span>
+      <span class="meta">Prompt Chaining e input vocale</span>
+    </div>
+    <h1 class="slide-title">Rifinisci in 2 messaggi (e prova la voce dallo smartphone)</h1>
+    <div class="two-col">
+      <div class="card info-card">
+        <h2>🔁 Esempio di 2° messaggio (Iterazione critica)</h2>
+        <p>La prima risposta è una bozza. Chiedi subito una correzione mirata:</p>
+        <pre class="prompt-box" id="promptChain">Grazie, i 5 punti funzionano bene.
+Però la frase 3 contiene ancora una parola difficile ("anidride carbonica").
+Spiega quella parola con una breve parentesi facile.
+Aggiungi poi 2 domande Vero/Falso di controllo con un feedback incoraggiante.</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'promptChain')">Copia 2° messaggio</button>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N1 · Slide 5 di 7</span>
-        <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</span>
-      </div>
-      <h1 class="slide-title">Tre profili-esempio pronti per l&#x27;aula</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Caso A (&#x27;Marco&#x27;, 2ª) e Caso B (&#x27;Sofia&#x27;, 1ª)</h2>
-          <ul><li><strong>Marco (2ª media)</strong>: disabilità intellettiva lieve, ottima memoria uditiva, ama il calcio; a casa ha solo lo smartphone dei genitori.</li><li><strong>Sofia (1ª media)</strong>: spettro autistico liv. 1, ansia con consegne aperte, memoria visiva forte; a casa usa il PC con genitori collaborativi.</li></ul>
+      <div class="card warn-card">
+        <h2>🎙️ Tip Smartphone: detta il prompt a voce</h2>
+        <ul>
+          <li>Apri l'app <strong>Google Gemini</strong> e tocca il <strong>microfono</strong>.</li>
+          <li>Parla come faresti con un collega di sostegno:</li>
+        </ul>
+        <div class="quote-box">
+          "Agisci come docente di sostegno di 2ª media. Devo spiegare la fotosintesi a uno studente che ama il calcio e fa fatica con i testi lunghi. Dammi 5 frasi corte in forma attiva con parole chiave in grassetto."
         </div>
-        <div class="card soft-card">
-          <h2>Caso C (&#x27;Youssef&#x27;, 3ª) o Caso proprio</h2>
-          <ul><li><strong>Youssef (3ª media)</strong>: BES/NAI (italiano L2 A2) e fatica attentiva ADHD; prepara l&#x27;Esame di Stato.</li><li><strong>Oppure scegli un tuo alunno reale</strong>, riscrivendo il profilo con uno pseudonimo.</li><li>Il formatore controlla con te che ogni dato resti anonimo.</li></ul>
-        </div>
+        <p class="small-note">Tempo totale: <strong>20 secondi</strong>, zero tastiera.</p>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N1 · Slide 6 di 7</span>
-        <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</span>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 5: PROMPT PRONTI MARCO E SOFIA -->
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 5 di 9</span>
+      <span class="meta">Laboratorio 1 · Esempi pronti (1/2)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti: Caso A (Marco) e Caso B (Sofia)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⚽ Caso A — "Marco" (2ª media · Scienze)</h2>
+        <pre class="prompt-box" id="promptMarco">[R] Agisci come docente di sostegno esperto nella scuola media.
+[C] Profilo anonimo: Studente M. (2ª media). Forza: memoria uditiva, ama il calcio. Barriere: testi lunghi, memoria di lavoro. Facilitatori: frasi corte, esempi concreti.
+[O] Spiega la fotosintesi clorofilliana in 5 brevi punti chiari + 1 esempio legato al calcio.
+[V] Frasi di max 12 parole, forma attiva, parole chiave in grassetto. Evita doppie negazioni.</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'promptMarco')">Copia Prompt Marco</button>
       </div>
-      <h1 class="slide-title">Laboratorio a 3 livelli (50 minuti)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Scegli il tuo livello oggi</h2>
-          <ul><li><strong>Base</strong>: copia un profilo-esempio e testa il prompt R.C.O.V.</li><li><strong>Intermedio</strong>: scrivi la Scheda Caso-Studio di un tuo alunno anonimizzato.</li><li><strong>Avanzato</strong>: fai 2 iterazioni critiche chiedendo a Gemini di migliorare il proprio output.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Output da portare via oggi</h2>
-          <ul><li>Cartella Google Drive <strong>Kit_Inclusione_[Pseudonimo]</strong> pronta.</li><li>Documento <strong>01_Scheda_Caso_Studio_ICF</strong> salvato in Docs.</li><li>Primo test di prompt R.C.O.V. riuscito.</li><li>Pronti per il 14 dicembre (porta un testo reale da adattare).</li></ul>
-        </div>
+      <div class="card soft-card">
+        <h2>🎨 Caso B — "Sofia" (1ª media · Storia)</h2>
+        <pre class="prompt-box" id="promptSofia">[R] Agisci come docente di sostegno esperto in didattica strutturata per lo spettro autistico (medie).
+[C] Profilo anonimo: Studente S. (1ª media). Forza: memoria visiva, precisione, disegno. Barriere: ansia con consegne aperte. Facilitatori: passi numerati, tabelle.
+[O] Crea una scheda sui Sumeri con: (1) 4 punti cronologici; (2) tabella "Invenzione | A cosa serve"; (3) 1 disegno guidato in 3 istruzioni esatte.
+[V] Frasi brevi e letterali, forma attiva, grassetto sulle parole chiave.</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'promptSofia')">Copia Prompt Sofia</button>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="6">
-      <div class="slide-header">
-        <span class="badge">N1 · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 6: PROMPT PRONTO YOUSSEF -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 6 di 9</span>
+      <span class="meta">Laboratorio 1 · Esempi pronti (2/2)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronto: Caso C (Youssef · Esame 3ª media)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧭 Caso C — "Youssef" (3ª media · Italiano L2 + ADHD)</h2>
+        <pre class="prompt-box" id="promptYoussef">[R] Agisci come docente di sostegno esperto di italiano L2 (livello A2) e ADHD nella scuola media.
+[C] Profilo anonimo: Studente Y. (3ª media). Forza: intuito logico, ottima abilità digitale. Barriere: lessico italiano L2 A2, calo attentivo su pagine dense. Facilitatori: parole-gancio, elenchi brevi.
+[O] Riassumi le 3 cause principali della Seconda Guerra Mondiale per il colloquio d'Esame. Aggiungi 4 parole-gancio e un glossario di 4 parole difficili.
+[V] Italiano livello A2, frasi max 12 parole, forma attiva, parole chiave in grassetto.</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'promptYoussef')">Copia Prompt Youssef</button>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">[R] Agisci come docente di sostegno esperto nella scuola secondaria di I grado.
-[C] Profilo anonimo: Studente M. (2ª media). Punti di forza: memoria uditiva e passione per il calcio.
-    Barriere: fatica nella comprensione di testi lunghi. Facilitatori: frasi brevi ed esempi concreti.
-[O] Spiega il concetto di &#x27;fotosintesi clorofilliana&#x27; in 5 brevi punti chiari.
-[V] Usa frasi di massimo 12 parole, forma attiva, parole chiave in grassetto e un paragone sportivo.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ho creato la cartella Google Drive <code>Kit_Inclusione_[Pseudonimo]</code>.</li><li><span class='chk'>☐</span> Ho salvato la <strong>Scheda Caso-Studio ICF</strong> completamente anonimizzata.</li><li><span class='chk'>☐</span> So strutturare un prompt con i 4 elementi <strong>R.C.O.V.</strong>.</li><li><span class='chk'>☐</span> Ho confrontato un prompt generico con un prompt strutturato.</li></ul>
-        </div>
+      <div class="card accent-card">
+        <h2>🔍 Cosa notare nei 3 esempi</h2>
+        <ul>
+          <li><strong>Marco:</strong> trasforma un concetto astratto con un <strong>paragone sportivo</strong> vicino a lui.</li>
+          <li><strong>Sofia:</strong> elimina l'ansia sostituendo compiti vaghi con <strong>passi numerati</strong> e <strong>tabelle</strong>.</li>
+          <li><strong>Youssef:</strong> calibra il lessico sul <strong>livello A2</strong> e prepara già il gancio per il <strong>colloquio d'Esame</strong>.</li>
+          <li>In tutti e 3 i prompt: <strong>zero dati sensibili</strong>, 100% funzionamento ICF.</li>
+        </ul>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-    
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 7: LAB 2 - DRIVE E TEMPLATE SCHEDA -->
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 7 di 9</span>
+      <span class="meta">Laboratorio 2 · Avvio Officina "Kit Inclusione"</span>
+    </div>
+    <h1 class="slide-title">Cartella Google Drive e Template Scheda Caso-Studio ICF</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📁 1. Crea la cartella su Google Drive</h2>
+        <p>Nome cartella: <code>Kit_Inclusione_[Pseudonimo]</code></p>
+        <ol>
+          <li><code>01_Scheda_Caso_Studio_ICF</code> <strong>(oggi!)</strong></li>
+          <li><code>02_Obiettivi_PEI_e_Rubrica</code> (14 Dic)</li>
+          <li><code>03_Materiali_Adattati_Multimodali</code> (14 Dic)</li>
+          <li><code>04_Verifica_Inclusiva_e_Quiz</code> (17 Dic)</li>
+          <li><code>05_Audio_e_Guida_Famiglia</code> (17–21 Dic)</li>
+        </ol>
+        <p class="small-note">Questa struttura pulita servirà anche all'agente <strong>Antigravity</strong> nell'Incontro 4.</p>
+      </div>
+      <div class="card soft-card">
+        <h2>📝 2. Template da copiare in Google Docs</h2>
+        <pre class="prompt-box" id="tplICF">SCHEDA CASO-STUDIO ANONIMIZZATA (OTTICA ICF)
+1. Pseudonimo e classe: [es. Studente M., 2ª media]
+2. Disciplina e UDA: [es. Scienze — La fotosintesi]
+3. Punti di forza e interessi: [sport, musica, disegno...]
+4. Barriere principali: [lettura, attenzione, ansia, L2...]
+5. Facilitatori efficaci: [frasi brevi, mappe, audio...]
+6. Contesto a casa: [dispositivi + supporto familiare]
+7. Obiettivo prioritario del Kit Inclusione: [...]</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'tplICF')">Copia Template ICF</button>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 8: 3 PROFILI COMPILATI -->
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N1 · Slide 8 di 9</span>
+      <span class="meta">Profili-esempio pronti per l'aula</span>
+    </div>
+    <h1 class="slide-title">Tre profili-esempio pronti (oppure il tuo caso reale)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>Caso A ("Marco", 2ª) · Caso B ("Sofia", 1ª)</h2>
+        <ul>
+          <li><strong>Marco (2ª media):</strong> fragilità in comprensione testo e memoria di lavoro. <strong>Forza:</strong> memoria uditiva, calcio. <strong>Casa:</strong> smartphone genitori, poco tempo. <em>Kit: testo facile + podcast QR + verifica differenziata.</em></li>
+          <li><strong>Sofia (1ª media):</strong> spettro autistico liv. 1, ansia su consegne aperte. <strong>Forza:</strong> memoria visiva, precisione, disegno. <strong>Casa:</strong> PC condiviso, genitori collaborativi. <em>Kit: passi numerati + mappa + Gem Tutor.</em></li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>Caso C ("Youssef", 3ª) · Caso proprio</h2>
+        <ul>
+          <li><strong>Youssef (3ª media):</strong> italiano L2 (A2) e fatica attentiva ADHD. <strong>Forza:</strong> intuito logico, abilità digitale. <strong>Casa:</strong> smartphone + tablet. <em>Kit: sintesi L2 + flashcard Canvas + scaletta Esame.</em></li>
+          <li><strong>Caso proprio (consigliato):</strong> descrivi un tuo alunno usando solo pseudonimo e funzionamento ICF.</li>
+          <li><strong>Controllo tra pari:</strong> il collega di banco verifica l'assenza di dati sensibili.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 9: LAB 3 LIVELLI + ZAINO + CHECKLIST -->
+  <section class="slide" data-index="8">
+    <div class="slide-header">
+      <span class="badge">N1 · Operativo & Chiusura</span>
+      <span class="meta">Laboratorio a 3 livelli · Zaino per il 14 Dicembre</span>
+    </div>
+    <h1 class="slide-title">Scegli il tuo livello e prepara lo zaino per il 14 Dicembre</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🪜 Laboratorio a 3 livelli</h2>
+        <ul>
+          <li><strong>Base:</strong> copia uno dei 3 casi-esempio in Docs e testa il prompt R.C.O.V.</li>
+          <li><strong>Intermedio:</strong> scrivi la Scheda ICF anonima di un tuo alunno e crea il tuo prompt R.C.O.V.</li>
+          <li><strong>Avanzato:</strong> aggiungi 2 iterazioni critiche per rifinire il risultato.</li>
+        </ul>
+        <h2 style="margin-top:16px;">🎒 Zaino per il 14 Dicembre (Incontro 2)</h2>
+        <ul>
+          <li><strong>PC portatile</strong> carico + accesso a Google Drive.</li>
+          <li><strong>1 testo reale</strong> (1–2 pagine della tua materia, privo di nomi).</li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>✅ Checklist finale — Incontro 1 completo</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho provato <strong>Gemini</strong> (foto/voce/web) applicando <strong>Zero Dati Sensibili</strong>.</li>
+          <li><span class="chk">☐</span> Ho confrontato un prompt generico con un prompt <strong>R.C.O.V.</strong></li>
+          <li><span class="chk">☐</span> Ho creato la cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code>.</li>
+          <li><span class="chk">☐</span> Ho salvato e validato il Doc <code>01_Scheda_Caso_Studio_ICF</code>.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -439,13 +588,16 @@
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
+  function copyBox(btn, id) {
+    const txt = document.getElementById(id).textContent;
     navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
+    const old = btn.textContent;
+    btn.textContent = '✓ Copiato!';
+    setTimeout(() => { btn.textContent = old; }, 1600);
   }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);

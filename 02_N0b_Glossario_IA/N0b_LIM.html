@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune) (LIM)</title>
+<title>N0b — Glossario Essenziale sull'IA (Linguaggio Comune) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,11 +16,20 @@
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --purple-bg: #f5f3ff;
+    --purple-border: #6d28d9;
+    --purple-text: #4c1d95;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +73,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +81,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -91,9 +96,9 @@
     color: var(--muted);
   }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +106,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,90 +117,134 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .purple-card { background: var(--purple-bg); border-color: var(--purple-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
-  }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
+  .info-card h2 { color: var(--info-text); }
+  .purple-card h2 { color: var(--purple-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 17px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  .term-item {
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 14px;
     margin-bottom: 12px;
-    max-width: 58ch;
   }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
-    color: var(--accent);
+  .term-item:last-child { margin-bottom: 0; }
+  .term-title {
+    font-size: 17px;
     font-weight: 700;
-    margin-right: 6px;
+    color: var(--accent);
+    margin: 0 0 4px;
   }
-  code {
-    background: #eef2f6;
-    padding: 2px 6px;
-    border-radius: 5px;
-    font-size: 0.92em;
+  .term-def { font-size: 16px; margin: 0 0 6px !important; }
+  .term-ex {
+    font-size: 15px;
+    color: var(--muted);
+    margin: 0 !important;
+    padding-left: 10px;
+    border-left: 3px solid var(--accent);
   }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 17px; margin-bottom: 10px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+  }
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .tag {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .tag-green { background: var(--soft); color: var(--accent); border: 1px solid var(--accent); }
+  .tag-blue { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
+  .tag-purple { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple-border); }
+
+  .reveal-box {
+    display: none;
+    margin-top: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--soft);
+    border: 1.5px solid var(--accent);
+    font-size: 15.5px;
+  }
+  .reveal-box.open, body.print-all .reveal-box { display: block; }
+  .reveal-btn {
+    background: #ffffff;
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 7px 14px;
+    font-family: inherit;
+    font-size: 14.5px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .reveal-btn:hover { background: var(--soft); }
+  body.print-all .reveal-btn { display: none; }
+
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
+    font-size: 14px;
     line-height: 1.5;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 12px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 9px 16px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 700;
     cursor: pointer;
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Navigation bar */
   .nav-bar {
     position: fixed;
     left: 0;
@@ -210,11 +259,7 @@
     gap: 12px;
     z-index: 20;
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +275,9 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
-    color: var(--muted);
-    min-width: 90px;
-    text-align: center;
-  }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -253,145 +288,264 @@
     z-index: 30;
   }
   @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .reveal-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
+    .reveal-box { display: block !important; }
   }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N0b · OBBLIGATORIO</span>
-        <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 15–20 minuti</span>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N0b · OBBLIGATORIO · v2</span>
+      <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 15–20 minuti</span>
+    </div>
+    <h1 class="cover-title">Glossario Essenziale sull'IA (Linguaggio Comune)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l\'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Crea un vocabolario condiviso tra colleghi esperti e principianti. Ogni docente capisce subito cosa fa ciascuno strumento del corso.</p>
+        <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF e avvio Gemini)</p>
+        <p class="small-note"><strong>Approfondimento facoltativo:</strong> Nodo <strong>Extra C</strong> (Teoria IA Easy-to-Read).</p>
       </div>
-      <h1 class="cover-title">Glossario Essenziale sull&#x27;IA (Linguaggio Comune)</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Crea un vocabolario condiviso tra colleghi esperti e principianti. Chiunque capisce subito cosa fa ogni strumento del corso.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF e avvio Gemini)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Scheda Glossario Easy-to-Read (e Modulo Extra C per approfondimento facoltativo)</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Perché serve un linguaggio comune</li><li>I primi 4 termini: come parla l&#x27;IA</li><li>I 4 termini chiave per la didattica inclusiva</li><li>Chatbot vs Agente IA a colpo d&#x27;occhio</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso</h2>
+        <p><strong>Strumenti:</strong> Scheda Glossario Easy-to-Read (10 parole chiave con esempi di sostegno)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Perché 10 parole chiare bastano</button></li>
+          <li><button class="toc-link" onclick="show(2)">Parole 1–5: IA Generativa, LLM, Multimodalità, Prompt, Contesto</button></li>
+          <li><button class="toc-link" onclick="show(3)">Parole 6–10: Allucinazione, RAG, Gem, Canvas, Agente IA</button></li>
+          <li><button class="toc-link" onclick="show(4)">Esempio pratico: Il ciclo dell'acqua con 3 strumenti</button></li>
+          <li><button class="toc-link" onclick="show(5)">Mini-gioco d'aula: Associa lo strumento al bisogno</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt pronto da copiare e Checklist</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N0b · Slide 2 di 6</span>
-        <span class="meta">Glossario Essenziale sull&#x27;IA (Linguaggio Comune)</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PERCHE UN LINGUAGGIO COMUNE -->
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 2 di 7</span>
+      <span class="meta">Allineamento d'aula (principianti ed esperti)</span>
+    </div>
+    <h1 class="slide-title">Perché serve un linguaggio comune</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>👥 In aula abbiamo livelli diversi</h2>
+        <ul>
+          <li>Alcuni colleghi usano <strong>Gemini</strong> ogni settimana.</li>
+          <li>Altri colleghi aprono uno strumento IA per la prima volta oggi.</li>
+          <li>Le sigle inglesi creano confusione inutile durante i laboratori.</li>
+          <li><strong>Dieci parole chiare</strong> mettono subito tutti sullo stesso piano.</li>
+        </ul>
       </div>
-      <h1 class="slide-title">Perché serve un linguaggio comune</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>In aula abbiamo livelli diversi</h2>
-          <ul><li>Alcuni docenti usano Gemini ogni giorno.</li><li>Altri colleghi aprono uno strumento IA per la prima volta.</li><li>Le sigle inglesi creano confusione inutile.</li><li>Otto parole chiare bastano per lavorare bene insieme.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Come useremo questo glossario</h2>
-          <ul><li>Ogni termine ha una <strong>spiegazione breve</strong> e un <strong>esempio di scuola</strong>.</li><li>Puoi stampare la dispensa e tenerla sulla cattedra.</li><li>Puoi usare le stesse definizioni anche con i ragazzi delle medie.</li><li>Se vuoi approfondire la teoria, apri la sezione facoltativa <strong>Extra C</strong>.</li></ul>
-        </div>
+      <div class="card soft-card">
+        <h2>📌 Come usiamo questo glossario</h2>
+        <ul>
+          <li>Ogni termine ha una <strong>definizione breve</strong> e un <strong>esempio reale di scuola</strong>.</li>
+          <li>Puoi stampare la tabella della dispensa e tenerla sulla cattedra.</li>
+          <li>Puoi riusare le stesse definizioni con gli alunni di <strong>11–14 anni</strong>.</li>
+          <li>Chi desidera approfondire la storia e il Machine Learning apre <strong>Extra C</strong>.</li>
+        </ul>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N0b · Slide 3 di 6</span>
-        <span class="meta">Glossario Essenziale sull&#x27;IA (Linguaggio Comune)</span>
-      </div>
-      <h1 class="slide-title">I primi 4 termini: come parla l&#x27;IA</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>IA Generativa e LLM</h2>
-          <ul><li><strong>IA Generativa</strong>: sistema che crea testi, immagini, audio o codice nuovi.</li><li><strong>LLM (Large Language Model)</strong>: modello linguistico addestrato su miliardi di testi.</li><li>L&#x27;LLM prevede la parola più probabile dopo la precedente.</li><li><strong>Google Gemini</strong> è un modello multimodale: legge testi, immagini e audio.</li></ul>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 3: PAROLE 1-5 -->
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 3 di 7</span>
+      <span class="meta">Glossario con esempi nel sostegno (1/2)</span>
+    </div>
+    <h1 class="slide-title">Le prime 5 parole: come parla e legge l'IA</h1>
+    <div class="two-col">
+      <div class="card soft-card">
+        <div class="term-item">
+          <p class="term-title">1. IA Generativa</p>
+          <p class="term-def">Crea nuovi testi, immagini, audio o codice.</p>
+          <p class="term-ex"><strong>Esempio:</strong> trasformi un capitolo di Geografia in una scheda facile.</p>
         </div>
-        <div class="card soft-card">
-          <h2>Prompt e Contesto</h2>
-          <ul><li><strong>Prompt</strong>: la richiesta precisa che scrivi o detti all&#x27;IA.</li><li>Un prompt vago produce risposte generiche.</li><li><strong>Finestra di contesto</strong>: la memoria attiva della chat corrente.</li><li>Dentro il contesto inserisci il testo del libro e il profilo ICF anonimo.</li></ul>
+        <div class="term-item">
+          <p class="term-title">2. LLM (Large Language Model)</p>
+          <p class="term-def">Modello linguistico che prevede la parola più probabile passo dopo passo.</p>
+          <p class="term-ex"><strong>Esempio:</strong> il motore di Gemini che scrive frasi brevi su tua richiesta.</p>
         </div>
-      </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N0b · Slide 4 di 6</span>
-        <span class="meta">Glossario Essenziale sull&#x27;IA (Linguaggio Comune)</span>
-      </div>
-      <h1 class="slide-title">I 4 termini chiave per la didattica inclusiva</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Allucinazione e RAG (NotebookLM)</h2>
-          <ul><li><strong>Allucinazione</strong>: errore inventato dall&#x27;IA ma scritto con tono sicuro.</li><li>Il docente verifica sempre date, formule e definizioni.</li><li><strong>RAG (ancoraggio alle fonti)</strong>: l&#x27;IA risponde solo usando i documenti caricati.</li><li><strong>NotebookLM</strong> usa questo principio e cita sempre la pagina esatta.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Gem, Canvas e Agente IA</h2>
-          <ul><li><strong>Gem</strong>: assistente su misura salvato in Gemini con istruzioni fisse.</li><li><strong>Canvas</strong>: lavagna interattiva per rifinire documenti o creare quiz HTML.</li><li><strong>Chatbot</strong>: risponde in chat a una domanda alla volta.</li><li><strong>Agente IA (es. Antigravity)</strong>: esegue più azioni reali su Drive, Docs e Gmail.</li></ul>
-        </div>
-      </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N0b · Slide 5 di 6</span>
-        <span class="meta">Glossario Essenziale sull&#x27;IA (Linguaggio Comune)</span>
-      </div>
-      <h1 class="slide-title">Chatbot vs Agente IA a colpo d&#x27;occhio</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Chatbot (es. Gemini in chat)</h2>
-          <ul><li>Tu fai una domanda e leggi il testo generato.</li><li>Tu copi e incolli il risultato dentro Google Docs.</li><li>Ideale per <strong>semplificare testi</strong> e <strong>brainstorming rapido</strong>.</li><li>Richiede un passo manuale per ogni azione.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Agente IA (es. Google Antigravity)</h2>
-          <ul><li>Tu assegni un <strong>obiettivo completo</strong> in più passaggi.</li><li>L&#x27;agente legge la cartella Drive e crea il Google Doc impaginato.</li><li>Prepara la bozza in Gmail e chiede la tua conferma finale.</li><li>Risparmia lavoro ripetitivo mantenendo il <strong>controllo umano</strong>.</li></ul>
+        <div class="term-item">
+          <p class="term-title">3. Multimodalità</p>
+          <p class="term-def">Elabora insieme testo, foto, PDF, voce e audio.</p>
+          <p class="term-ex"><strong>Esempio:</strong> fotografi una mappa del libro e Gemini la spiega facile.</p>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N0b · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
-      </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Spiega a uno studente di 2ª media la differenza tra Chatbot IA e Agente IA.
-Usa 2 esempi legati alla vita scolastica quotidiana.
-Scrivi frasi brevi in forma attiva e metti in grassetto le parole chiave.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
+      <div class="card soft-card">
+        <div class="term-item">
+          <p class="term-title">4. Prompt</p>
+          <p class="term-def">La richiesta precisa che scrivi o detti all'IA.</p>
+          <p class="term-ex"><strong>Esempio:</strong> "Spiega le frazioni a una 1ª media con l'esempio della pizza."</p>
         </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Distinguo chiaramente <strong>Prompt</strong>, <strong>Contesto</strong> e <strong>Allucinazione</strong>.</li><li><span class='chk'>☐</span> Capisco perché <strong>NotebookLM</strong> riduce gli errori ancorandosi alle fonti.</li><li><span class='chk'>☐</span> Conosco la differenza pratica tra <strong>Chatbot</strong>, <strong>Gem</strong> e <strong>Agente IA</strong>.</li></ul>
+        <div class="term-item">
+          <p class="term-title">5. Finestra di contesto</p>
+          <p class="term-def">La memoria attiva della conversazione aperta.</p>
+          <p class="term-ex"><strong>Esempio:</strong> incolli prima la Scheda ICF anonima e poi il testo del libro: Gemini ricorda tutto nella stessa chat.</p>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
-    </section>
-    
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 4: PAROLE 6-10 -->
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 4 di 7</span>
+      <span class="meta">Glossario con esempi nel sostegno (2/2)</span>
+    </div>
+    <h1 class="slide-title">Le altre 5 parole: fonti, assistenti e agenti</h1>
+    <div class="two-col">
+      <div class="card soft-card">
+        <div class="term-item">
+          <p class="term-title">6. Allucinazione</p>
+          <p class="term-def">Errore inventato dall'IA ma scritto con tono sicuro.</p>
+          <p class="term-ex"><strong>Esempio:</strong> l'IA sbaglia la data di una legge o confonde due vulcani.</p>
+        </div>
+        <div class="term-item">
+          <p class="term-title">7. RAG (Ancoraggio alle fonti — NotebookLM)</p>
+          <p class="term-def">L'IA risponde usando solo i documenti caricati dal docente.</p>
+          <p class="term-ex"><strong>Esempio:</strong> carichi 2 PDF in NotebookLM e crei un podcast fedele solo a quei file.</p>
+        </div>
+        <div class="term-item">
+          <p class="term-title">8. Gem (o Skill personalizzata)</p>
+          <p class="term-def">Assistente salvato in Gemini con istruzioni fisse sempre pronte.</p>
+          <p class="term-ex"><strong>Esempio:</strong> un "Tutor Socratico" che dà indizi senza svelare la risposta.</p>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <div class="term-item">
+          <p class="term-title">9. Gemini Canvas</p>
+          <p class="term-def">Lavagna accanto alla chat per modificare testi o creare quiz HTML.</p>
+          <p class="term-ex"><strong>Esempio:</strong> selezioni un paragrafo per accorciarlo o crei flashcard cliccabili.</p>
+        </div>
+        <div class="term-item">
+          <p class="term-title">10. Agente IA (es. Google Antigravity)</p>
+          <p class="term-def">Pianifica più azioni reali su Drive, Docs e Gmail con la tua approvazione.</p>
+          <p class="term-ex"><strong>Esempio:</strong> legge la cartella del Kit Inclusione, impagina il Doc e prepara la bozza Gmail.</p>
+        </div>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 5: STESSO ARGOMENTO, 3 STRUMENTI -->
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 5 di 7</span>
+      <span class="meta">Confronto pratico · Scienze 1ª media</span>
+    </div>
+    <h1 class="slide-title">Esempio: "Il ciclo dell'acqua" con 3 strumenti diversi</h1>
+    <div class="two-col">
+      <div class="card info-card">
+        <h2>💬 1. Chatbot (Gemini) &nbsp;+&nbsp; 🎧 2. RAG (NotebookLM)</h2>
+        <p><span class="tag tag-blue">Chatbot · Gemini in chat</span></p>
+        <ul>
+          <li>Chiedi: <em>"Semplifica questo paragrafo sul ciclo dell'acqua."</em></li>
+          <li>Gemini scrive la bozza nella chat e si ferma.</li>
+          <li><strong>Tu copi e incolli</strong> il testo dentro Google Docs.</li>
+        </ul>
+        <p style="margin-top:14px;"><span class="tag tag-green">RAG · NotebookLM</span></p>
+        <ul>
+          <li>Carichi il tuo PDF semplificato sul ciclo dell'acqua.</li>
+          <li>Generi un <strong>podcast audio di 4 minuti</strong> fedele solo al tuo PDF.</li>
+          <li>Incolli il <strong>QR code</strong> sul quaderno per lo studio a casa.</li>
+        </ul>
+      </div>
+      <div class="card purple-card">
+        <h2>🤖 3. Agente IA (Google Antigravity)</h2>
+        <p><span class="tag tag-purple">Azione multi-step su Workspace</span></p>
+        <ul>
+          <li>Assegni un <strong>obiettivo completo</strong> sulla cartella <code>Kit_Inclusione_Marco</code>.</li>
+          <li>L'agente legge da solo scheda ICF, testo facile e verifica.</li>
+          <li>Crea in autonomia il <strong>Google Doc riepilogativo</strong> impaginato.</li>
+          <li>Salva una <strong>bozza in Gmail</strong> rivolta ai genitori.</li>
+          <li>Si ferma e aspetta il tuo <strong>ok umano</strong> prima di qualsiasi invio.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 6: MINI-GIOCO ASSOCIA LO STRUMENTO -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 6 di 7</span>
+      <span class="meta">Attività lampo in aula (5 minuti)</span>
+    </div>
+    <h1 class="slide-title">Mini-gioco: quale strumento scegli?</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🧩 Scenari 1 e 2</h2>
+        <p><strong>1.</strong> Sei al banco e vuoi semplificare subito una pagina fotografata dal libro.</p>
+        <p><strong>2.</strong> Vuoi creare un podcast di ripasso fedele al 100% ai tuoi appunti per casa.</p>
+        <button class="reveal-btn" onclick="toggleReveal('ans12', this)">Mostra risposte 1 e 2</button>
+        <div class="reveal-box" id="ans12">
+          <p><strong>1 → Gemini App (Multimodale):</strong> legge la foto dallo smartphone in 60 secondi.</p>
+          <p style="margin-bottom:0;"><strong>2 → NotebookLM (RAG):</strong> usa solo i tuoi file caricati e crea audio condivisibile senza account IA.</p>
+        </div>
+      </div>
+      <div class="card soft-card">
+        <h2>🧩 Scenari 3 e 4</h2>
+        <p><strong>3.</strong> Vuoi un tutor per casa che dia indizi graduali evitando di fare i compiti al posto dello studente.</p>
+        <p><strong>4.</strong> Vuoi assemblare 4 file anonimi di Drive in un riepilogo Docs e preparare la bozza Gmail.</p>
+        <button class="reveal-btn" onclick="toggleReveal('ans34', this)">Mostra risposte 3 e 4</button>
+        <div class="reveal-box" id="ans34">
+          <p><strong>3 → Gemini Gem:</strong> salva le regole fisse del Tutor Socratico pronte a ogni accesso.</p>
+          <p style="margin-bottom:0;"><strong>4 → Google Antigravity (Agente IA):</strong> opera su Drive, Docs e Gmail con tua approvazione.</p>
+        </div>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
+  <!-- SLIDE 7: PROMPT PRONTO E CHECKLIST -->
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N0b · Operativo</span>
+      <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+    <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Prompt pronto (anche per gli alunni)</h2>
+        <pre class="prompt-box" id="promptN0b">Spiega a uno studente di 2ª media la differenza tra Chatbot IA, NotebookLM e Agente IA.
+Usa 3 esempi legati allo studio di una verifica di Scienze.
+Scrivi frasi brevi (massimo 12 parole), usa la forma attiva e metti in grassetto le parole chiave.</pre>
+        <button class="copy-btn" onclick="copyBox(this, 'promptN0b')">Copia prompt</button>
+        <p class="small-note"><strong>Bivio facoltativo:</strong> vuoi approfondire Machine Learning e Reti Neurali? Apri <strong>Extra C</strong>.</p>
+      </div>
+      <div class="card accent-card">
+        <h2>✅ Checklist del nodo N0b</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Distinguo <strong>Prompt</strong>, <strong>Finestra di contesto</strong> e <strong>Allucinazione</strong>.</li>
+          <li><span class="chk">☐</span> Capisco perché <strong>NotebookLM (RAG)</strong> riduce gli errori ancorandosi alle fonti.</li>
+          <li><span class="chk">☐</span> Conosco la differenza pratica tra <strong>Chatbot</strong>, <strong>Gem</strong>, <strong>Canvas</strong> e <strong>Agente IA</strong>.</li>
+          <li><span class="chk">☐</span> So abbinare lo strumento giusto ai bisogni quotidiani del sostegno.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
+  </section>
+
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 6</span>
+    <span class="counter" id="counter">1 / 7</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -418,13 +572,21 @@ Scrivi frasi brevi in forma attiva e metti in grassetto le parole chiave.</pre>
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
+  function toggleReveal(id, btn) {
+    const el = document.getElementById(id);
+    const open = el.classList.toggle('open');
+    btn.textContent = open ? 'Nascondi risposte' : 'Mostra risposte';
+  }
+  function copyBox(btn, id) {
+    const txt = document.getElementById(id).textContent;
     navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
+    const old = btn.textContent;
+    btn.textContent = '✓ Copiato!';
+    setTimeout(() => { btn.textContent = old; }, 1600);
   }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);

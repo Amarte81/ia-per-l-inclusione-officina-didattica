@@ -3,135 +3,195 @@
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 40 minuti  
 > **Prerequisiti:** Nessun prerequisito (punto di partenza del corso)  
-> **Strumenti:** App Google Gemini (smartphone o PC), Fotocamera, Protocollo Privacy
+> **Strumenti:** App Google Gemini (smartphone o PC), Fotocamera, Protocollo Privacy  
+> **Versione:** v2 — Materiale completo con esempi operativi per l'aula
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Impari subito a semplificare una pagina cartacea con lo smartphone. Proteggi i dati sensibili degli alunni fin dal primo minuto.
+Impari subito a semplificare una pagina del libro cartaceo con lo smartphone. Proteggi i dati sensibili degli alunni fin dal primo minuto.
 
-Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa consigliamo il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
-
----
-
-## 2. Concetti chiave
-
-### 2.1 Sfida 60 secondi: dalla carta al digitale
-
-**Cosa facciamo subito**
-
-- Apri l'app **Google Gemini** sul tuo smartphone.
-- Fotografa una pagina di un libro delle medie.
-- Chiedi a Gemini **5 concetti chiave** e un **glossario facile**.
-- Leggi il risultato in **meno di un minuto**.
-
-**Perché partiamo dallo smartphone**
-
-- In classe il docente di sostegno lavora spesso al banco.
-- Lo smartphone resta sempre a portata di mano.
-- La **fotocamera** e la **voce** azzerano i tempi di trascrizione.
-- Chi ha il PC oggi lavora in coppia con chi ha il telefono.
-
-### 2.2 Regola d'oro: Privacy e GDPR (art. 9)
-
-**Cosa proteggiamo**
-
-- Nel sostegno trattiamo **dati sanitari** ed educativi delicati.
-- Il **GDPR** tutela questi dati con regole molto severe.
-- La tutela vale sia su **account scolastico** sia su **account privato**.
-- La responsabilità finale resta sempre del **docente**.
-
-**Protocollo Zero Dati Sensibili**
-
-- Usa sempre uno **pseudonimo** (esempio: *Studente M., 2ª media*).
-- Descrivi solo il **funzionamento** in ottica **ICF**.
-- Evita nomi, cognomi, codici fiscali e foto di alunni.
-- Evita il caricamento di **diagnosi** o **PEI reali** in PDF.
-
-### 2.3 Account scolastico vs Account personale
-
-**Account Workspace for Education**
-
-- Offre protezione dati dedicata alla scuola.
-- I tuoi prompt restano separati dall'addestramento pubblico.
-- Alcune scuole limitano l'accesso a **NotebookLM** o **Gems**.
-- Usa questo account come prima scelta quando attivo.
-
-**Account Google personale**
-
-- Permette di provare subito **Gemini**, **NotebookLM** e **Antigravity**.
-- Richiede la massima attenzione sull'**anonimizzazione**.
-- Disattiva la cronologia attività nelle impostazioni quando possibile.
-- Inserisci solo testi anonimi e materiali didattici generici.
-
-### 2.4 Gioco pratico: Trova l'errore di privacy
-
-**Esempio da correggere**
-
-- *"Scrivi un PEI per Luca Rossi della 2ªB, diagnosi F70, nato il 12/04/2013."*
-- Qui compaiono **nome, cognome, classe esatta, codice clinico e data**.
-- Questo testo viola la privacy dello studente.
-- Dobbiamo trasformarlo in una descrizione **ICF anonima**.
-
-**Versione sicura e pronta**
-
-- *"Proponi 3 obiettivi per Studente M. (2ª media)."*
-- *"Punti di forza: memoria uditiva, interesse per lo sport."*
-- *"Barriere: fatica nella lettura di testi lunghi."*
-- *"Facilitatori: frasi brevi, mappe e audio."* — **Sicuro al 100%**.
-
-### 2.5 Il tuo ruolo: Human-in-the-loop
-
-**Cosa fa l'Intelligenza Artificiale**
-
-- Produce **bozze rapide** in pochi secondi.
-- Semplifica il linguaggio e suggerisce esempi.
-- Può commettere errori o inventare dettagli (**allucinazioni**).
-- Lavora come un assistente veloce, **senza coscienza educativa**.
-
-**Cosa fa il docente di sostegno**
-
-- Conosce la storia e le emozioni dell'alunno.
-- Controlla sempre l'esattezza scientifica dei testi.
-- Adatta il tono e rimuove le parti superflue.
-- Valida ogni materiale prima di portarlo in classe.
+Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa usa il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
 
 ---
 
-## 3. Laboratorio passo dopo passo
+## 2. Prima di partire: accoglienza e bussola del corso (5 minuti)
 
-Segui questi passaggi in ordine durante l'officina pratica:
+Questo corso è un'**officina modulare**. Costruisci un **Kit Inclusione** completo per un caso reale della tua classe.
 
-1. Apri **Google Gemini** sullo smartphone o sul PC.
-2. Scatta la foto a una pagina di libro di testo (senza inquadrare nomi di alunni).
-3. Incolla o detta a voce il prompt della scheda.
-4. Leggi il testo prodotto e verifica la chiarezza delle frasi.
-5. Riscrivi in coppia una frase 'trappola' trasformandola in descrizione ICF anonima.
+All'inizio del primo incontro votiamo per alzata di mano i bisogni principali dell'aula. Puoi scegliere uno o più **Moduli Extra** durante i 4 incontri:
+
+| Modulo Extra | Cosa contiene | Quando conviene attivarlo |
+| :--- | :--- | :--- |
+| **Extra A — Uso Etico a Casa** | Falsi miti degli AI Detector, compiti anti-copia, Patto di Classe. | Se temi compiti copiati a casa con l'IA. |
+| **Extra B — Prova Orale Inclusiva** | Scalette semi-mute, domande progressive, Esame di 3ª media. | Se segui alunni in 3ª media o fai molti orali. |
+| **Extra C — Teoria IA Easy-to-Read** | Storia dell'IA, Machine Learning e Reti Neurali spiegati facile. | Se parti da zero e vuoi capire come funziona l'IA. |
+| **Extra D — Deep-Dive Antigravity** | Creazione di una Skill di sostegno e automazioni su Sheets. | Se usi già bene Gemini e vuoi automatizzare di più. |
 
 ---
 
-## 4. Prompt pronto da copiare
+## 3. Sfida 60 secondi: dalla carta al digitale inclusivo
 
-Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
+### Perché partiamo dallo smartphone
+
+- In classe il docente di sostegno lavora spesso accanto al banco.
+- Lo **smartphone** resta sempre pronto in tasca o sulla cattedra.
+- La **fotocamera** e il **microfono** eliminano il tempo di ricopiatura manuale.
+- Oggi lavoriamo a **coppie miste**: chi ha lo smartphone scatta e detta, chi ha il PC salva su **Google Drive**.
+
+### Esempio completo PRIMA e DOPO (Storia, 2ª media)
+
+**Testo originale fotografato dal libro di testo (difficile):**
+
+> *"Nella seconda metà del Settecento, in Inghilterra, l'introduzione della macchina a vapore perfezionata da James Watt e l'impiego di telai meccanici determinarono il graduale superamento del sistema artigianale a domicilio, favorendo la concentrazione della manodopera negli stabilimenti industriali e un massiccio fenomeno di urbanizzazione."*
+
+**Prompt inviato a Google Gemini (con la foto della pagina):**
+
+```text
+Osserva la foto di questa pagina del libro di testo (Storia, 2ª media).
+Estrai 5 concetti chiave con frasi brevi (massimo 12 parole) e forma attiva.
+Aggiungi un glossario di 4 parole difficili spiegate con esempi quotidiani.
+Metti in grassetto le parole chiave.
+```
+
+**Risultato reale prodotto da Gemini (in meno di 60 secondi):**
+
+> **5 concetti chiave — La Rivoluzione Industriale**
+> 1. Nel **Settecento** nasce in **Inghilterra** un nuovo modo di produrre merci.
+> 2. **James Watt** migliora la **macchina a vapore** per dare forza alle macchine.
+> 3. I **telai meccanici** tessono stoffe molto più velocemente del lavoro a mano.
+> 4. Gli operai lasciano le botteghe di casa e lavorano dentro grandi **fabbriche**.
+> 5. Molte famiglie lasciano la campagna e si trasferiscono nelle **città industriali**.
+>
+> **Glossario facile**
+> - **Macchina a vapore**: motore che usa il vapore dell'acqua bollente per muovere gli ingranaggi, come il coperchio di una pentola che si solleva.
+> - **Telaio meccanico**: grande macchina che intreccia i fili e crea tessuti in modo automatico.
+> - **Stabilimento industriale (fabbrica)**: grande edificio dove lavorano insieme centinaia di operai e macchine.
+> - **Urbanizzazione**: spostamento di molte persone dalla campagna alla città per cercare lavoro.
+
+---
+
+## 4. Regola d'oro: Privacy, GDPR (art. 9) e protocollo ICF
+
+### Quali dati proteggiamo nel sostegno
+
+- Nel sostegno gestiamo **dati sanitari** ed educativi molto delicati.
+- L'**articolo 9 del GDPR**, l'**AI Act** europeo e le **Linee Guida MIM** impongono tutele rigide.
+- La regola vale sia sull'**account scolastico** sia sull'**account personale**.
+- La responsabilità legale ed educativa resta sempre del **docente**.
+
+### Tabella pratica: cosa evitare e cosa scrivere al suo posto
+
+| Dato VIETATO nei prompt | Alternativa SICURA in ottica ICF | Perché funziona meglio |
+| :--- | :--- | :--- |
+| Nome e cognome (*Luca Rossi*) | **Pseudonimo** (*Studente M.*) | Protegge l'identità reale dell'alunno. |
+| Classe e sezione esatta (*2ªB, IC Manzoni*) | Solo l'anno scolastico (*2ª media*) | Evita di identificare il ragazzo nella scuola. |
+| Codice diagnostico clinico (*ICD-10 F70 / F81.0*) | **Funzionamento ICF** (*fatica in memoria di lavoro*) | L'IA progetta meglio sui bisogni concreti che sulle sigle. |
+| Data di nascita o Codice Fiscale | Fascia d'età generica (*12 anni*) | Basta per calibrare il linguaggio dell'età. |
+| PDF di diagnosi, PEI reali o foto con volto | Testo ricopiato in forma **anonima** | Elimina il caricamento di documenti riservati. |
+| Dettagli familiari unici (*madre infermiera*) | Livello di supporto (*poco supporto a casa*) | Evita l'identificazione indiretta della famiglia. |
+
+---
+
+## 5. Account scolastico vs Account personale
+
+| Aspetto | Account Workspace for Education (Scuola) | Account Google personale (Privato) |
+| :--- | :--- | :--- |
+| **Protezione dati** | Contratto scolastico dedicato; i prompt restano privati. | Regole consumer; disattiva **Attività nelle app Gemini**. |
+| **Strumenti attivi** | Gemini di solito attivo; alcune scuole bloccano **Gems** o **NotebookLM**. | Accesso immediato a **Gemini**, **NotebookLM** e **Antigravity**. |
+| **Uso consigliato** | Prima scelta per il lavoro quotidiano a scuola. | Ottimo per laboratori su **Antigravity** e prove personali. |
+| **Regola privacy** | **Zero dati sensibili** (solo pseudonimi ICF). | **Zero dati sensibili** (solo pseudonimi ICF). |
+
+> **Consiglio operativo su account personale:** apri **Gemini** → clicca in basso a sinistra su **Attività** → scegli **Disattiva** per impedire la conservazione della cronologia delle chat.
+
+---
+
+## 6. Gioco pratico: Trova l'errore di privacy (3 Prompt-Trappola)
+
+Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli errori di privacy, poi confronta la tua riscrittura con la versione sicura.
+
+### Trappola 1 — Dati anagrafici e codice clinico
+
+- **Prompt ERRATO:** *"Scrivi un PEI di Storia per Luca Rossi della 2ªB, diagnosi F70, nato il 12/04/2013."*
+- **Errori presenti (4):** nome e cognome (`Luca Rossi`), sezione esatta (`2ªB`), codice clinico (`F70`), data di nascita (`12/04/2013`).
+- **Versione SICURA (ICF):** *"Proponi 3 obiettivi di Storia per Studente M. (2ª media). Punti di forza: buona memoria uditiva e interesse per lo sport. Barriere: fatica nella lettura di testi lunghi. Facilitatori: frasi brevi, mappe e audio."*
+
+### Trappola 2 — Allegati riservati e identificazione indiretta
+
+- **Prompt ERRATO:** *"Ti allego il PDF della relazione NPI e la verifica di Giulia Bianchi. È l'unica ragazza in carrozzina della 3ªC della scuola Dante. Adatta la verifica."*
+- **Errori presenti (4):** caricamento PDF NPI reale, nome e cognome (`Giulia Bianchi`), sezione e nome scuola (`3ªC Dante`), dettaglio unico che rende riconoscibile l'alunna (`unica ragazza in carrozzina`).
+- **Versione SICURA (ICF):** *"Adatta questa verifica di Scienze (3ª media) per Studente S. Punti di forza: ottima comprensione logica. Barriere: affaticamento rapido nella scrittura manuale. Facilitatori: esercizi a risposta breve, scelta multipla e uso della tastiera."*
+
+### Trappola 3 — Foto del quaderno con nome e dati familiari
+
+- **Prompt ERRATO:** *"Ecco la foto del tema di Ahmed della 3ªA, arrivato dal Marocco a ottobre. Correggi gli errori e scrivi un'email alla mamma Fatima per fissare un colloquio."*
+- **Errori presenti (4):** foto di un foglio che contiene nome dell'alunno, sezione esatta (`3ªA`), provenienza e data precisa combinate, nome del genitore (`Fatima`).
+- **Versione SICURA (ICF):** *(Copri il nome sul foglio con un post-it prima di fotografare)* *"Leggi questo testo scritto da uno studente di 3ª media con italiano L2 livello A2. Segnala 3 punti di forza e 3 errori prioritari su cui lavorare. Scrivi poi una bozza di invito generico al colloquio per i genitori, con tono accogliente."*
+
+---
+
+## 7. Il tuo ruolo: Human-in-the-loop e Allucinazioni
+
+### Cosa fa l'IA e cosa fai tu
+
+- **L'Intelligenza Artificiale** produce bozze rapide, semplifica il lessico e suggerisce esempi creativi.
+- **L'IA può sbagliare** e inventare fatti falsi con tono molto sicuro (**allucinazione**).
+- **Il docente di sostegno** conosce il ragazzo, controlla i contenuti e valida ogni scheda prima di consegnarla.
+
+### Esempio reale di allucinazione da correggere (Scienze, 1ª media)
+
+- **Testo generato dall'IA:** *"I vulcani effusivi come il Vesuvio eruttano lava molto fluida senza esplosioni pericolose."*
+- **Errore grave nascosto:** il **Vesuvio** è un vulcano prevalentemente **esplosivo**, distinto dall'**Etna** o dai vulcani delle Hawaii (più effusivi). L'IA ha mescolato un esempio famoso con una definizione opposta.
+- **Controllo in 3 passi del docente (Human-in-the-loop):**
+  1. **Esattezza disciplinare**: verifica nomi, date, formule e definizioni sul libro di testo.
+  2. **Adattamento reale**: elimina parole ancora troppo astratte per il tuo alunno.
+  3. **Tono educativo**: assicurati che il testo risulti incoraggiante e rispettoso dell'età (11–14 anni).
+
+---
+
+## 8. Laboratorio passo dopo passo (20 minuti)
+
+Esegui questi 5 passaggi con il collega di banco (1 smartphone + 1 PC):
+
+1. Apri l'app **Google Gemini** sullo smartphone (oppure `gemini.google.com` sul PC).
+2. Scegli una pagina di libro di testo delle medie (copri eventuali nomi scritti a matita sul margine).
+3. Scatta la foto dentro Gemini e incolla oppure **detta a voce** il Prompt A qui sotto.
+4. Controlla il testo generato in 60 secondi: verifica esattezza scientifica e lunghezza delle frasi.
+5. Scegli una delle **3 Trappole** (o inventa una frase simile) e riscrivila in forma **ICF anonima**.
+
+---
+
+## 9. Prompt pronti da copiare
+
+### Prompt A — Sfida 60 secondi con la fotocamera
 
 ```text
 Osserva la foto di questa pagina del libro di testo (2ª media).
-Estrai i 5 concetti chiave con frasi brevi e forma attiva.
+Estrai i 5 concetti chiave con frasi brevi (massimo 12 parole) e forma attiva.
 Aggiungi un glossario di 4 parole difficili spiegate con esempi quotidiani.
-Usa parole chiave in grassetto.
+Metti in grassetto le parole chiave.
+```
+
+### Prompt B — Sfida 60 secondi con la voce (senza foto)
+
+```text
+Devo spiegare [ARGOMENTO, es. il sistema solare] a uno studente di [1ª/2ª/3ª] media
+che si stanca davanti a testi lunghi.
+Dammi 5 punti chiave semplicissimi in forma attiva e 1 esempio legato a [INTERESSE, es. i videogiochi].
 ```
 
 ---
 
-## 5. Checklist di verifica finale
+## 10. Checklist di verifica finale
 
-Controlla questi punti prima di passare al nodo successivo:
+Controlla questi punti prima di passare al nodo **N0b (Glossario Essenziale IA)**:
 
-- [ ] Ho provato Gemini da smartphone (fotocamera o voce) o da PC.
-- [ ] Conosco la differenza tra dato identificativo e profilo funzionale ICF.
-- [ ] Applico il protocollo **Zero Dati Sensibili** in ogni prompt.
-- [ ] Controllo sempre ogni bozza generata prima di usarla con gli alunni.
+- [ ] Ho testato **Google Gemini** da smartphone (fotocamera o voce) o da PC.
+- [ ] So trasformare un dato identificativo o clinico in una descrizione **ICF anonima**.
+- [ ] Ho individuato e corretto gli errori nelle **3 Trappole di privacy**.
+- [ ] Conosco la differenza tra account scolastico e account personale.
+- [ ] Applico sempre la verifica **Human-in-the-loop** contro le allucinazioni.
 
 ---
-*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0 (v2 Completo con esempi)*
