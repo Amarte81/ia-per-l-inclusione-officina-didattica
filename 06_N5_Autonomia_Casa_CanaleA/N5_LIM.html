@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li><strong>1. Podcast Audio di ripasso</strong> in italiano (da NotebookLM).</li><li><strong>2. Flashcard e Mini-Quiz interattivi</strong> (da Gemini Canvas, senza login).</li><li><strong>3. Guida studio e Mappa mentale</strong> ancorate solo ai testi del docente.</li><li><strong>4. Accesso in 1 click</strong> tramite <strong>QR Code</strong> incollato sul quaderno.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li><strong>Audio Overview (Podcast)</strong>: due voci italiane spiegano l&#x27;argomento in modo coinvolgente.</li><li><strong>Guida allo studio e FAQ</strong>: domande chiave con risposte brevi.</li><li><strong>Mappa mentale interattiva</strong>: per visualizzare i collegamenti.</li><li>Scarichi l&#x27;audio MP3/WAV e lo condividi su Drive o via QR Code.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>In Google Docs apri <strong>Strumenti → Digitazione vocale</strong>.</li><li>Lo studente detta i suoi pensieri parlando al microfono.</li><li>Elimina il blocco della scrittura per disgrafia e disortografia.</li><li>Usa anche le <strong>Flashcard HTML di Gemini Canvas</strong> con pulsante <em>Leggi ad alta voce</em>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -360,7 +396,6 @@
           <ul><li>Scarica l&#x27;audio generato e caricalo nella tua cartella Drive.</li><li>Crea un <strong>QR Code</strong> che punta all&#x27;audio (o alle flashcard HTML).</li><li>Incolla il QR Code in cima alla scheda cartacea dello studente.</li><li>In plenaria ascoltiamo 2 brevi estratti audio realizzati dai colleghi!</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -384,11 +419,11 @@ pulsante &#x27;Leggi ad alta voce&#x27; con sintesi vocale italiana del browser 
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho generato e scaricato un <strong>Audio Overview</strong> in italiano con NotebookLM.</li><li><span class='chk'>☐</span> Ho generato almeno una <strong>Guida allo studio</strong> o <strong>Mappa mentale</strong> ancorata alle mie fonti.</li><li><span class='chk'>☐</span> Ho testato <strong>Digitazione vocale</strong> in Google Docs o <strong>Modalità lettura</strong> in Chrome.</li><li><span class='chk'>☐</span> Lo studente può usare tutti questi materiali a casa <strong>senza bisogno di account IA</strong>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
@@ -399,6 +434,7 @@ pulsante &#x27;Leggi ad alta voce&#x27; con sintesi vocale italiana del browser 
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/06_N5_Autonomia_Casa_CanaleA/N5_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -434,6 +470,25 @@ pulsante &#x27;Leggi ad alta voce&#x27; con sintesi vocale italiana del browser 
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

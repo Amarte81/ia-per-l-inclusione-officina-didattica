@@ -321,6 +321,45 @@
     .slide { display: block !important; page-break-after: always; }
     .reveal-box { display: block !important; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -334,7 +373,7 @@
       <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 40 minuti</span>
     </div>
     <h1 class="cover-title">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone</h1>
-    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l\'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
@@ -387,7 +426,6 @@
         </ul>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 3: SFIDA 60 SECONDI -->
@@ -417,7 +455,6 @@
         </ul>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 4: ESEMPIO PRIMA E DOPO -->
@@ -450,7 +487,6 @@
         <p class="small-note"><strong>+ Glossario facile:</strong> <em>Macchina a vapore</em> = motore spinto dal vapore, come il coperchio di una pentola che bolle.</p>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 5: PRIVACY GDPR E TABELLA ICF -->
@@ -481,7 +517,6 @@
         </table>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 6: ACCOUNT SCUOLA VS PERSONALE -->
@@ -511,7 +546,6 @@
         </ul>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 7: GIOCO PRIVACY - TRAPPOLE 1 E 2 -->
@@ -545,7 +579,6 @@
         </div>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 8: GIOCO PRIVACY - TRAPPOLA 3 -->
@@ -580,7 +613,6 @@
         </div>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 9: HUMAN-IN-THE-LOOP + ESEMPIO ALLUCINAZIONE -->
@@ -612,7 +644,6 @@
         <p class="small-note"><strong>Regola:</strong> l'IA genera bozze veloci; <strong>tu firmi e validi</strong> ogni scheda.</p>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
   <!-- SLIDE 10: PROMPT PRONTI E CHECKLIST -->
@@ -641,11 +672,11 @@ Metti in grassetto le parole chiave.</pre>
         </ul>
       </div>
     </div>
-    <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
   </section>
 
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
@@ -656,6 +687,7 @@ Metti in grassetto le parole chiave.</pre>
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/01_N0_Privacy_ICF_Sfida_60s/N0_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -699,6 +731,25 @@ Metti in grassetto le parole chiave.</pre>
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Negli anni &#x27;60–&#x27;80 i <strong>Sistemi Esperti</strong> seguivano regole fisse <em>Se → Allora</em>.</li><li>I limiti di queste regole portarono agli <em>inverni dell&#x27;IA</em>.</li><li>Oggi le macchine imparano direttamente dai <strong>dati</strong> (<strong>Machine Learning</strong>).</li><li>La grande potenza di calcolo ha reso possibile l&#x27;<strong>IA Generativa</strong>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li>L&#x27;IA simula bene il linguaggio ma <strong>prova zero emozioni</strong>.</li><li>Luciano Floridi parla di <strong>Quarta Rivoluzione</strong> informazionale.</li><li>La relazione educativa resta una competenza solo umana.</li><li>Usiamo l&#x27;IA come <strong>strumento amplificatore</strong> del docente.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>Il <strong>Percettrone</strong> imita in modo semplice un neurone biologico.</li><li>Il <strong>Deep Learning</strong> impila molti strati di neuroni artificiali.</li><li>La <strong>Backpropagation</strong> corregge gli errori a ritroso durante l&#x27;addestramento.</li><li>Così nascono i traduttori, la sintesi vocale e <strong>Google Gemini</strong>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -360,7 +396,6 @@
           <ul><li>Trovi la versione integrale illustrata in questa cartella.</li><li>File: <strong>Modulo Extra C - Introduzione Teorica all&#x27;IA</strong>.</li><li>Contiene 7 parti Easy-to-Read e il glossario completo.</li><li>Puoi usare singole sezioni per lezioni di Educazione Civica.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -382,11 +417,11 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
           <ul class="chk-list"><li><span class='chk'>☐</span> Distingue chiaramente <strong>IA debole</strong> e <strong>IA forte</strong>.</li><li><span class='chk'>☐</span> Capisce la differenza tra <strong>programmazione tradizionale</strong> e <strong>Machine Learning</strong>.</li><li><span class='chk'>☐</span> Sa spiegare agli alunni perché l&#x27;IA calcola statistiche ma prova zero emozioni.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
@@ -397,6 +432,7 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read/E_C_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -432,6 +468,25 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

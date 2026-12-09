@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Ordina i tuoi appunti anonimi nelle 4 dimensioni del <strong>PEI</strong>.</li><li>Traduce i bisogni in <strong>punti di forza, barriere e facilitatori</strong>.</li><li>Propone <strong>verbi osservabili</strong> e misurabili in classe.</li><li>Scompone ogni traguardo in piccoli passi raggiungibili.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li>In ottica <strong>ICF</strong> il limite nasce spesso dall&#x27;ambiente, oltre che dalla persona.</li><li><strong>Barriera</strong>: consegna lunga, rumore, pagina fitta di testo.</li><li><strong>Facilitatore</strong>: tempo disteso, mappa visiva, sintesi vocale, lavoro a coppie.</li><li>Chiedi sempre a Gemini facilitatori realistici per la tua aula.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li><strong>Step 1</strong>: riconosce le parole chiave evidenziate nel testo.</li><li><strong>Step 2</strong>: collega ogni parola chiave all&#x27;immagine corretta.</li><li><strong>Step 3</strong>: espone oralmente il collegamento con frasi brevi.</li><li>Ogni micro-step diventa una piccola vittoria per l&#x27;alunno.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -360,7 +396,6 @@
           <ul><li>Incolla in Gemini la tua <strong>Scheda Caso-Studio ICF</strong>.</li><li>Genera <strong>3 obiettivi PEI</strong> su una UDA reale + <strong>3 micro-step</strong> ciascuno.</li><li>Chiedi una <strong>rubrica osservativa a 4 livelli</strong> (Iniziale, Base, Intermedio, Avanzato).</li><li>Rivedi il testo in Docs e salvalo nella cartella del tuo Kit.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -385,11 +420,11 @@ Vincoli: usa frasi brevi, forma attiva e facilitatori concreti per la classe.</p
           <ul class="chk-list"><li><span class='chk'>☐</span> Ogni obiettivo usa un verbo osservabile e un facilitatore concreto.</li><li><span class='chk'>☐</span> Ho scomposto gli obiettivi in micro-step sostenibili in classe.</li><li><span class='chk'>☐</span> Ho revisionato criticamente la bozza in Google Docs.</li><li><span class='chk'>☐</span> Il documento contiene solo pseudonimi e zero dati sensibili.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
@@ -400,6 +435,7 @@ Vincoli: usa frasi brevi, forma attiva e facilitatori concreti per la classe.</p
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/04_N2_PEI_ICF_Obiettivi/N2_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -435,6 +471,25 @@ Vincoli: usa frasi brevi, forma attiva e facilitatori concreti per la classe.</p
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Sintetizza in <strong>3 box visivi</strong> come lavorare con l&#x27;alunno.</li><li><strong>Box 1</strong>: cosa funziona bene (punti di forza e leve motivazionali).</li><li><strong>Box 2</strong>: cosa fare durante spiegazione e verifica (facilitatori).</li><li><strong>Box 3</strong>: 3 comportamenti da evitare (barriere che creano blocco).</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li>Chiedi a Gemini di preparare un messaggio breve per i docenti di materia.</li><li>Richiedi i materiali della verifica con 5 giorni di anticipo in modo cordiale.</li><li>Ricorda sempre di usare sigle o iniziali nelle bozze su Gemini.</li><li>Inserisci i nomi reali solo offline o sul registro elettronico ufficiale.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>Un collega di matematica o inglese legge la scheda in <strong>2 minuti</strong>?</li><li>Le azioni proposte sono realistiche dentro una classe di 22 ragazzi?</li><li>Salva il documento in Drive come <code>02a_Scheda_Ponte_CdC</code>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -365,11 +401,11 @@ Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pra
           <ul class="chk-list"><li><span class='chk'>☐</span> La Scheda Ponte sta dentro una sola pagina A4.</li><li><span class='chk'>☐</span> Contiene azioni concrete applicabili da qualsiasi docente di materia.</li><li><span class='chk'>☐</span> Mantiene un tono positivo basato sui facilitatori ICF.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
@@ -380,6 +416,7 @@ Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pra
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -415,6 +452,25 @@ Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pra
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Abbandonare la &#x27;caccia al colpevole&#x27; e riprogettare la consegna.</li><li>Valorizzare il <strong>processo</strong> (bozze, scelte, spiegazione orale breve).</li><li>Costruire un <strong>Patto di Classe</strong> trasparente con alunni e famiglie.</li><li>Insegnare a dichiarare quando e come si usa l&#x27;IA come palestra.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li><strong>Compito ancorato alla classe</strong>: collega l&#x27;argomento a un esperimento svolto ieri in aula o a un luogo del quartiere.</li><li>L&#x27;IA ignora ciò che è successo stamattina tra i vostri banchi.</li><li>Tutti gli alunni (anche fragili) riescono a partecipare in modo autentico.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>Scegli un compito classico della tua materia (es. il riassunto).</li><li>Trasformalo con Gemini in un <strong>compito AI-Resilient e inclusivo</strong>.</li><li>Personalizza il <strong>Patto di Classe</strong> per la tua sezione.</li><li>Salva entrambi nel tuo Kit Inclusione.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -366,11 +402,11 @@ Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
           <ul class="chk-list"><li><span class='chk'>☐</span> Conosco i rischi di falsi positivi degli AI Detector sugli alunni DSA/NAI.</li><li><span class='chk'>☐</span> Ho progettato almeno un compito a casa AI-Resilient e inclusivo.</li><li><span class='chk'>☐</span> Ho personalizzato la bozza di Patto di Classe per la mia sezione.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
@@ -381,6 +417,7 @@ Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/06_N5_Autonomia_Casa_CanaleA/E_A_Uso_Etico_AI_Detector_Compiti_AI_Resilient/E_A_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -416,6 +453,25 @@ Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Sostituiamo la mappa piena di frasi con una <strong>Scaletta Semi-Muta</strong>.</li><li>Consegniamo in anticipo <strong>4 Domande-Guida progressive (LOTS → HOTS)</strong>.</li><li>Usiamo <strong>NotebookLM</strong> per l&#x27;allenamento vocale a casa.</li><li>Usiamo una griglia chiara condivisa prima del colloquio.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li><strong>D1 (Rompighiaccio · LOTS)</strong>: domanda chiusa o guidata per iniziare sereni.</li><li><strong>D2 (Esposizione · Ponte)</strong>: spiega i blocchi 2 e 3 con 2 connettivi suggeriti.</li><li><strong>D3 (Confronto · HOTS)</strong>: paragona due aspetti usando la scaletta.</li><li><strong>D4 (Riflessione)</strong>: collega il tema a un esempio di oggi.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>Genera la <strong>Scaletta Semi-Muta</strong> + <strong>4 Domande-Guida</strong> sul testo di <code>N3</code>.</li><li>Per chi segue la 3ª media: genera la <strong>mappa dei collegamenti d&#x27;Esame</strong>.</li><li>Consulta il documento completo <strong>Modulo Extra B</strong> già presente in cartella.</li><li>Salva la scaletta in Google Docs con font <strong>Lexend 14 pt</strong>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -366,11 +402,11 @@ Usa frasi brevi e forma attiva.</pre>
           <ul class="chk-list"><li><span class='chk'>☐</span> La Scaletta Semi-Muta entra in una singola pagina A4 leggibile sul banco.</li><li><span class='chk'>☐</span> Le 4 Domande-Guida partono con un rompighiaccio rassicurante.</li><li><span class='chk'>☐</span> Ho verificato che lo studente possa esporre con parole proprie usando i ganci.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
@@ -381,6 +417,7 @@ Usa frasi brevi e forma attiva.</pre>
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/E_B_Prova_Orale_Inclusiva_Esame_3Media/E_B_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -416,6 +453,25 @@ Usa frasi brevi e forma attiva.</pre>
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

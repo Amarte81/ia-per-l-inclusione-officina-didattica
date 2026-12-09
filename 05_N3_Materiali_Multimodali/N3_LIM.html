@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Font <strong>Lexend</strong> (disponibile gratis in Google Docs) o Verdana/Arial.</li><li>Dimensione <strong>12–14 pt</strong> su carta, interlinea <strong>1,5</strong>.</li><li>Allineamento sempre <strong>a sinistra</strong> (evita il testo giustificato).</li><li><strong>Parole chiave in grassetto</strong> e spazi chiari tra i paragrafi.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li>Riassume il capitolo in <strong>5–6 punti chiave</strong> semplicissimi.</li><li>Ideale per <strong>disabilità cognitiva</strong> o alunni <strong>NAI</strong> (italiano L2).</li><li>Affianca ogni termine tecnico a un esempio concreto quotidiano.</li><li>Diventa subito la base per l&#x27;audio di <strong>NotebookLM</strong> (<code>N5</code>).</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li>Chiedi a Gemini una struttura ad albero su <strong>3 livelli</strong>.</li><li>Livello 1: tema centrale. Livello 2: 3–4 rami. Livello 3: parole-gancio.</li><li>Copia i blocchi in <strong>Google Slides</strong> con frecce chiare e colori coerenti.</li><li>Evita mappe sovraffollate: meglio 1 mappa pulita per argomento.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -360,7 +396,6 @@
           <ul><li>Leggi ad alta voce 5 righe del testo prodotto dal collega.</li><li>Si legge senza inciampare? Le frasi restano brevi?</li><li>I concetti disciplinari essenziali sono corretti?</li><li>Questo file sarà la fonte principale dell&#x27;Incontro 3 (<code>N4</code> e <code>N5</code>).</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -385,11 +420,11 @@ Produci: (A) Testo Base ad alta leggibilità (frasi da 12 parole, forma attiva, 
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho prodotto entrambi i livelli (Base + Essenziale) sullo stesso argomento.</li><li><span class='chk'>☐</span> Ho controllato assenza di doppie negazioni e uso della forma attiva.</li><li><span class='chk'>☐</span> Ho formattato il Google Doc con font <strong>Lexend</strong> e allineamento a sinistra.</li><li><span class='chk'>☐</span> Ho salvato il documento nella cartella <code>Kit_Inclusione</code>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
@@ -400,6 +435,7 @@ Produci: (A) Testo Base ad alta leggibilità (frasi da 12 parole, forma attiva, 
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/N3_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -435,6 +471,25 @@ Produci: (A) Testo Base ad alta leggibilità (frasi da 12 parole, forma attiva, 
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>

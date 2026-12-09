@@ -256,6 +256,45 @@
     .nav-bar, .progress, .copy-btn { display: none !important; }
     .slide { display: block !important; page-break-after: always; }
   }
+
+  /* Menù di navigazione a scomparsa */
+  .nav-bar {
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .menu-fab {
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media print {
+    .menu-fab { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -303,7 +342,6 @@
           <ul><li>Separiamo la <strong>difficoltà linguistica</strong> dal <strong>processo cognitivo</strong>.</li><li>Usiamo la scala <strong>LOTS → HOTS</strong> (Anderson &amp; Krathwohl).</li><li>Partiamo sempre da una <strong>Radiografia</strong> della verifica reale della classe.</li><li>Creiamo versioni <strong>equipollenti</strong> o <strong>differenziate</strong> coerenti col PEI.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -322,7 +360,6 @@
           <ul><li>Gemini mostra una tabella chiara con i punti critici della prova.</li><li>Scopri in 30 secondi quali domande bloccano DSA, ADHD o NAI.</li><li>Decidi con consapevolezza quali obiettivi mantenere uguali (equipollente).</li><li>Decidi quali obiettivi calibrare sul PEI (differenziata).</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -341,7 +378,6 @@
           <ul><li><strong>LOTS (avvio rassicurante)</strong>: riconoscimento, abbinamento, vero/falso guidato.</li><li><strong>Ponte (applicare)</strong>: collega causa ed effetto in un caso concreto.</li><li><strong>HOTS accessibile</strong>: <em>&quot;Scegli quale soluzione funziona meglio e spiega il perché in 2 righe&quot;</em>.</li><li>Anche l&#x27;alunno fragile ragiona con successo!</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -360,7 +396,6 @@
           <ul><li>Vuoi anche una griglia oggettiva? Esplora <strong><code>N4a</code> (Rubriche KSM)</strong>.</li><li>Vuoi renderla digitale con recuperi automatici? Esplora <strong><code>N4b</code> (Quiz Ramificati)</strong>.</li><li>Salva nel tuo Kit come <code>04_Verifica_UDL_[Argomento]</code>.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -387,11 +422,11 @@ PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / di
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho rimosso doppie negazioni e consegne multiple nella stessa domanda.</li><li><span class='chk'>☐</span> La verifica parte con un esercizio rassicurante (LOTS) e include almeno un ragionamento guidato.</li><li><span class='chk'>☐</span> Il tempo previsto è coerente con i ritmi dello studente (max 30 min).</li><li><span class='chk'>☐</span> Ho salvato la verifica e la griglia nella cartella del Kit.</li></ul>
         </div>
       </div>
-      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
@@ -402,6 +437,7 @@ PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / di
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
   </div>
 </nav>
 
@@ -437,6 +473,25 @@ PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / di
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
+
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
 </script>
 </body>
 </html>
