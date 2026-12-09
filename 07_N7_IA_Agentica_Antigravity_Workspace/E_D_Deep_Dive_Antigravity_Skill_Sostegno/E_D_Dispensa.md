@@ -2,14 +2,14 @@
 
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** IA AGENTICA · **Incontro:** Incontro 4 · 21 Dicembre (Bivio 3B — Avanzato) · **Durata:** 120 minuti (estensione Lab 8)  
-> **Prerequisiti:** N7 (IA Agentica Base con Google Antigravity)  
+> **Prerequisiti:** N1 (Prompt R.C.O.V. e Skills) + N7 (IA Agentica Base con Google Antigravity)  
 > **Strumenti:** Google Antigravity (Skills), Google Drive, Google Docs, Google Sheets
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Per gruppi esperti: salva le tue regole Easy-to-Read come Skill riutilizzabile e automatizza il tracciamento ICF su Drive → Docs → Sheets.
+Per gruppi esperti: porta la tua **Skill Easy-to-Read** (vista nel nodo **N1**) al livello operativo dentro **Google Antigravity** e automatizza il tracciamento ICF su Drive → Docs → Sheets.
 
 Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa consigliamo il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
 
@@ -17,20 +17,17 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 ## 2. Concetti chiave
 
-### 2.1 Cos'è una Skill in Google Antigravity
+### 2.1 Richiamo da N1: dalla Skill teorica all'automazione
 
-**Il problema dei prompt ripetuti**
+**Cosa sai già dal nodo N1**
 
-- Ogni settimana ripeti le stesse regole: font Lexend, frasi brevi, forma attiva, privacy ICF.
-- Ricopiare istruzioni lunghe ogni volta fa perdere tempo.
-- A volte dimentichi una regola importante.
+- Nel nodo **N1** hai già visto **cos'è una Skill**: un manuale di istruzioni fisse che evita di riscrivere ogni settimana le regole **Easy-to-Read** e **Privacy ICF**.
 
-**La potenza delle Skills**
+**Il salto operativo in Google Antigravity**
 
-- Una **Skill** è un piccolo manuale di istruzioni salvato nell'agente.
-- Quando chiedi un materiale didattico, Antigravity legge la Skill in automatico.
-- Ogni documento esce subito coerente con i tuoi standard inclusivi.
-- Puoi condividere la stessa Skill con tutto il dipartimento di sostegno.
+- In questo modulo trasformi quelle regole in un file **`SKILL.md`** letto in automatico dall'agente.
+- La Skill guida non solo lo stile del testo, ma anche le **azioni multi-app** tra Drive, Docs e Sheets.
+- Puoi esportare il file `SKILL.md` e condividerlo con tutto il **dipartimento di sostegno**.
 
 ### 2.2 Flusso Multi-App: Drive → Docs → Sheets
 

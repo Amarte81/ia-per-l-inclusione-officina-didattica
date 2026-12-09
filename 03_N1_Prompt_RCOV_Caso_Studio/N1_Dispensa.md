@@ -129,7 +129,38 @@ Scegli uno dei tre casi-esempio qui sotto e copialo in **Google Gemini** durante
 
 ---
 
-## 5. Laboratorio 2 — Cartella Google Drive e Scheda Caso-Studio ICF
+## 5. Dai prompt ripetuti alle Skills: salvare le regole una volta sola
+
+### Il problema dei prompt ripetuti
+
+- Ogni settimana ripeti gli stessi vincoli **[V]**: font **Lexend**, frasi brevi, forma attiva, **privacy ICF**.
+- Ricopiare istruzioni lunghe ogni volta fa perdere tempo prezioso.
+- A volte dimentichi una regola importante nel testo del prompt.
+
+### Cos'è una Skill (e perché potenzia il metodo R.C.O.V.)
+
+- Una **Skill** è un piccolo manuale di istruzioni fisse salvato nell'IA (nelle **Skills** di **Google Antigravity** oppure nei **Gem** di **Google Gemini**).
+- Scrivi una sola volta i tuoi **Vincoli [V]** Easy-to-Read e le regole di **Privacy ICF**.
+- Quando chiedi un materiale didattico, l'IA legge la **Skill** in automatico.
+- Ogni scheda esce subito coerente con i tuoi standard inclusivi.
+- Puoi condividere la stessa **Skill** con tutto il **dipartimento di sostegno**.
+
+### Esempio pronto di Skill riutilizzabile (`sostegno-easy-to-read`)
+
+```text
+Nome Skill: sostegno-easy-to-read
+Regole fisse da applicare sempre:
+- Usa criteri Easy-to-Read: frasi di max 12-15 parole, forma attiva e parole chiave in grassetto.
+- Evita doppie negazioni e termini astratti non spiegati.
+- Rispetta la Privacy ICF: usa solo pseudonimi e profili funzionali (zero dati sensibili).
+- Proponi sempre alla fine un glossario di 3-4 parole difficili e 2 domande di controllo.
+```
+
+> **Collegamento nel corso:** nell'Incontro 4 (nodo **`E_D` — Deep-Dive Antigravity**) trasformerai questa Skill in un file `SKILL.md` collegato al flusso automatico **Drive → Docs → Sheets**.
+
+---
+
+## 6. Laboratorio 2 — Cartella Google Drive e Scheda Caso-Studio ICF
 
 Questa scheda è il **motore del corso**: la riuserai negli Incontri 2, 3 e 4 (incluso il flusso agentico con **Google Antigravity**).
 
@@ -159,7 +190,7 @@ SCHEDA CASO-STUDIO ANONIMIZZATA (OTTICA ICF)
 
 ---
 
-## 6. Tre Schede Caso-Studio già compilate (pronte per Livello Base)
+## 7. Tre Schede Caso-Studio già compilate (pronte per Livello Base)
 
 Se oggi preferisci lavorare su un profilo-esempio, copia integralmente una di queste 3 schede nel tuo Google Doc `01_Scheda_Caso_Studio_ICF`.
 
@@ -195,7 +226,7 @@ Se oggi preferisci lavorare su un profilo-esempio, copia integralmente una di qu
 
 ---
 
-## 7. Laboratorio guidato a 3 livelli (scegli il tuo passo)
+## 8. Laboratorio guidato a 3 livelli (scegli il tuo passo)
 
 | Livello | Cosa fai oggi in aula (Lab 1 + Lab 2) |
 | :--- | :--- |
@@ -212,7 +243,7 @@ Se oggi preferisci lavorare su un profilo-esempio, copia integralmente una di qu
 
 ---
 
-## 8. Zaino per l'Incontro 2 (14 Dicembre) e Checklist finale
+## 9. Zaino per l'Incontro 2 (14 Dicembre) e Checklist finale
 
 ### Cosa portare al prossimo incontro (14 Dicembre · 4 ore)
 
@@ -224,8 +255,9 @@ Se oggi preferisci lavorare su un profilo-esempio, copia integralmente una di qu
 
 - [ ] Ho confrontato un prompt generico con un prompt strutturato **R.C.O.V.** su Gemini.
 - [ ] So usare i 4 blocchi **Ruolo, Contesto ICF, Obiettivo, Vincoli** (e una 2ª iterazione di rifinitura).
+- [ ] Capisco cos'è una **Skill** per salvare una volta sola le mie regole Easy-to-Read e Privacy ICF.
 - [ ] Ho creato la cartella Google Drive `Kit_Inclusione_[Pseudonimo]`.
 - [ ] Ho salvato il file `01_Scheda_Caso_Studio_ICF` completamente anonimizzato e validato dal collega/formatore.
 
 ---
-*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N1 (v2 Completo con esempi)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N1 (v2 Completo con esempi e Skills)*
