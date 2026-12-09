@@ -16,7 +16,27 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 ---
 
-## 2. Prima di partire: una sperimentazione su misura (il Grafo del Corso)
+## 2. Accoglienza: conosciamoci e formiamo i gruppi (10 minuti)
+
+### Chi tiene il corso
+- **Prof. Marco R. Cristaldi**, docente formatore del corso *L'IA per l'inclusione: officina didattica*.
+- L'obiettivo dell'officina è pratico: costruire materiali inclusivi reali pronti per il banco, usando l'IA come supporto e mantenendo il docente sempre al centro.
+
+### Giro di presentazione dei corsisti (1 minuto a testa)
+Presentati rapidamente al gruppo rispondendo a **3 domande semplici**:
+1. **Nome e classe/i** in cui insegni sostegno quest'anno (1ª, 2ª o 3ª media).
+2. **Il bisogno didattico prioritario** che vuoi risolvere subito (es. testi facili, PEI/ICF, verifiche, Esame di 3ª media, studio a casa).
+3. **Il tuo punto di partenza con l'IA** (primo accesso, uso occasionale o uso abituale): ogni livello ha il proprio percorso guidato.
+
+### Formazione di coppie o piccoli gruppi con esigenze simili
+Dopo il giro di presentazioni, forma una **coppia** o un **piccolo gruppo (2–3 docenti)** usando due criteri:
+- **Esigenze didattiche simili (criterio principale):** scegli colleghi che lavorano su **classi o bisogni affini** (esempio: preparazione all'Esame di 3ª media, disabilità cognitiva e testi facili, spettro autistico e strutturazione visiva, oppure italiano L2/NAI).
+- **Dotazione BYOD (criterio pratico):** assicuratevi di avere nel tavolo almeno **1 PC e 1 smartphone** per lavorare subito insieme.
+- **Perché conviene:** un gruppo con bisogni simili può condividere il **Caso-Studio**, confrontare i prompt e portare in classe il doppio dei materiali pronti.
+
+---
+
+## 3. Prima di partire: una sperimentazione su misura (il Grafo del Corso)
 
 Questo corso è una **sperimentazione didattica**. Approfittiamo del **gruppo ridotto** per personalizzare il percorso in modo **dinamico**, passo dopo passo.
 
@@ -34,14 +54,14 @@ Invece di seguire un programma rigido uguale per tutti, navighiamo insieme il **
 
 ---
 
-## 3. Sfida 60 secondi: dalla carta al digitale inclusivo
+## 4. Sfida 60 secondi: dalla carta al digitale inclusivo
 
 ### Perché partiamo dallo smartphone
 
 - In classe il docente di sostegno lavora spesso accanto al banco.
 - Lo **smartphone** resta sempre pronto in tasca o sulla cattedra.
 - La **fotocamera** e il **microfono** eliminano il tempo di ricopiatura manuale.
-- Oggi lavoriamo a **coppie miste**: chi ha lo smartphone scatta e detta, chi ha il PC salva su **Google Drive**.
+- Nelle **coppie o piccoli gruppi affini** chi ha lo smartphone scatta e detta, mentre chi ha il PC salva su **Google Drive**.
 
 ### Esempio completo PRIMA e DOPO (Storia, 2ª media)
 
@@ -75,7 +95,7 @@ Metti in grassetto le parole chiave.
 
 ---
 
-## 4. Regola d'oro: Privacy, GDPR (art. 9) e protocollo ICF
+## 5. Regola d'oro: Privacy, GDPR (art. 9) e protocollo ICF
 
 ### Quali dati proteggiamo nel sostegno
 
@@ -97,7 +117,7 @@ Metti in grassetto le parole chiave.
 
 ---
 
-## 5. Account scolastico vs Account personale
+## 6. Account scolastico vs Account personale
 
 | Aspetto | Account Workspace for Education (Scuola) | Account Google personale (Privato) |
 | :--- | :--- | :--- |
@@ -110,7 +130,7 @@ Metti in grassetto le parole chiave.
 
 ---
 
-## 6. Gioco pratico: Trova l'errore di privacy (3 Prompt-Trappola)
+## 7. Gioco pratico: Trova l'errore di privacy (3 Prompt-Trappola)
 
 Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli errori di privacy, poi confronta la tua riscrittura con la versione sicura.
 
@@ -134,7 +154,7 @@ Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli erro
 
 ---
 
-## 7. Il tuo ruolo: Human-in-the-loop e Allucinazioni
+## 8. Il tuo ruolo: Human-in-the-loop e Allucinazioni
 
 ### Cosa fa l'IA e cosa fai tu
 
@@ -153,7 +173,7 @@ Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli erro
 
 ---
 
-## 8. Laboratorio passo dopo passo (20 minuti)
+## 9. Laboratorio passo dopo passo (20 minuti)
 
 Esegui questi 5 passaggi con il collega di banco (1 smartphone + 1 PC):
 
@@ -165,7 +185,7 @@ Esegui questi 5 passaggi con il collega di banco (1 smartphone + 1 PC):
 
 ---
 
-## 9. Prompt pronti da copiare
+## 10. Prompt pronti da copiare
 
 ### Prompt A — Sfida 60 secondi con la fotocamera
 
@@ -186,7 +206,7 @@ Dammi 5 punti chiave semplicissimi in forma attiva e 1 esempio legato a [INTERES
 
 ---
 
-## 10. Checklist di verifica finale
+## 11. Checklist di verifica finale
 
 Controlla questi punti prima di passare al nodo **N0b (Glossario Essenziale IA)**:
 
