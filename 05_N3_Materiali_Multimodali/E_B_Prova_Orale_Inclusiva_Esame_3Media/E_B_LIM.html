@@ -338,6 +338,97 @@
       font-size: 13px;
     }
   }
+
+  /* Widget Prompt Personalizzabile nelle slide */
+  .prompt-customizer {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0 0 12px;
+  }
+  .prompt-customizer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .prompt-hint {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .prompt-reset-btn {
+    background: #fff;
+    color: var(--muted);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
+  .prompt-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 700px) {
+    .prompt-fields { grid-template-columns: 1fr; }
+  }
+  .prompt-field {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .prompt-field label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .prompt-field input {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text);
+  }
+  .prompt-field input:focus, .prompt-editor:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+  }
+  .prompt-editor {
+    width: 100%;
+    min-height: 110px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: #0f172a;
+    resize: vertical;
+  }
+  .prompt-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  @media print {
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
+  }
 </style>
 </head>
 <body>
@@ -515,6 +606,154 @@ Usa frasi brevi e forma attiva.</pre>
     if (e.key === 'Escape') setNavOpen(false);
     if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
   });
+
+  // Protezione tastiera mentre si scrive nei campi prompt
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') {
+        document.activeElement.blur();
+      } else {
+        e.stopImmediatePropagation();
+      }
+    }
+  }, true);
+
+  function copyTextRobust(text, btn) {
+    const done = () => {
+      if (!btn) return;
+      const old = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = old;
+      btn.textContent = '✓ Prompt copiato!';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        fallbackCopy(text); done();
+      });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  function initInteractivePrompts() {
+    const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
+    document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
+      const template = pre.textContent.trim();
+      const origId = pre.id || ('promptEd_' + idx);
+
+      // Trova segnaposto unici [...] escludendo tag strutturali RCOV/RCNAF
+      const rawMatches = template.match(/\[[^\]]+\]/g) || [];
+      const placeholders = [];
+      rawMatches.forEach(tok => {
+        if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok);
+      });
+
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-customizer';
+
+      const bar = document.createElement('div');
+      bar.className = 'prompt-customizer-bar';
+      bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
+
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'prompt-reset-btn';
+      resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn);
+      wrap.appendChild(bar);
+
+      const inputs = [];
+      if (placeholders.length > 0) {
+        const fieldsDiv = document.createElement('div');
+        fieldsDiv.className = 'prompt-fields';
+        placeholders.forEach((tok, fIdx) => {
+          const clean = tok.slice(1, -1);
+          const parts = clean.split(':');
+          const labelTxt = parts[0].trim();
+          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+
+          const fWrap = document.createElement('div');
+          fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label');
+          const inpId = origId + '_f_' + fIdx;
+          lbl.setAttribute('for', inpId);
+          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+
+          const inp = document.createElement('input');
+          inp.type = 'text';
+          inp.id = inpId;
+          inp.placeholder = phTxt;
+          inp.dataset.token = tok;
+
+          fWrap.appendChild(lbl);
+          fWrap.appendChild(inp);
+          fieldsDiv.appendChild(fWrap);
+          inputs.push(inp);
+        });
+        wrap.appendChild(fieldsDiv);
+      }
+
+      const ta = document.createElement('textarea');
+      ta.className = 'prompt-editor';
+      ta.id = origId;
+      ta.value = template;
+      ta.setAttribute('aria-label', 'Prompt modificabile');
+      const lineCount = template.split('\n').length;
+      ta.rows = Math.max(4, Math.min(12, lineCount + 2));
+      wrap.appendChild(ta);
+
+      const rebuildFromInputs = () => {
+        let out = template;
+        inputs.forEach(inp => {
+          const val = inp.value.trim();
+          if (val) {
+            out = out.split(inp.dataset.token).join(val);
+          }
+        });
+        ta.value = out;
+      };
+      inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
+
+      resetBtn.addEventListener('click', () => {
+        inputs.forEach(inp => inp.value = '');
+        ta.value = template;
+      });
+
+      // Gestisci eventuale pulsante copia subito dopo il <pre>
+      const nextEl = pre.nextElementSibling;
+      let copyBtn = null;
+      if (nextEl && nextEl.classList.contains('copy-btn')) {
+        copyBtn = nextEl;
+        copyBtn.removeAttribute('onclick');
+        copyBtn.textContent = '📋 Copia prompt modificato';
+      } else {
+        copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = '📋 Copia prompt modificato';
+      }
+      copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
+
+      const actDiv = document.createElement('div');
+      actDiv.className = 'prompt-actions';
+      actDiv.appendChild(copyBtn);
+      wrap.appendChild(actDiv);
+
+      pre.parentNode.replaceChild(wrap, pre);
+    });
+  }
+  initInteractivePrompts();
 </script>
 </body>
 </html>
