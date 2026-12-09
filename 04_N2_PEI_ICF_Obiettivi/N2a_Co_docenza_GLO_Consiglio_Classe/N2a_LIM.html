@@ -16,11 +16,23 @@
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+  .warn-card .quote-box { border-left-color: var(--warn-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14.5px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .box-tag {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .tag-green { background: #dcfce7; color: #166534; }
+  .tag-blue { background: #dbeafe; color: #1e40af; }
+  .tag-amber { background: #fef3c7; color: #92400e; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -403,7 +396,7 @@
   .prompt-field input:focus, .prompt-editor:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+    box-shadow: 0 0 0 3px rgba(55, 71, 79, 0.16);
   }
   .prompt-editor {
     width: 100%;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,146 +452,300 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N2a · FOGLIA / EXTRA</span>
-        <span class="meta">Incontro 2 · Foglia ai Tavoli &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N2a · FOGLIA / EXTRA · v2</span>
+      <span class="meta">Incontro 2 · Foglia ai Tavoli &nbsp;•&nbsp; ⏱ 55 min (oppure Sprint 15–20 min)</span>
+    </div>
+    <h1 class="cover-title">Co-docenza, GLO e Mediazione col Consiglio di Classe</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Trasforma gli obiettivi PEI in una Scheda Ponte di 1 pagina leggibile in 2 minuti dai colleghi di materia.</p>
+        <p class="small-note"><strong>Prerequisiti:</strong> N2 (Laboratorio PEI, Osservazione ICF e Micro-step)</p>
+        <p class="small-note"><strong>Output oggi:</strong> <code>02a_Scheda_Ponte_CdC</code> + extra GLO / Messaggio colleghi.</p>
       </div>
-      <h1 class="cover-title">Co-docenza, GLO e Mediazione col Consiglio di Classe</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Aiuta a dialogare in modo rapido e concreto con i colleghi disciplinari e a preparare sintesi chiare per il GLO.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N2 (Laboratorio PEI e Obiettivi ICF)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini, Google Docs, Google Slides</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>La sfida della co-docenza alle medie</li><li>Preparare il GLO e i Consigli di Classe</li><li>Laboratorio ai tavoli (45 minuti)</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e indice delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini, Google Docs, Google Slides</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: PEI burocratico vs Scheda Ponte</button></li>
+          <li><button class="toc-link" onclick="show(2)">Esempio completo: i 3 Box e la Mini-tabella di Co-docenza</button></li>
+          <li><button class="toc-link" onclick="show(3)">Google Docs, Google Slides e Regola Privacy (GDPR)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt 1 (Core): Scheda Ponte CdC + Co-docenza</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt 2 (Extra A): Scaletta operativa per il GLO</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt 3 (Extra B): Messaggio diplomatico ai colleghi</button></li>
+          <li><button class="toc-link" onclick="show(7)">Laboratorio a doppio ritmo, Raccordo N2/N3 e Checklist</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N2a · Slide 2 di 5</span>
-        <span class="meta">Co-docenza, GLO e Mediazione col Consiglio di Classe</span>
-      </div>
-      <h1 class="slide-title">La sfida della co-docenza alle medie</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa succede spesso in classe</h2>
-          <ul><li>Alle medie ruotano molti docenti disciplinari nella stessa classe.</li><li>Il tempo per coordinarsi tra una lezione e l&#x27;altra scarseggia.</li><li>I colleghi chiedono indicazioni <strong>pratiche e rapide</strong> (1 pagina).</li><li>Il PEI completo risulta lungo da rileggere prima di ogni verifica.</li></ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CONFRONTO PRIMA E DOPO -->
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 2 di 8</span>
+      <span class="meta">La sfida della co-docenza alle scuole medie</span>
+    </div>
+    <h1 class="slide-title">PRIMA e DOPO: dal PEI burocratico alla Scheda Ponte</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Estratto PEI di 15 pagine</h2>
+        <div class="quote-box">
+          "L'alunno evidenzia persistente fragilità attentiva e nella memoria di lavoro, con compromissione della comprensione inferenziale e demotivazione su consegne complesse..."
         </div>
-        <div class="card soft-card">
-          <h2>La &#x27;Scheda Ponte&#x27; in 1 pagina</h2>
-          <ul><li>Sintetizza in <strong>3 box visivi</strong> come lavorare con l&#x27;alunno.</li><li><strong>Box 1</strong>: cosa funziona bene (punti di forza e leve motivazionali).</li><li><strong>Box 2</strong>: cosa fare durante spiegazione e verifica (facilitatori).</li><li><strong>Box 3</strong>: 3 comportamenti da evitare (barriere che creano blocco).</li></ul>
-        </div>
+        <ul>
+          <li>Un periodo da <strong>41 parole</strong> pieno di gergo clinico.</li>
+          <li>Descrive il deficit, ma trascura cosa fare domani in classe.</li>
+          <li>Un collega nel cambio d'ora fatica a leggerlo e applicarlo.</li>
+        </ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N2a · Slide 3 di 5</span>
-        <span class="meta">Co-docenza, GLO e Mediazione col Consiglio di Classe</span>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Scheda Ponte da leggere in 2 minuti</h2>
+        <ul>
+          <li>Sta dentro <strong>1 sola pagina A4</strong> (o 1 slide orizzontale).</li>
+          <li>Organizza il lavoro in <strong>3 Box chiari</strong> centrati sui facilitatori ICF.</li>
+          <li>Include una <strong>mini-tabella di co-docenza</strong> (chi fa cosa in classe).</li>
+          <li>Aiuta ogni docente disciplinare ad agire subito in una classe di 22 ragazzi.</li>
+        </ul>
       </div>
-      <h1 class="slide-title">Preparare il GLO e i Consigli di Classe</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Sintesi operativa per il GLO</h2>
-          <ul><li>Trasforma i tuoi appunti anonimi in una scaletta ordinata per il GLO.</li><li>Separa chiaramente <strong>traguardi raggiunti</strong>, <strong>punti aperti</strong> e <strong>proposte</strong>.</li><li>Mantieni un tono costruttivo, centrato sulle risorse dello studente.</li><li>Condividi la scaletta con i colleghi prima della riunione.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Email e comunicazioni efficaci</h2>
-          <ul><li>Chiedi a Gemini di preparare un messaggio breve per i docenti di materia.</li><li>Richiedi i materiali della verifica con 5 giorni di anticipo in modo cordiale.</li><li>Ricorda sempre di usare sigle o iniziali nelle bozze su Gemini.</li><li>Inserisci i nomi reali solo offline o sul registro elettronico ufficiale.</li></ul>
-        </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: ESEMPIO COMPLETO SCHEDA PONTE + CO-DOCENZA -->
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 3 di 8</span>
+      <span class="meta">Modello pronto per il Consiglio di Classe</span>
+    </div>
+    <h1 class="slide-title">Esempio completo: i 3 Box e la Mini-tabella Co-docenza</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📄 I 3 Box della Scheda Ponte (Studente [Sigla])</h2>
+        <ul>
+          <li><span class="box-tag tag-green">Box 1</span> <strong>Forza e leve:</strong> memoria uditiva, buon rapporto coi pari, interesse per sport e video brevi, lavoro a coppie.</li>
+          <li><span class="box-tag tag-blue">Box 2</span> <strong>5 azioni pratiche:</strong> (1) frasi corte + grassetto; (2) 1 consegna per volta; (3) mappa visiva in verifica; (4) tempi distesi; (5) orale con 3 parole-gancio.</li>
+          <li><span class="box-tag tag-amber">Box 3</span> <strong>3 barriere da evitare:</strong> pagine fitte, lettura ad alta voce a sorpresa, verifiche inviate all'ultimo minuto.</li>
+        </ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N2a · Slide 4 di 5</span>
-        <span class="meta">Co-docenza, GLO e Mediazione col Consiglio di Classe</span>
+      <div class="card soft-card">
+        <h2>🤝 Mini-tabella di Co-docenza integrata</h2>
+        <table class="clean-table">
+          <thead>
+            <tr>
+              <th>Momento</th>
+              <th>Docente di materia</th>
+              <th>Docente di sostegno</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Prima</strong></td>
+              <td>Invia argomento e verifica <strong>5 giorni prima</strong>.</td>
+              <td>Prepara scheda breve e mappa visiva.</td>
+            </tr>
+            <tr>
+              <td><strong>Lezione</strong></td>
+              <td>Segna alla LIM 3–4 <strong>parole chiave</strong> per tutti.</td>
+              <td>Avvia i micro-step con la coppia di banco.</td>
+            </tr>
+            <tr>
+              <td><strong>Verifica</strong></td>
+              <td>Consegna la prova adattata e tutela i tempi.</td>
+              <td>Verifica la consegna e sostiene l'autonomia.</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
-      <h1 class="slide-title">Laboratorio ai tavoli (45 minuti)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa produci ora</h2>
-          <ul><li>Una <strong>Scheda Ponte di 1 pagina</strong> per il Consiglio di Classe.</li><li>Una <strong>scaletta di 5 punti</strong> per il prossimo GLO intermedio.</li><li>Una tabella condivisa di <strong>co-docenza</strong> (chi fa cosa in classe).</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Verifica di efficacia</h2>
-          <ul><li>Un collega di matematica o inglese legge la scheda in <strong>2 minuti</strong>?</li><li>Le azioni proposte sono realistiche dentro una classe di 22 ragazzi?</li><li>Salva il documento in Drive come <code>02a_Scheda_Ponte_CdC</code>.</li></ul>
-        </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: DOCS VS SLIDES + PRIVACY GDPR -->
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 4 di 8</span>
+      <span class="meta">Formati pratici di consegna e tutela GDPR</span>
+    </div>
+    <h1 class="slide-title">Google Docs, Google Slides e Regola Privacy</h1>
+    <div class="two-col">
+      <div class="card info-card">
+        <h2>🛠️ Scegli il formato giusto per il tuo CdC</h2>
+        <ul>
+          <li><strong>Google Docs (standard A4):</strong> salva il file <code>02a_Scheda_Ponte_CdC</code> nella cartella <code>Kit_Inclusione_[Pseudonimo]</code>. Ideale da stampare e per la <strong>scaletta GLO</strong>.</li>
+          <li><strong>Google Slides (alternativa visiva lampo):</strong> impagina la scheda in <strong>1 sola slide orizzontale</strong> a <strong>3 colonne/box colorati</strong>. Esportala in PDF per consultarla subito sul telefono o nella bacheca CdC.</li>
+        </ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N2a · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+      <div class="card warn-card">
+        <h2>🔒 Regola GDPR — Zero Dati Sensibili</h2>
+        <ul>
+          <li>Su <strong>Google Gemini</strong> usa sempre <strong>sigle o pseudonimi</strong> (es. <em>Studente M.</em>).</li>
+          <li>Evita nomi, cognomi, codici diagnostici o la sezione reale nella chat IA.</li>
+          <li>Inserisci i nomi reali <strong>solo offline</strong> sul file finale oppure sul registro elettronico ufficiale della scuola.</li>
+        </ul>
+        <p class="small-note">Vale per la Scheda Ponte, la scaletta GLO e le bozze di email ai colleghi.</p>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Agisci come docente di sostegno coordinatore nella scuola media.
-Parti da questa Scheda Caso-Studio anonima e dagli obiettivi PEI: [incolla].
-Crea una &#x27;Scheda Ponte&#x27; di massimo una pagina per i docenti disciplinari del Consiglio di Classe.
-Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pratiche in lezione e verifica,
-(3) 3 ostacoli da evitare. Usa elenco puntato, frasi brevi e forma attiva.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> La Scheda Ponte sta dentro una sola pagina A4.</li><li><span class='chk'>☐</span> Contiene azioni concrete applicabili da qualsiasi docente di materia.</li><li><span class='chk'>☐</span> Mantiene un tono positivo basato sui facilitatori ICF.</li></ul>
-        </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PROMPT 1 CORE -->
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 5 di 8</span>
+      <span class="meta">Prompt 1 (Core) · Obbligatorio per Sprint e Completo</span>
+    </div>
+    <h1 class="slide-title">Prompt 1 (Core): Scheda Ponte CdC + Co-docenza</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Prompt 1 — Scheda Ponte A4 + Co-docenza</h2>
+        <pre class="prompt-box" id="promptSchedaPonte">[R] Agisci come docente di sostegno coordinatore nella scuola secondaria di I grado.
+[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
+    Destinatari: docenti del Consiglio di Classe ([es. tutte le materie / Matematica e Inglese]).
+[O] Crea una 'Scheda Ponte' di massimo 1 pagina A4, leggibile in 2 minuti.
+    Dividila in 3 box: (1) Punti di forza da attivare, (2) 5 azioni pratiche in spiegazione e verifica, (3) 3 barriere/ostacoli da evitare.
+    Aggiungi una mini-tabella di co-docenza (Momento | Docente disciplinare | Docente di sostegno).
+[V] Elenchi puntati, frasi max 15 parole, forma attiva, grassetto sulle parole chiave e solo pseudonimi.</pre>
+        <button class="copy-btn">Copia Prompt 1</button>
       </div>
-    </section>
-    
+      <div class="card soft-card">
+        <h2>⏱️ Il "Test dei 2 minuti" (Peer Review)</h2>
+        <ul>
+          <li>Passa lo schermo a un collega del tuo tavolo prima di salvare.</li>
+          <li><strong>Domanda 1:</strong> un collega di matematica o inglese legge tutto in <strong>2 minuti</strong>?</li>
+          <li><strong>Domanda 2:</strong> le 5 azioni sono realistiche dentro una classe di <strong>22 ragazzi</strong>?</li>
+          <li><strong>Domanda 3:</strong> il testo entra davvero in <strong>1 sola pagina A4</strong> (o 1 slide)?</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: PROMPT 2 EXTRA A (GLO) -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 6 di 8</span>
+      <span class="meta">Prompt 2 (Extra A) · Percorso Completo 55 min</span>
+    </div>
+    <h1 class="slide-title">Prompt 2 (Extra A): Scaletta operativa per il GLO</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Prompt 2 — Scaletta GLO in 5 punti</h2>
+        <pre class="prompt-box" id="promptGLO">[R] Agisci come docente di sostegno esperto di modello ICF e conduzione del GLO alle medie.
+[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
+    Incontro: [es. GLO intermedio di verifica / GLO finale].
+    Note del periodo: [incolla 3-4 osservazioni anonime su progressi e difficoltà].
+[O] Prepara una scaletta di 5 punti per il GLO: (1) Traguardi raggiunti e punti di forza, (2) 2 nodi aperti, (3) Facilitatori proposti in classe, (4) Alleanza pratica con la famiglia, (5) Prossimo passo condiviso.
+[V] Tono costruttivo e rispettoso, frasi brevi in forma attiva, zero giudizi personali, massimo 1 pagina A4.</pre>
+        <button class="copy-btn">Copia Prompt 2</button>
+      </div>
+      <div class="card accent-card">
+        <h2>🧭 Perché la scaletta migliora il GLO</h2>
+        <ul>
+          <li>Sostituisce elenchi di lamentele con <strong>fatti osservabili</strong> e risorse ICF.</li>
+          <li>Dà a famiglia, specialisti e docenti una traccia chiara di <strong>15–20 minuti</strong>.</li>
+          <li>Condividi la scaletta con i colleghi prima della riunione per allineare le proposte.</li>
+          <li>Salvala in fondo allo stesso Google Doc <code>02a_Scheda_Ponte_CdC</code>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PROMPT 3 EXTRA B (MESSAGGIO COLLEGHI) -->
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 7 di 8</span>
+      <span class="meta">Prompt 3 (Extra B) · Comunicazione collaborativa</span>
+    </div>
+    <h1 class="slide-title">Prompt 3 (Extra B): Messaggio diplomatico ai colleghi</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Prompt 3 — Richiesta verifica 5 giorni prima</h2>
+        <pre class="prompt-box" id="promptEmailCdC">[R] Agisci come docente di sostegno esperto di comunicazione collaborativa nel Consiglio di Classe.
+[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
+    Situazione: chiedo al collega di [materia] la bozza della prossima verifica con 5 giorni di anticipo per adattarla insieme.
+[O] Scrivi un messaggio breve (max 10 righe) cordiale, paritario e operativo.
+    Offri subito un aiuto pratico per alleggerire il lavoro del collega e proponi una scadenza semplice.
+[V] Tono empatico e professionale, frasi brevi, forma attiva, zero toni accusatori. Usa una sigla al posto del nome.</pre>
+        <button class="copy-btn">Copia Prompt 3</button>
+      </div>
+      <div class="card soft-card">
+        <h2>💬 4 regole per evitare attriti nel CdC</h2>
+        <ul>
+          <li><strong>1. Tono paritario:</strong> evita ordini o richiami alla norma; punta all'obiettivo comune.</li>
+          <li><strong>2. Offri sollievo pratico:</strong> proponi di preparare tu la versione semplificata o la mappa.</li>
+          <li><strong>3. Tempistica chiara:</strong> 5 giorni prima permettono un adattamento sereno e curato.</li>
+          <li><strong>4. Privacy sempre attiva:</strong> incolla il nome reale solo quando invii dal canale ufficiale.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: LAB DOPPIO RITMO + RACCORDO + CHECKLIST -->
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N2a · Operativo & Chiusura</span>
+      <span class="meta">Laboratorio a doppio ritmo · Raccordo Incontro 2</span>
+    </div>
+    <h1 class="slide-title">Scegli il ritmo del tavolo e controlla la Checklist</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>⏱️ Laboratorio a doppio ritmo</h2>
+        <ul>
+          <li><strong>Percorso Sprint (15–20 min · fine N2):</strong> usa il <strong>Prompt 1</strong> per creare e salvare <code>02a_Scheda_Ponte_CdC</code> (Docs A4 o 1 slide Slides).</li>
+          <li><strong>Percorso Completo (55 min):</strong> crea la Scheda Ponte, aggiungi <strong>Scaletta GLO</strong> (Prompt 2) e/o <strong>Messaggio colleghi</strong> (Prompt 3) e fai il <strong>Test dei 2 minuti</strong>.</li>
+        </ul>
+        <h2 style="margin-top:14px;">🧭 Raccordo nel percorso</h2>
+        <ul>
+          <li><a class="inline-link" href="../N2_LIM.html">← Torna a N2 (Obiettivi PEI, ICF e Micro-step)</a></li>
+          <li><a class="inline-link" href="../../05_N3_Materiali_Multimodali/N3_LIM.html">Prosegui verso N3 (Materiali Multimodali Alta Leggibilità) →</a></li>
+        </ul>
+      </div>
+      <div class="card accent-card">
+        <h2>✅ Checklist finale del nodo N2a</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> La <code>02a_Scheda_Ponte_CdC</code> sta in <strong>1 sola pagina A4</strong> (o 1 slide) e si legge in 2 minuti.</li>
+          <li><span class="chk">☐</span> Contiene i <strong>3 Box ICF</strong> e la <strong>mini-tabella di co-docenza</strong> realistica per 22 alunni.</li>
+          <li><span class="chk">☐</span> Ho usato <strong>zero dati sensibili</strong> su Gemini e nel file su Drive.</li>
+          <li><span class="chk">☐</span> <em>(Percorso Completo)</em> Ho creato almeno 1 extra (GLO o Messaggio) e superato la peer-review.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 5</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -637,13 +774,9 @@ Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pra
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -793,7 +926,6 @@ Dividila in 3 sezioni brevi: (1) Punti di forza da attivare, (2) 5 strategie pra
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {
