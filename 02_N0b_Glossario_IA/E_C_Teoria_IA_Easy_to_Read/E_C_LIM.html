@@ -429,6 +429,65 @@
     .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
     .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  /* Tasti di avanzamento rapido in fondo alle slide */
+  .slide-footer-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1.5px solid var(--border);
+  }
+  .slide-step-btn {
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #ffffff;
+    color: var(--text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+  }
+  .slide-step-btn:hover:not(:disabled) {
+    background: #f1f5f9;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+  }
+  .slide-step-btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+  }
+  .slide-step-btn.primary:hover:not(:disabled) {
+    background: var(--accent);
+    filter: brightness(0.92);
+  }
+  .slide-step-btn:disabled {
+    opacity: 0.38;
+    cursor: default;
+  }
+  .slide-step-counter {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--muted);
+    text-align: center;
+  }
+  body.print-all .slide-footer-nav { display: none; }
+  @media (max-width: 640px) {
+    .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
+    .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
+    .slide-step-counter { font-size: 12.5px; }
+  }
+  @media print {
+    .slide-footer-nav { display: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -553,6 +612,11 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
       </div>
     </section>
     
+  <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
+    <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
+  </div>
 </main>
 
 <button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
@@ -769,6 +833,25 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
     });
   }
   initInteractivePrompts();
+
+  // Sincronizza i tasti di navigazione in fondo alle slide
+  (function initSlideFooterNav() {
+    const prevBtn = document.getElementById('btnSlidePrev');
+    const nextBtn = document.getElementById('btnSlideNext');
+    const stepCounter = document.getElementById('slideStepCounter');
+    if (!prevBtn || !nextBtn) return;
+    function syncSlideFooter() {
+      prevBtn.disabled = (cur === 0);
+      nextBtn.disabled = (cur === slides.length - 1);
+      if (stepCounter) stepCounter.textContent = (cur + 1) + ' / ' + slides.length;
+    }
+    const prevShowFn = show;
+    show = function(i) {
+      prevShowFn(i);
+      syncSlideFooter();
+    };
+    syncSlideFooter();
+  })();
 </script>
 </body>
 </html>
