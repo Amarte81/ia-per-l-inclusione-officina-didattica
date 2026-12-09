@@ -33,33 +33,43 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 - Regola 2: fa **una sola domanda** o dà **un solo indizio** per volta.
 - Regola 3: usa esempi vicini agli interessi del ragazzo e rinforzo positivo.
 
-### 2.2 Collaudo con Role-Play in aula
+### 2.2 Due tipi di Gem: Lato Docente vs Lato Studente
+
+Un **Gem** in Google Gemini è un assistente personalizzato con **istruzioni permanenti**. Nel sostegno puoi usarli su **due fronti complementari**:
+
+| Caratteristica | Gem "Lato Docente" (Semplificatore / Facilitatore) | Gem "Lato Studente" (Tutor Socratico) |
+| :--- | :--- | :--- |
+| **Chi lo usa** | Il docente di sostegno (in preparazione o al banco). | Lo studente a casa insieme al genitore (Canale B). |
+| **Scopo principale** | Trasformare in 1 click qualsiasi testo in scheda **Easy-to-Read**, glossario o mappa senza riscrivere il prompt R.C.O.V. | Guidare lo studente passo passo con piccoli indizi, **rifiutando** di dare la risposta pronta. |
+| **Esempio pratico** | *"Gem Semplificatore 2ª media — BES/NAI"*: incolli un capitolo e ottieni subito 2 livelli + glossario. | *"Gem Tutor di Scienze"*: fa una domanda alla volta usando esempi legati al calcio. |
+| **Regola privacy** | Inserisci solo profili funzionali ICF anonimi e testi scolastici. | Mai inserire nomi, foto o dati personali durante lo studio. |
+
+### 2.3 Collaudo con Role-Play in aula
 
 **Come testare il tuo Gem**
 
-- Crea il Gem su **gemini.google.com** (sezione *Esplora Gem*).
-- Incolla le istruzioni del Tutor Socratico tarate sul tuo Caso-Studio.
-- Fingi di essere lo studente furbo: scrivi *"Dimmi subito la risposta!"*.
-- Verifica che il Gem mantenga la calma e proponga un piccolo passo.
+- Crea il Gem su **gemini.google.com** (sezione *Esplora Gem* → *Nuovo Gem*).
+- Incolla le istruzioni del **Gem Lato Docente** (Prompt B) oppure del **Tutor Socratico** (Prompt A).
+- Per il Tutor Socratico fingi di essere lo studente furbo: scrivi *"Dimmi subito la risposta!"* e verifica che guidi per piccoli passi.
+- Per il Gem Lato Docente incolla un breve paragrafo del libro e verifica che applichi subito tutte le regole Easy-to-Read.
 
 **Se l'account scuola blocca i Gems**
 
 - Usa lo stesso testo come **Prompt di Avvio** salvato in un Google Doc.
-- Il genitore lo copia e incolla all'inizio della sessione di studio.
-- Il comportamento del Tutor Socratico resta identico.
-- Funziona su qualsiasi versione gratuita di Gemini.
+- Il docente (o il genitore) lo copia e incolla all'inizio della sessione di lavoro.
+- Il comportamento del Gem resta identico su qualsiasi versione gratuita di Gemini.
 
-### 2.3 La Mini-Guida di 1 pagina per la Famiglia
+### 2.4 La Mini-Guida di 1 pagina per la Famiglia
 
 **Cosa contiene il volantino (1 pagina)**
 
-- **1.** Come usare i materiali pronti del docente (podcast, mappe, flashcard).
+- **1.** Come usare i materiali pronti del docente (podcast, infografiche, mappe, flashcard).
 - **2.** Le **4 regole d'oro** per usare l'IA insieme a casa (supervisione, zero dati personali, capire invece di copiare, controllo sul libro).
 - **3.** Una **routine serena di 20 minuti** per studiare senza litigi.
 
 **Laboratorio pratico (65 minuti)**
 
-- **Parte 1 (35 min)**: costruisci e metti alla prova il tuo Gem Tutor Socratico.
+- **Parte 1 (35 min)**: configura e testa **un Gem Lato Docente** (Semplificatore/Facilitatore) e/o **un Gem Tutor Socratico**.
 - **Parte 2 (30 min)**: genera e personalizza la **Mini-Guida Famiglia** in Google Docs (font **Lexend**).
 - Salva entrambi nel tuo Kit Inclusione su Drive.
 
@@ -69,16 +79,16 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 Segui questi passaggi in ordine durante l'officina pratica:
 
-1. Apri **Gemini → Gestione Gem** (o una nuova chat) e incolla le istruzioni del Tutor Socratico.
-2. Personalizza classe e interessi dello studente (in forma anonima).
-3. Esegui il **Role-Play**: chiedi al Gem di farti il compito e verifica che ti guidi invece di rispondere.
+1. Apri **Gemini → Esplora Gem → Nuovo Gem** (oppure una nuova chat).
+2. Scegli se configurare prima il **Gem Lato Docente** (Prompt B, per automatizzare le tue semplificazioni) oppure il **Gem Tutor Socratico** (Prompt A, per casa).
+3. Metti alla prova il Gem: incolla un paragrafo da semplificare (Lato Docente) oppure fai una richiesta "furba" in Role-Play (Lato Studente).
 4. Genera la **Mini-Guida di 1 pagina per i genitori** e salvala in Google Docs nel tuo Kit.
 
 ---
 
-## 4. Prompt pronto da copiare
+## 4. Prompt pronti da copiare
 
-Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
+### Prompt A — Gem "Lato Studente" (Tutor Socratico Anti-Copia)
 
 ```text
 Sei un tutor di studio paziente e incoraggiante per uno studente di [classe] media che studia a casa con i genitori.
@@ -90,14 +100,27 @@ Regole fisse:
 4. Valorizza ogni tentativo e, dopo 3 scambi, chiedi allo studente di spiegare con parole sue cosa ha capito.
 ```
 
+### Prompt B — Gem "Lato Docente" (Semplificatore / Facilitatore Easy-to-Read)
+
+```text
+Sei l'assistente personale di un docente di sostegno della scuola secondaria di I grado (11–14 anni).
+Ogni volta che incollo un testo disciplinare, trasformalo subito in un pacchetto inclusivo pronto per il banco.
+Regole fisse:
+1. Scrivi una versione Easy-to-Read: frasi brevi (max 12–15 parole), forma attiva, zero doppie negazioni, parole chiave in grassetto.
+2. Aggiungi una sintesi essenziale di 5 punti chiave per la memoria di lavoro.
+3. Crea un glossario di 4 parole difficili spiegate con esempi quotidiani adatti a ragazzi di [classe: es. 2ª media].
+4. Mantieni un tono rispettoso dell'età e chiedimi alla fine se voglio adattare il materiale per un profilo specifico (DSA, ADHD, autismo o italiano L2).
+```
+
 ---
 
 ## 5. Checklist di verifica finale
 
 Controlla questi punti prima di passare al nodo successivo:
 
-- [ ] Ho testato il Gem con una richiesta 'furba' e ha guidato passo passo.
-- [ ] Il linguaggio del Gem usa frasi brevi e tono incoraggiante.
+- [ ] Ho capito la differenza tra **Gem Lato Docente** (semplificazione/facilitazione) e **Gem Lato Studente** (Tutor Socratico).
+- [ ] Ho testato almeno un Gem in aula (con un testo reale o con il Role-Play "furbo").
+- [ ] Il linguaggio del Gem usa frasi brevi, forma attiva e tono rispettoso dell'età.
 - [ ] La Mini-Guida Famiglia entra in 1 sola pagina chiara e accogliente.
 
 ---

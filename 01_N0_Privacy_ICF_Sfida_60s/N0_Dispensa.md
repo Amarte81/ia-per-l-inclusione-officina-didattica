@@ -52,6 +52,8 @@ Invece di seguire un programma rigido uguale per tutti, navighiamo insieme il **
 
 **Un vantaggio in più per tutti:** ogni nodo del grafo ha già la sua presentazione LIM e la sua dispensa pronta. Anche i rami che lasciamo fuori dalle 15 ore in presenza restano a tua disposizione come **materiale extra** da usare liberamente quando ti serve a scuola.
 
+> **Riferimenti europei (D.M. 219/2025):** questo percorso si raccorda ai framework europei [**DigCompEdu**](https://joint-research-centre.ec.europa.eu/digcompedu_en) (Area 2 *Risorse digitali* e Area 5 *Valorizzazione delle potenzialità / Inclusione*) e [**DigComp 3.0**](https://joint-research-centre.ec.europa.eu/digcomp_en) (Aree 2 e 3: collaborazione e creazione di contenuti digitali accessibili).
+
 ---
 
 ## 4. Sfida 60 secondi: dalla carta al digitale inclusivo

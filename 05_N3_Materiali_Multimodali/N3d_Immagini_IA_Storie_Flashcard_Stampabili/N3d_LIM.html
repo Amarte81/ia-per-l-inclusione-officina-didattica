@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>N3d — Immagini IA, Storie Illustrate e Flashcard Stampabili (LIM)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --accent: #37474f;
+    --soft: #eceff1;
+    --bg: #fafbf8;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #475569;
+    --border: #d8e0e8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .deck {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 32px 96px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .slide { display: none; }
+  .slide.active { display: block; animation: fadeIn 0.2s ease; }
+  body.print-all .slide {
+    display: block;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 2px dashed var(--border);
+    page-break-after: always;
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .slide-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .badge {
+    background: var(--soft);
+    color: var(--accent);
+    border: 2px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 14px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
+  .cover-title {
+    font-size: clamp(26px, 3.2vw, 40px);
+    color: var(--accent);
+    margin: 8px 0 10px;
+    line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-title {
+    font-size: clamp(23px, 2.7vw, 33px);
+    color: var(--text);
+    margin: 6px 0 22px;
+    line-height: 1.28;
+    border-left: 6px solid var(--accent);
+    padding-left: 16px;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+  @media (max-width: 900px) {
+    .two-col { grid-template-columns: 1fr; }
+    .deck { padding: 16px 18px 92px; }
+  }
+  .card {
+    background: var(--card);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 26px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .card h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent); line-height: 1.3; }
+  .card p { margin: 0 0 12px; font-size: 17.5px; }
+  .big-text { font-size: 19.5px !important; font-weight: 600; }
+  .small-note { font-size: 15.5px !important; color: var(--muted); margin-top: 14px !important; }
+  ul, ol { margin: 0; padding-left: 24px; }
+  li { font-size: 17.5px; margin-bottom: 11px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  .toc-link {
+    background: none; border: none; padding: 0; font-family: inherit; font-size: inherit;
+    color: var(--text); text-align: left; cursor: pointer;
+    text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px;
+  }
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
+  .prompt-box {
+    background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px;
+    padding: 14px; white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px; line-height: 1.5; color: #0f172a; margin: 0 0 12px;
+  }
+  .copy-btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    padding: 9px 16px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+  }
+  .copy-btn:hover { filter: brightness(0.92); }
+
+  /* Collapsible nav bar */
+  .nav-bar {
+    position: fixed; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.97);
+    border-top: 2px solid var(--border);
+    padding: 10px 18px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; z-index: 30;
+    transform: translateY(110%); opacity: 0; pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .nav-btn {
+    font-family: inherit; font-size: 14px; font-weight: 700;
+    padding: 8px 13px; border-radius: 10px; border: 2px solid var(--border);
+    background: #fff; color: var(--text); cursor: pointer;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn { min-width: 36px; justify-content: center; padding: 8px 10px; }
+  .counter { font-size: 14.5px; font-weight: 700; color: var(--muted); min-width: 66px; text-align: center; }
+  .menu-fab {
+    position: fixed; right: 20px; bottom: 16px; z-index: 35;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px; border-radius: 999px;
+    border: 2px solid var(--accent); background: var(--accent); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
+  }
+  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  .progress {
+    position: fixed; top: 0; left: 0; height: 5px;
+    background: var(--accent); transition: width 0.2s ease; z-index: 30;
+  }
+
+  /* Interactive Prompt Customizer */
+  .prompt-customizer {
+    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
+    padding: 12px; margin: 0 0 12px;
+  }
+  .prompt-customizer-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 8px;
+  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .prompt-reset-btn {
+    background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1;
+    border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .prompt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .prompt-field input {
+    font-family: inherit; font-size: 13px; padding: 6px 9px;
+    border-radius: 8px; border: 1.5px solid #cbd5e1; background: #fff; color: var(--text);
+  }
+  .prompt-editor {
+    width: 100%; min-height: 110px; background: #fff; border: 1.5px solid #cbd5e1;
+    border-radius: 9px; padding: 11px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px; line-height: 1.5; color: #0f172a; resize: vertical;
+  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
+  @media print {
+    .nav-bar, .menu-fab, .progress, .copy-btn, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<main class="deck">
+
+  <!-- SLIDE 1: COPERTINA -->
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N3d · OPZIONALE / FOGLIA</span>
+      <span class="meta">Incontro 2 · Nodo Opzionale &nbsp;•&nbsp; ⏱ 45–50 minuti</span>
+    </div>
+    <h1 class="cover-title">Immagini IA, Storie Illustrate e Flashcard Stampabili</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Genera immagini coerenti e pulite con l'IA per impaginare e stampare storie illustrate, agende visive da banco e flashcard plastificabili.</p>
+        <p class="small-note"><strong>Prerequisiti:</strong> N3 (Materiali Multimodali ad Alta Leggibilità)</p>
+      </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso</h2>
+        <p><strong>Strumenti:</strong> Google Gemini (generazione immagini), Google Slides, Google Docs, Stampante</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Perché creare materiali visivi fisici con l'IA</button></li>
+          <li><button class="toc-link" onclick="show(2)">Le 4 regole d'oro per immagini accessibili (11–14 anni)</button></li>
+          <li><button class="toc-link" onclick="show(3)">Impaginazione A4 pronta da stampare e plastificare</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt pronti da personalizzare (Flashcard e Routine)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Laboratorio pratico e Checklist operativa</button></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: PERCHE MATERIALI FISICI -->
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N3d · Slide 2 di 6</span>
+      <span class="meta">Immagini IA, Storie Illustrate e Flashcard Stampabili</span>
+    </div>
+    <h1 class="slide-title">Perché creare materiali visivi fisici con l'IA</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✋ Dal digitale al banco</h2>
+        <ul>
+          <li>Molti alunni (<strong>disabilità cognitiva</strong>, <strong>DSA</strong>, <strong>ADHD</strong>, <strong>NAI</strong>) ricordano meglio con carte fisiche sul banco.</li>
+          <li>Le immagini prese dal web mescolano stili diversi e sfondi caotici.</li>
+          <li>Con <strong>Google Gemini</strong> generi in pochi secondi immagini coerenti e nitide.</li>
+          <li>Puoi stamparle e plastificarle per usarle in classe e a casa.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🗂️ I 3 materiali pronti da produrre</h2>
+        <ul>
+          <li><strong>1. Storia illustrata (4–6 scene):</strong> processi di Scienze, eventi di Storia o routine.</li>
+          <li><strong>2. Agenda visiva da banco:</strong> 5–6 carte plastificate per scandire la lezione o la verifica.</li>
+          <li><strong>3. Mazzo di Flashcard fronte/retro:</strong> 8 carte per foglio A4 con immagine pulita sul fronte e parola chiave sul retro.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: LE 4 REGOLE D'ORO -->
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N3d · Slide 3 di 6</span>
+      <span class="meta">Immagini IA, Storie Illustrate e Flashcard Stampabili</span>
+    </div>
+    <h1 class="slide-title">Le 4 regole d'oro per immagini accessibili</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🎨 Qualità visiva e zero distrazioni</h2>
+        <ul>
+          <li><strong>1. Zero testo dentro l'immagine:</strong> evita scritte distorte dall'IA; aggiungi tu il testo pulito in <strong>Lexend</strong> su Slides.</li>
+          <li><strong>2. Sfondo bianco uniforme:</strong> abbassa il sovraccarico sensoriale e fa risparmiare inchiostro in stampa.</li>
+          <li><strong>3. Un solo concetto per immagine:</strong> elimina sfondi affollati o dettagli superflui.</li>
+        </ul>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Coerenza di serie e rispetto dell'età</h2>
+        <ul>
+          <li><strong>4. Stile sobrio per 11–14 anni:</strong> chiedi <em>"illustrazione vettoriale piatta, stile maturo e pulito"</em> (evita grafiche infantili).</li>
+          <li><strong>Trucco coerenza:</strong> genera tutta la serie <strong>nella stessa chat</strong> scrivendo <em>"Mantieni lo stesso stile e sfondo bianco. Ora disegna..."</em>.</li>
+          <li>Controlla sempre l'esattezza scientifica dell'immagine prima di stamparla.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: IMPAGINAZIONE A4 -->
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N3d · Slide 4 di 6</span>
+      <span class="meta">Impaginazione rapida per stampa e plastificazione</span>
+    </div>
+    <h1 class="slide-title">Da Gemini al foglio A4 pronto da tagliare</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📐 Griglia Flashcard 2×4 su Google Slides</h2>
+        <ol>
+          <li>Apri <strong>Google Slides</strong> → <em>Impostazione pagina</em> → <strong>29,7 × 21 cm (A4 orizzontale)</strong>.</li>
+          <li>Inserisci una tabella <strong>4 colonne × 2 righe</strong> (8 carte da 7 × 9,5 cm).</li>
+          <li><strong>Slide 1 (Fronte):</strong> incolla le 8 immagini pulite da Gemini.</li>
+          <li><strong>Slide 2 (Retro):</strong> scrivi parola chiave in <strong>Lexend grassetto 16 pt</strong> + 1 frase breve (max 10 parole).</li>
+        </ol>
+      </div>
+      <div class="card soft-card">
+        <h2>🧩 Esempi concreti dai nostri casi-studio</h2>
+        <ul>
+          <li><strong>Caso C (Youssef, 3ª media — L2):</strong> fronte con fabbrica dell'Ottocento su sfondo bianco; retro: <strong>Rivoluzione Industriale</strong> + frase livello A2.</li>
+          <li><strong>Caso B (Sofia, 1ª media — Routine verifica):</strong> 5 carte plastificate con velcro: <em>Leggo · Svolgo · Respiro 1 min · Ricontrollo · Consegno</em>.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: PROMPT PERSONALIZZABILI -->
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N3d · Slide 5 di 6</span>
+      <span class="meta">Prompt pronti da personalizzare in Google Gemini</span>
+    </div>
+    <h1 class="slide-title">Prompt pronti per Flashcard e Carte Routine</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📋 Prompt A — Immagine per Flashcard</h2>
+        <pre class="prompt-box" id="promptN3dA">Crea un'illustrazione didattica in stile vettoriale piatto, pulito e moderno, adatta a uno studente di [classe: es. 2ª media].
+Soggetto: [concetto: es. la fotosintesi di una foglia verde con sole e gocce d'acqua].
+Vincoli obbligatori:
+- Sfondo bianco uniforme e alto contrasto.
+- Un solo concetto visivo ben centrato.
+- ZERO testo, lettere o numeri dentro l'immagine.
+- Formato quadrato pronto per stampa su flashcard.</pre>
+      </div>
+      <div class="card soft-card">
+        <h2>📋 Prompt B — Scena per Agenda / Storia</h2>
+        <pre class="prompt-box" id="promptN3dB">Crea un'illustrazione chiara in stile fumetto pulito e sobrio (adatta a ragazzi di 11–14 anni).
+Scena: [scena: es. studente seduto al banco che rilegge con calma una scheda con un evidenziatore].
+Vincoli obbligatori:
+- Colori tenui, sfondo bianco uniforme, espressione serena.
+- ZERO testo o fumetti parlati dentro l'immagine.
+- Mantieni questo stile per altre 4 scene coerenti nella stessa chat.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: LABORATORIO E CHECKLIST -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N3d · Operativo</span>
+      <span class="meta">Laboratorio pratico (35 minuti) e Checklist</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico e Checklist finale</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🛠️ Passi del laboratorio</h2>
+        <ol>
+          <li>Scegli <strong>4 flashcard</strong> oppure <strong>4 carte-routine</strong> per il tuo Caso-Studio.</li>
+          <li>Genera la prima immagine su <strong>Gemini</strong> con il Prompt A o B.</li>
+          <li>Chiedi nella stessa chat le 3 immagini seguenti mantenendo lo stesso stile.</li>
+          <li>Monta la griglia A4 su <strong>Google Slides</strong>, aggiungi i testi in <strong>Lexend</strong> e salva in Drive come <code>03d_Materiali_Visivi_Stampabili</code>.</li>
+        </ol>
+      </div>
+      <div class="card accent-card">
+        <h2>✅ Checklist del nodo N3d</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho generato 3–4 immagini coerenti nella stessa chat di Gemini.</li>
+          <li><span class="chk">☐</span> Nessuna immagine contiene testo distorto (etichette aggiunte in <strong>Lexend</strong>).</li>
+          <li><span class="chk">☐</span> Lo stile grafico è pulito e rispettoso dell'età <strong>11–14 anni</strong>.</li>
+          <li><span class="chk">☐</span> Il foglio A4 su Slides è pronto per stampa, taglio e plastificazione.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 6</span></button>
+<nav class="nav-bar" id="navBar">
+  <div class="nav-group">
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
+    <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
+    <span class="counter" id="counter">1 / 6</span>
+    <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
+  </div>
+  <div class="nav-group">
+    <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/05_N3_Materiali_Multimodali/N3d_Immagini_IA_Storie_Flashcard_Stampabili/N3d_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
+    <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
+    <button class="nav-btn nav-close-btn" onclick="setNavOpen(false)" title="Chiudi menù" aria-label="Chiudi menù">✕</button>
+  </div>
+</nav>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navBarEl = document.getElementById('navBar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  let cur = 0;
+
+  function show(i) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
+    const txt = (cur + 1) + ' / ' + slides.length;
+    document.getElementById('counter').textContent = txt;
+    if (fabCounterEl) fabCounterEl.textContent = txt;
+    document.getElementById('btnPrev').disabled = (cur === 0);
+    document.getElementById('btnNext').disabled = (cur === slides.length - 1);
+    document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  function go(delta) { show(cur + delta); }
+  function setNavOpen(open) {
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
+  }
+  function toggleAll() {
+    document.body.classList.toggle('print-all');
+    const isAll = document.body.classList.contains('print-all');
+    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
+  }
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') document.activeElement.blur();
+      return;
+    }
+    if (e.key === 'Escape') { setNavOpen(false); return; }
+    if (e.key === 'm' || e.key === 'M') { setNavOpen(!navBarEl.classList.contains('open')); return; }
+    if (document.body.classList.contains('print-all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (e.key === 'Home') show(0);
+    if (e.key === 'End') show(slides.length - 1);
+  });
+
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  function copyTextRobust(text, btn) {
+    const done = () => {
+      const old = btn.dataset.origLabel || btn.textContent;
+      btn.dataset.origLabel = old;
+      btn.textContent = '✓ Prompt copiato!';
+      setTimeout(() => { btn.textContent = old; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+  function initInteractivePrompts() {
+    const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
+    document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
+      const template = pre.textContent.trim();
+      const origId = pre.id || ('promptEd_' + idx);
+      const rawMatches = template.match(/\[[^\]]+\]/g) || [];
+      const placeholders = [];
+      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+      const wrap = document.createElement('div');
+      wrap.className = 'prompt-customizer';
+      const bar = document.createElement('div');
+      bar.className = 'prompt-customizer-bar';
+      bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn);
+      wrap.appendChild(bar);
+      const inputs = [];
+      if (placeholders.length > 0) {
+        const fieldsDiv = document.createElement('div');
+        fieldsDiv.className = 'prompt-fields';
+        placeholders.forEach((tok, fIdx) => {
+          const clean = tok.slice(1, -1);
+          const parts = clean.split(':');
+          const labelTxt = parts[0].trim();
+          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+          const fWrap = document.createElement('div');
+          fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label');
+          const inpId = origId + '_f_' + fIdx;
+          lbl.setAttribute('for', inpId);
+          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+          const inp = document.createElement('input');
+          inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
+          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap);
+          inputs.push(inp);
+        });
+        wrap.appendChild(fieldsDiv);
+      }
+      const ta = document.createElement('textarea');
+      ta.className = 'prompt-editor'; ta.id = origId; ta.value = template;
+      ta.setAttribute('aria-label', 'Prompt modificabile');
+      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2));
+      wrap.appendChild(ta);
+      const rebuildFromInputs = () => {
+        let out = template;
+        inputs.forEach(inp => {
+          const val = inp.value.trim();
+          if (val) out = out.split(inp.dataset.token).join(val);
+        });
+        ta.value = out;
+      };
+      inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
+      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.textContent = '📋 Copia prompt modificato';
+      copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
+      const actDiv = document.createElement('div');
+      actDiv.className = 'prompt-actions';
+      actDiv.appendChild(copyBtn);
+      wrap.appendChild(actDiv);
+      pre.parentNode.replaceChild(wrap, pre);
+    });
+  }
+  initInteractivePrompts();
+  show(0);
+</script>
+</body>
+</html>

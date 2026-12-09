@@ -12,7 +12,7 @@ Ogni nodo del corso contiene nella propria cartella:
 - **`<ID>_LIM.html`**: presentazione widescreen per la proiezione sulla LIM (font **Lexend**, due colonne ben ordinate, alto contrasto, vista completa/stampa).
 - **`<ID>_Dispensa.md`**: parte discorsiva **Easy-to-Read** per la lettura e la stampa (frasi brevi, forma attiva, zero doppie negazioni).
 
-## Indice completo dei 21 nodi (42 file)
+## Indice completo dei 22 nodi (44 file)
 
 > **Introduzione (`index.html`):** Accoglienza (`10 min`) + Orientamento sul Grafo (`5 min`) = **15 min**.  
 > **Legenda durate:** per ogni nodo con sottonodi, il primo valore indica il nodo specifico; dopo `+` sono elencati tutti i sottonodi separati da `+`.
@@ -25,10 +25,11 @@ Ogni nodo del corso contiene nella propria cartella:
 | `N1` | **100 min** | [`N1_LIM.html`](03_N1_Prompt_RCOV_Caso_Studio/N1_LIM.html) | [`N1_Dispensa.md`](03_N1_Prompt_RCOV_Caso_Studio/N1_Dispensa.md) | **v2 Completo con esempi** (Incontro 1) |
 | `N2` | **90 min** + 55 min | [`N2_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2_LIM.html) | [`N2_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2_Dispensa.md) | Bozza v1 |
 | ↳ `N2a` | 55 min | [`N2a_LIM.html`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_LIM.html) | [`N2a_Dispensa.md`](04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe/N2a_Dispensa.md) | Bozza v1 |
-| `N3` | **90 min** + 50 min + 50 min + 50 min + 80 min + 45 min + 45 min + 80 min | [`N3_LIM.html`](05_N3_Materiali_Multimodali/N3_LIM.html) | [`N3_Dispensa.md`](05_N3_Materiali_Multimodali/N3_Dispensa.md) | Bozza v1 |
+| `N3` | **90 min** + 50 min + 50 min + 50 min + 50 min + 80 min + 45 min + 45 min + 80 min | [`N3_LIM.html`](05_N3_Materiali_Multimodali/N3_LIM.html) | [`N3_Dispensa.md`](05_N3_Materiali_Multimodali/N3_Dispensa.md) | Bozza v1 |
 | ↳ `N3a` | 50 min | [`N3a_LIM.html`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_LIM.html) | [`N3a_Dispensa.md`](05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi/N3a_Dispensa.md) | Bozza v1 |
 | ↳ `N3b` | 50 min | [`N3b_LIM.html`](05_N3_Materiali_Multimodali/N3b_Gamification_e_Sue_Evoluzioni/N3b_LIM.html) | [`N3b_Dispensa.md`](05_N3_Materiali_Multimodali/N3b_Gamification_e_Sue_Evoluzioni/N3b_Dispensa.md) | Bozza v1 |
 | ↳ `N3c` | 50 min | [`N3c_LIM.html`](05_N3_Materiali_Multimodali/N3c_CAA_Comunicare_con_le_Immagini/N3c_LIM.html) | [`N3c_Dispensa.md`](05_N3_Materiali_Multimodali/N3c_CAA_Comunicare_con_le_Immagini/N3c_Dispensa.md) | Bozza v1 |
+| ↳ `N3d` | 50 min | [`N3d_LIM.html`](05_N3_Materiali_Multimodali/N3d_Immagini_IA_Storie_Flashcard_Stampabili/N3d_LIM.html) | [`N3d_Dispensa.md`](05_N3_Materiali_Multimodali/N3d_Immagini_IA_Storie_Flashcard_Stampabili/N3d_Dispensa.md) | **Nuovo (C2110831)** |
 | ↳ `N4` | **80 min** + 45 min + 45 min | [`N4_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4_LIM.html) | [`N4_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4_Dispensa.md) | Bozza v1 |
 | &nbsp;&nbsp;↳ `N4a` | 45 min | [`N4a_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4a_Rubriche_KSM_Feedback_Anti_Ansia/N4a_LIM.html) | [`N4a_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4a_Rubriche_KSM_Feedback_Anti_Ansia/N4a_Dispensa.md) | Bozza v1 |
 | &nbsp;&nbsp;↳ `N4b` | 45 min | [`N4b_LIM.html`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4b_Quiz_Ramificati_Scaffolding/N4b_LIM.html) | [`N4b_Dispensa.md`](05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4b_Quiz_Ramificati_Scaffolding/N4b_Dispensa.md) | Bozza v1 |

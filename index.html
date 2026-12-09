@@ -845,7 +845,7 @@ const NODES = {
     tools: "Gemini, Google Docs (font Lexend), Google Slides",
     source: "Spina dorsale",
     utility: "Adatti un capitolo del libro in 2 livelli di lettura + glossario quotidiano + mappa Slides, subito pronto per DSA, disabilità cognitiva, ADHD e NAI.",
-    children: ["N3a", "N3b", "N3c", "N4", "E_B"],
+    children: ["N3a", "N3b", "N3c", "N3d", "N4", "E_B"],
     defaultSelected: true
   },
   N3a: {
@@ -881,6 +881,18 @@ const NODES = {
     tools: "ARASAAC, Cboard, AsTeRICS Grid, Google Slides, Gemini",
     source: "Nodo opzionale",
     utility: "Costruisci tabelle comunicative a tema, Passaporto Comunicativo e testi in simboli adatti agli 11–14 anni per autismo non verbale, disabilità complessa e alunni NAI neo-arrivati.",
+    children: [],
+    defaultSelected: false
+  },
+  N3d: {
+    id: "N3d", enc: "Incontro 2 · Opzionale", type: "leaf", durationMin: 50, duration: "50 min",
+    folder: "05_N3_Materiali_Multimodali/N3d_Immagini_IA_Storie_Flashcard_Stampabili",
+    title: "Opzionale: Immagini IA, Storie Illustrate e Flashcard Stampabili",
+    prereqs: ["N3"],
+    prereqNote: "Complementare a N3a e N3c: genera illustrazioni coerenti con Gemini/Imagen pronte da impaginare e stampare su carta.",
+    tools: "Google Gemini (Immagini / Imagen), Google Slides (griglia A4), Google Docs",
+    source: "Integrato da C2110831 (D.M. 219/2025)",
+    utility: "Generi immagini coerenti e prive di testo distorto per impaginare e stampare fisicamente storie illustrate, agende visive da banco e mazzi di flashcard plastificabili.",
     children: [],
     defaultSelected: false
   },
@@ -938,9 +950,9 @@ const NODES = {
     title: "OBBLIGATORIO (2h+): Autonomia a Casa — Canale A (Senza Account IA)",
     prereqs: ["N3"],
     prereqNote: "Richiede i testi adattati di N3 come fonti pulite da caricare in NotebookLM. Copre il modulo obbligatorio del corso.",
-    tools: "NotebookLM (Audio Overview, Mappe, FAQ), QR Code, Chrome/Docs Accessibilità",
+    tools: "NotebookLM (Audio Overview, Infografiche, Mappe, FAQ), QR Code, Chrome/Docs Accessibilità",
     source: "Modulo assorbito obbligatorio (Accessibilità, autonomia e studio 2h)",
-    utility: "Consegni allo studente 11–14enne podcast audio di ripasso, flashcard HTML e strumenti di sintesi/dettatura vocale usabili a casa in totale autonomia SENZA bisogno di account IA.",
+    utility: "Consegni allo studente 11–14enne podcast audio di ripasso, infografiche compensative, flashcard HTML e strumenti di sintesi/dettatura vocale usabili a casa SENZA account IA.",
     children: ["N5a", "N6", "E_A"],
     defaultSelected: true
   },
@@ -959,12 +971,12 @@ const NODES = {
   N6: {
     id: "N6", enc: "Incontro 4 (21 Dic)", type: "bivio", durationMin: 75, duration: "75 min",
     folder: "06_N5_Autonomia_Casa_CanaleA/N6_Gem_Tutor_Socratico_Guida_Famiglie",
-    title: "Bivio 2A: Gem Tutor Socratico ('Anti-Copia') & Mini-Guida Famiglie",
+    title: "Bivio 2A: Gem Lato Docente (Semplificatore) & Gem Tutor Socratico + Guida Famiglie",
     prereqs: ["N1", "N5"],
-    prereqNote: "Completa il Canale A (N5) introducendo l'uso guidato a casa con la mediazione dei genitori (11–14 anni).",
+    prereqNote: "Completa il Canale A (N5) introducendo i Gem personalizzati (sia per il docente sia per lo studente con i genitori).",
     tools: "Gemini Gems, Google Docs",
-    source: "Corso base (Canale B — Studio con la famiglia)",
-    utility: "Progetti un Gem che guida il ragazzo a casa per piccole domande senza mai dare la risposta pronta, accompagnato da una Mini-Guida rassicurante di 1 pagina per i genitori.",
+    source: "Corso base (Canale B — Studio con la famiglia) + C2110831",
+    utility: "Configuri sia un Gem 'Lato Docente' (semplificatore/facilitatore riutilizzabile in 1 click) sia un Gem 'Tutor Socratico' anti-copia per casa, con Mini-Guida di 1 pagina per i genitori.",
     children: [],
     defaultSelected: true
   },
