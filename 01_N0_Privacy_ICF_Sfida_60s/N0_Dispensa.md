@@ -16,18 +16,21 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 ---
 
-## 2. Prima di partire: accoglienza e bussola del corso (5 minuti)
+## 2. Prima di partire: una sperimentazione su misura (il Grafo del Corso)
 
-Questo corso è un'**officina modulare**. Costruisci un **Kit Inclusione** completo per un caso reale della tua classe.
+Questo corso è una **sperimentazione didattica**. Approfittiamo del **gruppo ridotto** per personalizzare il percorso in modo **dinamico**, passo dopo passo.
 
-All'inizio del primo incontro votiamo per alzata di mano i bisogni principali dell'aula. Puoi scegliere uno o più **Moduli Extra** durante i 4 incontri:
+Invece di seguire un programma rigido uguale per tutti, navighiamo insieme il **Grafo del Corso** (la mappa interattiva nell'indice del corso). Le parti nate inizialmente come "extra" oggi fanno parte del corso dentro lo stesso grafo.
 
-| Modulo Extra | Cosa contiene | Quando conviene attivarlo |
+**Come costruiamo insieme il percorso nei 4 incontri:**
+
+| Tipo di nodo nel grafo | Cosa include | Come lo scegliamo |
 | :--- | :--- | :--- |
-| **Extra A — Uso Etico a Casa** | Falsi miti degli AI Detector, compiti anti-copia, Patto di Classe. | Se temi compiti copiati a casa con l'IA. |
-| **Extra B — Prova Orale Inclusiva** | Scalette semi-mute, domande progressive, Esame di 3ª media. | Se segui alunni in 3ª media o fai molti orali. |
-| **Extra C — Teoria IA Easy-to-Read** | Storia dell'IA, Machine Learning e Reti Neurali spiegati facile. | Se parti da zero e vuoi capire come funziona l'IA. |
-| **Extra D — Deep-Dive Antigravity** | Creazione di una Skill di sostegno e automazioni su Sheets. | Se usi già bene Gemini e vuoi automatizzare di più. |
+| **Nodi obbligatori** | Privacy ICF (`N0`), Glossario (`N0b`), Prompt R.C.O.V. (`N1`), Autonomia a casa (`N5`). | Formano la base comune di sicurezza e metodo per tutti. |
+| **Spina dorsale e Bivi d'aula** | PEI e ICF (`N2`), Materiali multimodali (`N3`), Prove scritte (`N4`) o Prova orale (`E_B`), Tutor Socratico (`N6`) o Uso etico (`E_A`), IA Agentica (`N7`) o Deep-Dive (`E_D`). | Scegliamo **l'intero percorso** insieme in base ai bisogni reali della classe. |
+| **Nodi-foglia e Approfondimenti** | Teoria IA (`E_C`), Co-docenza e GLO (`N2a`), Storie sociali e CAA (`N3a`), Rubriche KSM (`N4a`), Quiz ramificati (`N4b`). | Li attiviamo in aula se utili al gruppo, oppure restano pronti per lo studio autonomo. |
+
+**Un vantaggio in più per tutti:** ogni nodo del grafo ha già la sua presentazione LIM e la sua dispensa pronta. Anche i rami che lasciamo fuori dalle 15 ore in presenza restano a tua disposizione come **materiale extra** da usare liberamente quando ti serve a scuola.
 
 ---
 

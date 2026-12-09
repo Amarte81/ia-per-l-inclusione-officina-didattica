@@ -3,7 +3,7 @@
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 15–20 minuti  
 > **Prerequisiti:** N0 (Privacy ICF e avvio Gemini)  
-> **Strumenti:** Scheda Glossario Easy-to-Read (e Modulo Extra C per approfondimento facoltativo)  
+> **Strumenti:** Scheda Glossario Easy-to-Read (e nodo `E_C` del grafo per approfondimento teorico)  
 > **Versione:** v2 — Materiale completo con esempi operativi per l'aula
 
 ---
@@ -22,7 +22,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 - Le sigle inglesi rallentano il lavoro quando restano oscure.
 - **Dieci parole chiare** bastano per seguire tutti e quattro gli incontri con serenità.
 - Puoi stampare questa tabella, tenerla sulla cattedra e usarla anche con i ragazzi di 11–14 anni.
-- Se vuoi capire come funziona l'IA "sotto il cofano" (storia, Machine Learning, Reti Neurali), apri la sezione facoltativa **Extra C**.
+- Se il gruppo (o tu in autonomia) vuole capire come funziona l'IA "sotto il cofano", nel grafo del corso trovi il nodo **`E_C` (Teoria IA Easy-to-Read)** pronto all'uso.
 
 ---
 
@@ -80,7 +80,7 @@ Leggi questi 4 bisogni reali di un docente di sostegno. Scegli lo strumento gius
 1. Scorri in plenaria i **10 termini chiave** del glossario e segna le 2 parole nuove per te.
 2. Risolvi in coppia i **4 scenari** della Sezione 5 ("Associa lo strumento al bisogno").
 3. Prova il prompt della Sezione 7 su Gemini per vedere un esempio spiegabile subito alla tua classe.
-4. Decidi per alzata di mano se aprire ora o a casa la dispensa facoltativa **Extra C (Introduzione Teorica all'IA)**.
+4. Scegli con il gruppo sul **Grafo del Corso** se attivare in aula il nodo **`E_C` (Teoria IA Easy-to-Read)** oppure tenerlo come materiale di approfondimento per casa.
 
 ---
 
