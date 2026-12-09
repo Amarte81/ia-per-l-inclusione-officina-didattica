@@ -1,5 +1,6 @@
 # E_B — Prova Orale Inclusiva e Colloquio Esame di 3ª Media
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** BIVIO D'AULA · **Incontro:** Incontro 3 · 17 Dicembre (Bivio 1B) · **Durata:** 80 minuti  
 > **Prerequisiti:** N3 (Materiali Multimodali ad Alta Leggibilità)  
 > **Strumenti:** Google Gemini, NotebookLM, Google Docs (e Modulo Extra B in cartella)
@@ -100,4 +101,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho verificato che lo studente possa esporre con parole proprie usando i ganci.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_B (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_B*

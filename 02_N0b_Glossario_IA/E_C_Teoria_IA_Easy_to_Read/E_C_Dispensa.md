@@ -1,5 +1,6 @@
 # E_C — Sezione Facoltativa (Extra C): Introduzione Teorica all'IA
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** FOGLIA / EXTRA · **Incontro:** Incontro 1 · Sezione Facoltativa · **Durata:** 45–60 minuti  
 > **Prerequisiti:** N0b (Glossario Essenziale sull'IA)  
 > **Strumenti:** Dispensa illustrata Modulo Extra C (già importata in questa cartella Drive)
@@ -113,4 +114,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Sa spiegare agli alunni perché l'IA calcola statistiche ma prova zero emozioni.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_C (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_C*

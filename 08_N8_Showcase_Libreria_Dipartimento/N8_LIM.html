@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 4 · 21 Dicembre (Chiusura) &nbsp;•&nbsp; ⏱ 45 minuti</span>
       </div>
       <h1 class="cover-title">Showcase Finale, Peer Review e Libreria del Dipartimento</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>Ogni tavolo annota <strong>1 idea da riutilizzare subito a gennaio</strong>.</li><li>Raccogliamo suggerimenti concreti per migliorare leggibilità e tempi.</li><li>Nessun giudizio formale: condividiamo strumenti di lavoro reali.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li>Scegli <strong>1 sola azione piccola</strong> da applicare nella prima settimana di rientro.</li><li>Esempio: <em>&quot;Creo 1 podcast NotebookLM sul prossimo capitolo di Scienze&quot;</em>.</li><li>Condividi la tua esperienza nel prossimo dipartimento di sostegno.</li><li>Compila il modulo rapido di feedback del corso (3 minuti).</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -322,12 +344,14 @@ Includi: profilo anonimo ICF, strumenti Google usati, risultato pratico per casa
           <ul class="chk-list"><li><span class='chk'>☐</span> La cartella <code>Kit_Inclusione</code> contiene tutti i materiali validati e anonimi.</li><li><span class='chk'>☐</span> Ho condiviso almeno 1 prompt o risorsa riusabile nella libreria comune.</li><li><span class='chk'>☐</span> Ho definito la mia prima micro-azione da portare in classe a gennaio.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 4</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

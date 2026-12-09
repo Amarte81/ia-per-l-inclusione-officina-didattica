@@ -1,5 +1,6 @@
 # N6 — Gem Tutor Socratico ('Anti-Copia') e Mini-Guida Famiglie
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** BIVIO D'AULA · **Incontro:** Incontro 4 · 21 Dicembre (Bivio 2A) · **Durata:** 75 minuti  
 > **Prerequisiti:** N1 (Prompt R.C.O.V.) + N5 (Autonomia a Casa — Canale A)  
 > **Strumenti:** Google Gemini Gems, Google Docs
@@ -100,4 +101,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] La Mini-Guida Famiglia entra in 1 sola pagina chiara e accogliente.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N6 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N6*

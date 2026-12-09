@@ -1,5 +1,6 @@
 # N0 — Privacy ICF, GDPR e Sfida 60 secondi da Smartphone
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 40 minuti  
 > **Prerequisiti:** Nessun prerequisito (punto di partenza del corso)  
 > **Strumenti:** App Google Gemini (smartphone o PC), Fotocamera, Protocollo Privacy
@@ -133,4 +134,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Controllo sempre ogni bozza generata prima di usarla con gli alunni.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0*

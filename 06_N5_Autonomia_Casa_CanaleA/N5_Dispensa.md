@@ -1,5 +1,6 @@
 # N5 — Autonomia a Casa — Canale A (Senza Account IA per lo Studente)
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 3 · 17 Dicembre (Modulo Obbligatorio 2h+) · **Durata:** 2 ore  
 > **Prerequisiti:** N3 (Materiali Multimodali ad Alta Leggibilità)  
 > **Strumenti:** Google NotebookLM, Gemini Canvas, Chrome Modalità Lettura, Google Docs Digitazione Vocale, QR Code
@@ -118,4 +119,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Lo studente può usare tutti questi materiali a casa **senza bisogno di account IA**.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N5 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N5*

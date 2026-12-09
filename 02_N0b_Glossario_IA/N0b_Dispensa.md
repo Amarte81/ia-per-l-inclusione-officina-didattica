@@ -1,5 +1,6 @@
 # N0b — Glossario Essenziale sull'IA (Linguaggio Comune)
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 15–20 minuti  
 > **Prerequisiti:** N0 (Privacy ICF e avvio Gemini)  
 > **Strumenti:** Scheda Glossario Easy-to-Read (e Modulo Extra C per approfondimento facoltativo)
@@ -113,4 +114,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Conosco la differenza pratica tra **Chatbot**, **Gem** e **Agente IA**.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0b (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0b*

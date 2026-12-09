@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 4 · 21 Dicembre (Bivio 3A) &nbsp;•&nbsp; ⏱ 85 minuti</span>
       </div>
       <h1 class="cover-title">IA Agentica Base: Google Antigravity + Google Workspace</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li><strong>Google Antigravity</strong> collega l&#x27;IA direttamente a <strong>Drive, Docs, Sheets e Gmail</strong>.</li><li>Tu dai un obiettivo chiaro in più passi.</li><li>L&#x27;agente legge i file della tua cartella e crea il documento formattato.</li><li>L&#x27;agente si ferma prima di inviare email: <strong>tu controlli e approvi</strong>.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li><strong>1. Solo cartelle anonime</strong>: punta l&#x27;agente solo su <code>Kit_Inclusione_[Pseudonimo]</code>.</li><li><strong>2. Zero invii automatici</strong>: chiedi sempre <em>&quot;crea una bozza, fermati prima di inviare&quot;</em>.</li><li><strong>3. Verifica ogni file</strong>: apri sempre il Google Doc generato e controllalo.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li>Agente completo che <strong>ragiona, legge file, crea documenti e siti HTML</strong>.</li><li>Gestisce progetti organici multi-file in autonomia supervisionata.</li><li>Supporta <strong>Skills</strong> personalizzate per salvare le tue regole didattiche.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li>Lavora in coppia con un collega che ha collegato Antigravity.</li><li>Oppure organizza la cartella Drive e la bozza su <strong>Google Classroom</strong> con Gemini.</li><li>Tutti chiudono il laboratorio con il <strong>Kit Inclusione</strong> completo e ordinato.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -362,12 +386,14 @@ Esegui questi 4 passaggi in ordine e fermati prima di qualsiasi invio o condivis
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho verificato che la cartella letta dall&#x27;agente sia anonimizzata al 100%.</li><li><span class='chk'>☐</span> L&#x27;agente ha creato la Scheda di Sintesi in Google Docs dentro la cartella giusta.</li><li><span class='chk'>☐</span> La comunicazione Gmail resta salvata in <strong>Bozze</strong> pronta per la mia revisione.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 6</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

@@ -1,5 +1,6 @@
 # N4b — Quiz Digitali Accessibili e Ramificati con Scaffolding
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** FOGLIA / EXTRA · **Incontro:** Incontro 3 · Foglia ai Tavoli · **Durata:** 45 minuti  
 > **Prerequisiti:** N4 (Prove Scritte UDL)  
 > **Strumenti:** Moduli Google (sezioni ramificate), Google Gemini (Canvas)
@@ -99,4 +100,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho testato tutti i collegamenti in modalità Anteprima.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4b (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4b*

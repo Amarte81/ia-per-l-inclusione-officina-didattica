@@ -1,5 +1,9 @@
 # L'IA per l'inclusione: officina didattica (C2110831)
 
+**Autore:** Prof. Marco R. Cristaldi  
+**Strumenti di realizzazione:** Materiali progettati e realizzati con il supporto dell'intelligenza artificiale **Google Gemini**.  
+**Sito navigabile (GitHub Pages):** https://amarte81.github.io/ia-per-l-inclusione-officina-didattica/
+
 Corso pomeridiano operativo di **15 ore** (4 incontri: 10, 14, 17 e 21 dicembre) per **docenti di sostegno della Scuola Secondaria di Primo Grado** (alunni 11–14 anni).  
 Ecosistema: **Google Gemini**, **NotebookLM**, **Google Antigravity (IA Agentica)** e **Google Workspace for Education**.
 
@@ -8,11 +12,7 @@ Ogni nodo del corso contiene nella propria cartella:
 - **`<ID>_LIM.html`**: presentazione widescreen per la proiezione sulla LIM (font **Lexend**, due colonne ben ordinate, alto contrasto, vista completa/stampa).
 - **`<ID>_Dispensa.md`**: parte discorsiva **Easy-to-Read** per la lettura e la stampa (frasi brevi, forma attiva, zero doppie negazioni).
 
-## Progettazione e Mappa del Corso
-- [Progettazione completa del corso (Markdown)](00_Progettazione_e_Mappa/Progettazione_Corso_C2110831.md)
-- [Albero interattivo navigabile per l'aula (`mappa_grafo_corso.html`)](00_Progettazione_e_Mappa/mappa_grafo_corso.html)
-
-## Indice completo dei 18 nodi (36 file — Bozza v1)
+## Indice completo dei 18 nodi (36 file)
 
 | Nodo | Proiezione LIM (`.html`) | Dispensa Stampa (`.md`) |
 | :--- | :--- | :--- |

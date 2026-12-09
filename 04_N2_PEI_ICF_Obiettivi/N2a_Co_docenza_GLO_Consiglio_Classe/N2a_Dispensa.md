@@ -1,5 +1,6 @@
 # N2a — Co-docenza, GLO e Mediazione col Consiglio di Classe
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** FOGLIA / EXTRA · **Incontro:** Incontro 2 · Foglia ai Tavoli · **Durata:** 45–60 minuti  
 > **Prerequisiti:** N2 (Laboratorio PEI e Obiettivi ICF)  
 > **Strumenti:** Google Gemini, Google Docs, Google Slides
@@ -98,4 +99,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Mantiene un tono positivo basato sui facilitatori ICF.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N2a (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N2a*

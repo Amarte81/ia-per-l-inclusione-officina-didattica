@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 1h 40 minuti</span>
       </div>
       <h1 class="cover-title">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>Dai all&#x27;IA una struttura chiara in <strong>4 blocchi</strong>.</li><li>Definisci chi parla, per chi lavora, cosa produce e con quali limiti.</li><li>Il risultato calza subito sulle esigenze reali del banco.</li><li>Riduci del 70% il tempo di correzione manuale.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li><strong>O — Obiettivo</strong>: specifica il prodotto esatto (<em>testo facile, glossario, mappa</em>).</li><li><strong>V — Vincoli</strong>: fissa le regole di qualità Easy-to-Read.</li><li>Esempi di vincoli: frasi da 12 parole, forma attiva, grassetto, formato tabella.</li><li>L&#x27;iterazione in 2 messaggi raffina ancora meglio la risposta.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li>Aggiungi i <strong>dispositivi disponibili a casa</strong> (smartphone, tablet, PC).</li><li>Indica il livello di <strong>supporto familiare</strong> presente nel pomeriggio.</li><li>Crea su Google Drive la cartella <strong>Kit_Inclusione_[Pseudonimo]</strong>.</li><li>Salva la scheda come primo Google Doc della tua officina.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li><strong>Youssef (3ª media)</strong>: BES/NAI (italiano L2 A2) e fatica attentiva ADHD; prepara l&#x27;Esame di Stato.</li><li><strong>Oppure scegli un tuo alunno reale</strong>, riscrivendo il profilo con uno pseudonimo.</li><li>Il formatore controlla con te che ogni dato resti anonimo.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -355,6 +379,7 @@
           <ul><li>Cartella Google Drive <strong>Kit_Inclusione_[Pseudonimo]</strong> pronta.</li><li>Documento <strong>01_Scheda_Caso_Studio_ICF</strong> salvato in Docs.</li><li>Primo test di prompt R.C.O.V. riuscito.</li><li>Pronti per il 14 dicembre (porta un testo reale da adattare).</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="6">
@@ -378,12 +403,14 @@
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho creato la cartella Google Drive <code>Kit_Inclusione_[Pseudonimo]</code>.</li><li><span class='chk'>☐</span> Ho salvato la <strong>Scheda Caso-Studio ICF</strong> completamente anonimizzata.</li><li><span class='chk'>☐</span> So strutturare un prompt con i 4 elementi <strong>R.C.O.V.</strong>.</li><li><span class='chk'>☐</span> Ho confrontato un prompt generico con un prompt strutturato.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 7</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

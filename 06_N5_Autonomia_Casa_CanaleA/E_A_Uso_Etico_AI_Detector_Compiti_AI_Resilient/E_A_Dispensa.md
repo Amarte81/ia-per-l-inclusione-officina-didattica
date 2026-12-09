@@ -1,5 +1,6 @@
 # E_A — Uso Etico a Casa, AI Detector e Compiti AI-Resilient
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** BIVIO D'AULA · **Incontro:** Incontro 4 · 21 Dicembre (Bivio 2B) · **Durata:** 75 minuti  
 > **Prerequisiti:** N1 (Prompt R.C.O.V.) + N5 (Autonomia a Casa — Canale A)  
 > **Strumenti:** Google Gemini, Google Docs (e Modulo Extra A in cartella)
@@ -97,4 +98,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho personalizzato la bozza di Patto di Classe per la mia sezione.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_A (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_A*

@@ -1,5 +1,6 @@
 # N8 — Showcase Finale, Peer Review e Libreria del Dipartimento
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 4 · 21 Dicembre (Chiusura) · **Durata:** 45 minuti  
 > **Prerequisiti:** N7 (Kit Inclusione assemblato)  
 > **Strumenti:** Google Drive condiviso, Google Classroom, Modulo feedback
@@ -80,4 +81,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho definito la mia prima micro-azione da portare in classe a gennaio.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N8 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N8*

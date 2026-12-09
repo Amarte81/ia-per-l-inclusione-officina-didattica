@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 1 · Sezione Facoltativa &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
       </div>
       <h1 class="cover-title">Sezione Facoltativa (Extra C): Introduzione Teorica all&#x27;IA</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>Negli anni &#x27;60–&#x27;80 i <strong>Sistemi Esperti</strong> seguivano regole fisse <em>Se → Allora</em>.</li><li>I limiti di queste regole portarono agli <em>inverni dell&#x27;IA</em>.</li><li>Oggi le macchine imparano direttamente dai <strong>dati</strong> (<strong>Machine Learning</strong>).</li><li>La grande potenza di calcolo ha reso possibile l&#x27;<strong>IA Generativa</strong>.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li>L&#x27;IA simula bene il linguaggio ma <strong>prova zero emozioni</strong>.</li><li>Luciano Floridi parla di <strong>Quarta Rivoluzione</strong> informazionale.</li><li>La relazione educativa resta una competenza solo umana.</li><li>Usiamo l&#x27;IA come <strong>strumento amplificatore</strong> del docente.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li>Il <strong>Percettrone</strong> imita in modo semplice un neurone biologico.</li><li>Il <strong>Deep Learning</strong> impila molti strati di neuroni artificiali.</li><li>La <strong>Backpropagation</strong> corregge gli errori a ritroso durante l&#x27;addestramento.</li><li>Così nascono i traduttori, la sintesi vocale e <strong>Google Gemini</strong>.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li>Trovi la versione integrale illustrata in questa cartella.</li><li>File: <strong>Modulo Extra C - Introduzione Teorica all&#x27;IA</strong>.</li><li>Contiene 7 parti Easy-to-Read e il glossario completo.</li><li>Puoi usare singole sezioni per lezioni di Educazione Civica.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -358,12 +382,14 @@ Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.</pre
           <ul class="chk-list"><li><span class='chk'>☐</span> Distingue chiaramente <strong>IA debole</strong> e <strong>IA forte</strong>.</li><li><span class='chk'>☐</span> Capisce la differenza tra <strong>programmazione tradizionale</strong> e <strong>Machine Learning</strong>.</li><li><span class='chk'>☐</span> Sa spiegare agli alunni perché l&#x27;IA calcola statistiche ma prova zero emozioni.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 6</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

@@ -1,5 +1,6 @@
 # N3 — Materiali Multimodali ad Alta Leggibilità e Mappe
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** SPINA DORSALE · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 1h 30 minuti  
 > **Prerequisiti:** N1 (Prompt R.C.O.V. e Scheda Caso-Studio ICF)  
 > **Strumenti:** Google Gemini, Google Docs (font Lexend), Google Slides
@@ -119,4 +120,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho salvato il documento nella cartella `Kit_Inclusione`.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3*

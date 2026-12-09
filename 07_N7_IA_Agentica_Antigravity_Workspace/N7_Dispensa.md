@@ -1,5 +1,6 @@
 # N7 — IA Agentica Base: Google Antigravity + Google Workspace
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** IA AGENTICA · **Incontro:** Incontro 4 · 21 Dicembre (Bivio 3A) · **Durata:** 85 minuti  
 > **Prerequisiti:** N2 (PEI) + N3 (Materiali) + N5 (Autonomia) — Cartella Kit popolata  
 > **Strumenti:** Google Antigravity (account personale) + Plugin Drive, Docs, Gmail (Piano B: Gemini Gems)
@@ -113,4 +114,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] La comunicazione Gmail resta salvata in **Bozze** pronta per la mia revisione.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N7 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N7*

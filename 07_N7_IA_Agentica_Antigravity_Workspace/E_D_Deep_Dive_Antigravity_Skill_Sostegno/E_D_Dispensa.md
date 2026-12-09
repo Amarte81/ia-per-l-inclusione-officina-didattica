@@ -1,5 +1,6 @@
 # E_D — Deep-Dive Antigravity: Skill per il Sostegno e Flusso Multi-App
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** IA AGENTICA · **Incontro:** Incontro 4 · 21 Dicembre (Bivio 3B — Avanzato) · **Durata:** 120 minuti (estensione Lab 8)  
 > **Prerequisiti:** N7 (IA Agentica Base con Google Antigravity)  
 > **Strumenti:** Google Antigravity (Skills), Google Drive, Google Docs, Google Sheets
@@ -96,4 +97,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho verificato manualmente il Google Doc e la riga aggiunta in Sheets.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_D (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo E_D*

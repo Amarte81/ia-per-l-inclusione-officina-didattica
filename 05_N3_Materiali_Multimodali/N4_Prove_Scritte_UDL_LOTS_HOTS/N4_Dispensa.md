@@ -1,5 +1,6 @@
 # N4 — Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** BIVIO D'AULA · **Incontro:** Incontro 3 · 17 Dicembre (Bivio 1A) · **Durata:** 80 minuti  
 > **Prerequisiti:** N2 (Obiettivi PEI) + N3 (Alta Leggibilità)  
 > **Strumenti:** Google Gemini (Thinking / Canvas), Google Docs
@@ -117,4 +118,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho salvato la verifica e la griglia nella cartella del Kit.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4*

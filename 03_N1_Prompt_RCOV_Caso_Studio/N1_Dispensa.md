@@ -1,5 +1,6 @@
 # N1 — Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 1h 40 minuti  
 > **Prerequisiti:** N0 (Privacy ICF) + N0b (Glossario Essenziale IA)  
 > **Strumenti:** Google Gemini (Web o App), Google Drive, Google Docs
@@ -129,4 +130,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Ho confrontato un prompt generico con un prompt strutturato.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N1 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N1*

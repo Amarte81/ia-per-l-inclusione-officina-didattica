@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 2 · 14 Dicembre &nbsp;•&nbsp; ⏱ 1h 30 minuti</span>
       </div>
       <h1 class="cover-title">Laboratorio PEI, Osservazione ICF e Micro-step</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>Ordina i tuoi appunti anonimi nelle 4 dimensioni del <strong>PEI</strong>.</li><li>Traduce i bisogni in <strong>punti di forza, barriere e facilitatori</strong>.</li><li>Propone <strong>verbi osservabili</strong> e misurabili in classe.</li><li>Scompone ogni traguardo in piccoli passi raggiungibili.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li>In ottica <strong>ICF</strong> il limite nasce spesso dall&#x27;ambiente, oltre che dalla persona.</li><li><strong>Barriera</strong>: consegna lunga, rumore, pagina fitta di testo.</li><li><strong>Facilitatore</strong>: tempo disteso, mappa visiva, sintesi vocale, lavoro a coppie.</li><li>Chiedi sempre a Gemini facilitatori realistici per la tua aula.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li><strong>Step 1</strong>: riconosce le parole chiave evidenziate nel testo.</li><li><strong>Step 2</strong>: collega ogni parola chiave all&#x27;immagine corretta.</li><li><strong>Step 3</strong>: espone oralmente il collegamento con frasi brevi.</li><li>Ogni micro-step diventa una piccola vittoria per l&#x27;alunno.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li>Incolla in Gemini la tua <strong>Scheda Caso-Studio ICF</strong>.</li><li>Genera <strong>3 obiettivi PEI</strong> su una UDA reale + <strong>3 micro-step</strong> ciascuno.</li><li>Chiedi una <strong>rubrica osservativa a 4 livelli</strong> (Iniziale, Base, Intermedio, Avanzato).</li><li>Rivedi il testo in Docs e salvalo nella cartella del tuo Kit.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -361,12 +385,14 @@ Vincoli: usa frasi brevi, forma attiva e facilitatori concreti per la classe.</p
           <ul class="chk-list"><li><span class='chk'>☐</span> Ogni obiettivo usa un verbo osservabile e un facilitatore concreto.</li><li><span class='chk'>☐</span> Ho scomposto gli obiettivi in micro-step sostenibili in classe.</li><li><span class='chk'>☐</span> Ho revisionato criticamente la bozza in Google Docs.</li><li><span class='chk'>☐</span> Il documento contiene solo pseudonimi e zero dati sensibili.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 6</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

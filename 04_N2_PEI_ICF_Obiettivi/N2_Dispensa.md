@@ -1,5 +1,6 @@
 # N2 — Laboratorio PEI, Osservazione ICF e Micro-step
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** SPINA DORSALE · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 1h 30 minuti  
 > **Prerequisiti:** N1 (Prompt R.C.O.V. e Scheda Caso-Studio ICF)  
 > **Strumenti:** Google Gemini, Google Docs
@@ -119,4 +120,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Il documento contiene solo pseudonimi e zero dati sensibili.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N2 (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N2*

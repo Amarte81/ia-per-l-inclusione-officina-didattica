@@ -1,5 +1,6 @@
 # N4a — Rubriche KSM (40/40/20) e Feedback Formativo Anti-Ansia
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** FOGLIA / EXTRA · **Incontro:** Incontro 3 · Foglia ai Tavoli · **Durata:** 45 minuti  
 > **Prerequisiti:** N4 (Prove Scritte UDL) oppure E_B (Prova Orale)  
 > **Strumenti:** Google Gemini (Canvas), Google Fogli / Docs, Classroom
@@ -99,4 +100,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] I feedback usano la formula incoraggiante **2 Stelle + 1 Passo**.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4a (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N4a*

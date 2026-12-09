@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 2 · 14 Dicembre &nbsp;•&nbsp; ⏱ 1h 30 minuti</span>
       </div>
       <h1 class="cover-title">Materiali Multimodali ad Alta Leggibilità e Mappe</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>Font <strong>Lexend</strong> (disponibile gratis in Google Docs) o Verdana/Arial.</li><li>Dimensione <strong>12–14 pt</strong> su carta, interlinea <strong>1,5</strong>.</li><li>Allineamento sempre <strong>a sinistra</strong> (evita il testo giustificato).</li><li><strong>Parole chiave in grassetto</strong> e spazi chiari tra i paragrafi.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li>Riassume il capitolo in <strong>5–6 punti chiave</strong> semplicissimi.</li><li>Ideale per <strong>disabilità cognitiva</strong> o alunni <strong>NAI</strong> (italiano L2).</li><li>Affianca ogni termine tecnico a un esempio concreto quotidiano.</li><li>Diventa subito la base per l&#x27;audio di <strong>NotebookLM</strong> (<code>N5</code>).</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li>Chiedi a Gemini una struttura ad albero su <strong>3 livelli</strong>.</li><li>Livello 1: tema centrale. Livello 2: 3–4 rami. Livello 3: parole-gancio.</li><li>Copia i blocchi in <strong>Google Slides</strong> con frecce chiare e colori coerenti.</li><li>Evita mappe sovraffollate: meglio 1 mappa pulita per argomento.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li>Leggi ad alta voce 5 righe del testo prodotto dal collega.</li><li>Si legge senza inciampare? Le frasi restano brevi?</li><li>I concetti disciplinari essenziali sono corretti?</li><li>Questo file sarà la fonte principale dell&#x27;Incontro 3 (<code>N4</code> e <code>N5</code>).</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -361,12 +385,14 @@ Produci: (A) Testo Base ad alta leggibilità (frasi da 12 parole, forma attiva, 
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho prodotto entrambi i livelli (Base + Essenziale) sullo stesso argomento.</li><li><span class='chk'>☐</span> Ho controllato assenza di doppie negazioni e uso della forma attiva.</li><li><span class='chk'>☐</span> Ho formattato il Google Doc con font <strong>Lexend</strong> e allineamento a sinistra.</li><li><span class='chk'>☐</span> Ho salvato il documento nella cartella <code>Kit_Inclusione</code>.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 6</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>

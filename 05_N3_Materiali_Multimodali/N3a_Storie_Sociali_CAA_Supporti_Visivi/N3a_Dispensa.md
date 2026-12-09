@@ -1,5 +1,6 @@
 # N3a — Storie Sociali, CAA e Supporti Visivi Strutturati
 
+> **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** FOGLIA / EXTRA · **Incontro:** Incontro 2 · Foglia ai Tavoli · **Durata:** 45–60 minuti  
 > **Prerequisiti:** N3 (Materiali Multimodali ad Alta Leggibilità)  
 > **Strumenti:** Google Gemini, Google Slides, ARASAAC (pittogrammi liberi)
@@ -100,4 +101,4 @@ Controlla questi punti prima di passare al nodo successivo:
 - [ ] Il supporto visivo è pronto per la stampa o per il banco dello studente.
 
 ---
-*Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3a (Bozza v1 Easy-to-Read)*
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3a*

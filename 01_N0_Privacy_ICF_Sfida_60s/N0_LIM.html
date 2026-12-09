@@ -72,8 +72,23 @@
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
-    margin: 8px 0 24px;
+    margin: 8px 0 10px;
     line-height: 1.25;
+  }
+  .author-bar {
+    margin: 0 0 22px;
+    font-size: 15px;
+    color: var(--muted);
+    background: #ffffff;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 14px;
+    width: fit-content;
+  }
+  .slide-credit {
+    margin: 16px 0 0;
+    font-size: 13px;
+    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(24px, 2.8vw, 34px);
@@ -210,6 +225,10 @@
     background: #fff;
     color: var(--text);
     cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary {
     background: var(--accent);
@@ -249,6 +268,7 @@
         <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 40 minuti</span>
       </div>
       <h1 class="cover-title">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone</h1>
+      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
       <div class="two-col">
         <div class="card accent-card">
           <h2>🎯 Perché questo nodo serve</h2>
@@ -283,6 +303,7 @@
           <ul><li>In classe il docente di sostegno lavora spesso al banco.</li><li>Lo smartphone resta sempre a portata di mano.</li><li>La <strong>fotocamera</strong> e la <strong>voce</strong> azzerano i tempi di trascrizione.</li><li>Chi ha il PC oggi lavora in coppia con chi ha il telefono.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="2">
@@ -301,6 +322,7 @@
           <ul><li>Usa sempre uno <strong>pseudonimo</strong> (esempio: <em>Studente M., 2ª media</em>).</li><li>Descrivi solo il <strong>funzionamento</strong> in ottica <strong>ICF</strong>.</li><li>Evita nomi, cognomi, codici fiscali e foto di alunni.</li><li>Evita il caricamento di <strong>diagnosi</strong> o <strong>PEI reali</strong> in PDF.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="3">
@@ -319,6 +341,7 @@
           <ul><li>Permette di provare subito <strong>Gemini</strong>, <strong>NotebookLM</strong> e <strong>Antigravity</strong>.</li><li>Richiede la massima attenzione sull&#x27;<strong>anonimizzazione</strong>.</li><li>Disattiva la cronologia attività nelle impostazioni quando possibile.</li><li>Inserisci solo testi anonimi e materiali didattici generici.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="4">
@@ -337,6 +360,7 @@
           <ul><li><em>&quot;Proponi 3 obiettivi per Studente M. (2ª media).&quot;</em></li><li><em>&quot;Punti di forza: memoria uditiva, interesse per lo sport.&quot;</em></li><li><em>&quot;Barriere: fatica nella lettura di testi lunghi.&quot;</em></li><li><em>&quot;Facilitatori: frasi brevi, mappe e audio.&quot;</em> — <strong>Sicuro al 100%</strong>.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="5">
@@ -355,6 +379,7 @@
           <ul><li>Conosce la storia e le emozioni dell&#x27;alunno.</li><li>Controlla sempre l&#x27;esattezza scientifica dei testi.</li><li>Adatta il tono e rimuove le parti superflue.</li><li>Valida ogni materiale prima di portarlo in classe.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
         
     <section class="slide" data-index="6">
@@ -377,12 +402,14 @@ Usa parole chiave in grassetto.</pre>
           <ul class="chk-list"><li><span class='chk'>☐</span> Ho provato Gemini da smartphone (fotocamera o voce) o da PC.</li><li><span class='chk'>☐</span> Conosco la differenza tra dato identificativo e profilo funzionale ICF.</li><li><span class='chk'>☐</span> Applico il protocollo <strong>Zero Dati Sensibili</strong> in ogni prompt.</li><li><span class='chk'>☐</span> Controllo sempre ogni bozza generata prima di usarla con gli alunni.</li></ul>
         </div>
       </div>
+      <p class="slide-credit">Autore: Prof. Marco R. Cristaldi · Realizzato con l'intelligenza artificiale Google Gemini</p>
     </section>
     
 </main>
 
 <nav class="nav-bar">
   <div class="nav-group">
+    <a class="nav-btn" href="../index.html">🏠 Indice corso</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
     <span class="counter" id="counter">1 / 7</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
