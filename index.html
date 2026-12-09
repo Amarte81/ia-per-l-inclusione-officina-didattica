@@ -367,9 +367,25 @@
     border-radius: 5px;
   }
   .dur-badge {
-    font-size: 11px;
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 2px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--muted);
+    background: #f1f5f9;
+    border: 1px solid #dce3ec;
+    padding: 2px 8px;
+    border-radius: 5px;
+  }
+  .dur-badge .dur-self {
+    color: var(--text);
+    font-weight: 700;
+  }
+  .dur-badge .dur-subs {
+    color: var(--muted);
+    font-weight: 500;
   }
   .md-link {
     font-size: 11px;
@@ -745,9 +761,11 @@
 <script>
 const GH_BLOB = "https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/";
 
+const INTRO_MIN = 15; // Accoglienza (10 min) + Orientamento Grafo (5 min)
+
 const NODES = {
   N0: {
-    id: "N0", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "40 min",
+    id: "N0", enc: "Incontro 1 (10 Dic)", type: "mandatory", durationMin: 40, duration: "40 min",
     folder: "01_N0_Privacy_ICF_Sfida_60s",
     title: "Privacy ICF, GDPR & Sfida 60s da Smartphone",
     prereqs: [],
@@ -759,7 +777,7 @@ const NODES = {
     defaultSelected: true
   },
   N0b: {
-    id: "N0b", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "15–20 min",
+    id: "N0b", enc: "Incontro 1 (10 Dic)", type: "mandatory", durationMin: 20, duration: "20 min",
     folder: "02_N0b_Glossario_IA",
     title: "Glossario Essenziale sull'IA (Linguaggio Comune)",
     prereqs: ["N0"],
@@ -771,7 +789,7 @@ const NODES = {
     defaultSelected: true
   },
   E_C: {
-    id: "E_C", enc: "Incontro 1 (10 Dic)", type: "leaf", duration: "45–60 min",
+    id: "E_C", enc: "Incontro 1 (10 Dic)", type: "leaf", durationMin: 50, duration: "50 min",
     folder: "02_N0b_Glossario_IA/E_C_Teoria_IA_Easy_to_Read",
     title: "Sezione Facoltativa (Extra C): Introduzione Teorica all'IA (Easy-to-Read)",
     prereqs: ["N0b"],
@@ -783,7 +801,7 @@ const NODES = {
     defaultSelected: false
   },
   N1: {
-    id: "N1", enc: "Incontro 1 (10 Dic)", type: "mandatory", duration: "1h 40m",
+    id: "N1", enc: "Incontro 1 (10 Dic)", type: "mandatory", durationMin: 100, duration: "100 min",
     folder: "03_N1_Prompt_RCOV_Caso_Studio",
     title: "Prompt Engineering Inclusivo (R.C.O.V.) & Scheda Caso-Studio ICF",
     prereqs: ["N0", "N0b"],
@@ -795,7 +813,7 @@ const NODES = {
     defaultSelected: true
   },
   N2: {
-    id: "N2", enc: "Incontro 2 (14 Dic)", type: "core", duration: "1h 30m",
+    id: "N2", enc: "Incontro 2 (14 Dic)", type: "core", durationMin: 90, duration: "90 min",
     folder: "04_N2_PEI_ICF_Obiettivi",
     title: "Laboratorio PEI, Osservazione ICF & Micro-step",
     prereqs: ["N1"],
@@ -807,7 +825,7 @@ const NODES = {
     defaultSelected: true
   },
   N2a: {
-    id: "N2a", enc: "Incontro 2 (14 Dic)", type: "leaf", duration: "45–60 min",
+    id: "N2a", enc: "Incontro 2 (14 Dic)", type: "leaf", durationMin: 55, duration: "55 min",
     folder: "04_N2_PEI_ICF_Obiettivi/N2a_Co_docenza_GLO_Consiglio_Classe",
     title: "Foglia ai Tavoli: Co-docenza, GLO & Mediazione col Consiglio di Classe",
     prereqs: ["N2"],
@@ -819,7 +837,7 @@ const NODES = {
     defaultSelected: false
   },
   N3: {
-    id: "N3", enc: "Incontro 2 (14 Dic)", type: "core", duration: "1h 30m",
+    id: "N3", enc: "Incontro 2 (14 Dic)", type: "core", durationMin: 90, duration: "90 min",
     folder: "05_N3_Materiali_Multimodali",
     title: "Materiali Multimodali ad Alta Leggibilità & Mappe",
     prereqs: ["N1"],
@@ -831,7 +849,7 @@ const NODES = {
     defaultSelected: true
   },
   N3a: {
-    id: "N3a", enc: "Incontro 2 (14 Dic)", type: "leaf", duration: "45–60 min",
+    id: "N3a", enc: "Incontro 2 (14 Dic)", type: "leaf", durationMin: 50, duration: "50 min",
     folder: "05_N3_Materiali_Multimodali/N3a_Storie_Sociali_CAA_Supporti_Visivi",
     title: "Foglia ai Tavoli: Storie Sociali & Supporti Visivi Strutturati",
     prereqs: ["N3"],
@@ -843,7 +861,7 @@ const NODES = {
     defaultSelected: false
   },
   N3b: {
-    id: "N3b", enc: "Incontro 2–3 · Opzionale", type: "leaf", duration: "45–60 min",
+    id: "N3b", enc: "Incontro 2–3 · Opzionale", type: "leaf", durationMin: 50, duration: "50 min",
     folder: "05_N3_Materiali_Multimodali/N3b_Gamification_e_Sue_Evoluzioni",
     title: "Opzionale: Gamification e Sue Evoluzioni (dal Quiz al Game-Based Learning)",
     prereqs: ["N3"],
@@ -855,7 +873,7 @@ const NODES = {
     defaultSelected: false
   },
   N3c: {
-    id: "N3c", enc: "Incontro 2 · Opzionale", type: "leaf", duration: "45–60 min",
+    id: "N3c", enc: "Incontro 2 · Opzionale", type: "leaf", durationMin: 50, duration: "50 min",
     folder: "05_N3_Materiali_Multimodali/N3c_CAA_Comunicare_con_le_Immagini",
     title: "Opzionale: CAA — Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)",
     prereqs: ["N3"],
@@ -867,7 +885,7 @@ const NODES = {
     defaultSelected: false
   },
   N4: {
-    id: "N4", enc: "Incontro 3 (17 Dic)", type: "bivio", duration: "80 min",
+    id: "N4", enc: "Incontro 3 (17 Dic)", type: "bivio", durationMin: 80, duration: "80 min",
     folder: "05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS",
     title: "Bivio 1A: Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)",
     prereqs: ["N2", "N3"],
@@ -879,7 +897,7 @@ const NODES = {
     defaultSelected: true
   },
   N4a: {
-    id: "N4a", enc: "Incontro 3 (17 Dic)", type: "leaf", duration: "45 min",
+    id: "N4a", enc: "Incontro 3 (17 Dic)", type: "leaf", durationMin: 45, duration: "45 min",
     folder: "05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4a_Rubriche_KSM_Feedback_Anti_Ansia",
     title: "Foglia ai Tavoli: Rubriche KSM (40/40/20) & Feedback Formativo Anti-Ansia",
     prereqs: ["N4"],
@@ -891,7 +909,7 @@ const NODES = {
     defaultSelected: false
   },
   N4b: {
-    id: "N4b", enc: "Incontro 3 (17 Dic)", type: "leaf", duration: "45 min",
+    id: "N4b", enc: "Incontro 3 (17 Dic)", type: "leaf", durationMin: 45, duration: "45 min",
     folder: "05_N3_Materiali_Multimodali/N4_Prove_Scritte_UDL_LOTS_HOTS/N4b_Quiz_Ramificati_Scaffolding",
     title: "Foglia ai Tavoli: Quiz Digitali Accessibili & Ramificati con Scaffolding",
     prereqs: ["N4"],
@@ -903,7 +921,7 @@ const NODES = {
     defaultSelected: false
   },
   E_B: {
-    id: "E_B", enc: "Incontro 3 (17 Dic)", type: "bivio", duration: "80 min",
+    id: "E_B", enc: "Incontro 3 (17 Dic)", type: "bivio", durationMin: 80, duration: "80 min",
     folder: "05_N3_Materiali_Multimodali/E_B_Prova_Orale_Inclusiva_Esame_3Media",
     title: "Bivio 1B (Extra B): Prova Orale Inclusiva & Colloquio Esame 3ª Media",
     prereqs: ["N3"],
@@ -915,7 +933,7 @@ const NODES = {
     defaultSelected: false
   },
   N5: {
-    id: "N5", enc: "Incontro 3 (17 Dic)", type: "mandatory", duration: "2h",
+    id: "N5", enc: "Incontro 3 (17 Dic)", type: "mandatory", durationMin: 120, duration: "120 min",
     folder: "06_N5_Autonomia_Casa_CanaleA",
     title: "OBBLIGATORIO (2h+): Autonomia a Casa — Canale A (Senza Account IA)",
     prereqs: ["N3"],
@@ -927,7 +945,7 @@ const NODES = {
     defaultSelected: true
   },
   N5a: {
-    id: "N5a", enc: "Incontro 3 · Opzionale", type: "leaf", duration: "45–60 min",
+    id: "N5a", enc: "Incontro 3 · Opzionale", type: "leaf", durationMin: 50, duration: "50 min",
     folder: "06_N5_Autonomia_Casa_CanaleA/N5a_Strumenti_Digitali_Inclusivi_No_IA",
     title: "Opzionale: Strumenti Digitali Inclusivi NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)",
     prereqs: ["N5"],
@@ -939,7 +957,7 @@ const NODES = {
     defaultSelected: false
   },
   N6: {
-    id: "N6", enc: "Incontro 4 (21 Dic)", type: "bivio", duration: "75 min",
+    id: "N6", enc: "Incontro 4 (21 Dic)", type: "bivio", durationMin: 75, duration: "75 min",
     folder: "06_N5_Autonomia_Casa_CanaleA/N6_Gem_Tutor_Socratico_Guida_Famiglie",
     title: "Bivio 2A: Gem Tutor Socratico ('Anti-Copia') & Mini-Guida Famiglie",
     prereqs: ["N1", "N5"],
@@ -951,7 +969,7 @@ const NODES = {
     defaultSelected: true
   },
   E_A: {
-    id: "E_A", enc: "Incontro 4 (21 Dic)", type: "bivio", duration: "75 min",
+    id: "E_A", enc: "Incontro 4 (21 Dic)", type: "bivio", durationMin: 75, duration: "75 min",
     folder: "06_N5_Autonomia_Casa_CanaleA/E_A_Uso_Etico_AI_Detector_Compiti_AI_Resilient",
     title: "Bivio 2B (Extra A): Uso Etico a Casa, AI Detector & Compiti AI-Resilient",
     prereqs: ["N1", "N5"],
@@ -963,7 +981,7 @@ const NODES = {
     defaultSelected: false
   },
   N7: {
-    id: "N7", enc: "Incontro 4 (21 Dic)", type: "agent", duration: "85 min",
+    id: "N7", enc: "Incontro 4 (21 Dic)", type: "agent", durationMin: 85, duration: "85 min",
     folder: "07_N7_IA_Agentica_Antigravity_Workspace",
     title: "IA Agentica Base (Google Antigravity + Workspace & Kit Inclusione)",
     prereqs: ["N2", "N3", "N5"],
@@ -975,7 +993,7 @@ const NODES = {
     defaultSelected: true
   },
   E_D: {
-    id: "E_D", enc: "Incontro 4 (21 Dic)", type: "agent", duration: "120 min",
+    id: "E_D", enc: "Incontro 4 (21 Dic)", type: "agent", durationMin: 120, duration: "120 min",
     folder: "07_N7_IA_Agentica_Antigravity_Workspace/E_D_Deep_Dive_Antigravity_Skill_Sostegno",
     title: "Bivio 3B (Extra D): Deep-Dive Antigravity & Skill Sostegno",
     prereqs: ["N7"],
@@ -987,7 +1005,7 @@ const NODES = {
     defaultSelected: false
   },
   N8: {
-    id: "N8", enc: "Incontro 4 (21 Dic)", type: "mandatory", duration: "45 min",
+    id: "N8", enc: "Incontro 4 (21 Dic)", type: "mandatory", durationMin: 45, duration: "45 min",
     folder: "08_N8_Showcase_Libreria_Dipartimento",
     title: "Showcase Finale, Peer Review & Libreria Condivisa",
     prereqs: ["N7"],
@@ -1018,10 +1036,41 @@ const state = {
 };
 Object.keys(NODES).forEach(id => state.votes[id] = 0);
 
+function getDescendantIds(id) {
+  const list = [];
+  for (const ch of NODES[id].children) {
+    list.push(ch, ...getDescendantIds(ch));
+  }
+  return list;
+}
+
 function countDescendants(id) {
-  let c = 0;
-  for (const ch of NODES[id].children) c += 1 + countDescendants(ch);
-  return c;
+  return getDescendantIds(id).length;
+}
+
+function formatHoursMin(mins) {
+  const h = Math.floor(mins / 60);
+  const m = mins % 60;
+  if (h === 0) return `${m} min`;
+  return m === 0 ? `${h}h` : `${h}h ${m}m`;
+}
+
+function formatDurationBadge(id) {
+  const n = NODES[id];
+  const descIds = getDescendantIds(id);
+  if (descIds.length === 0) {
+    return {
+      html: `⏱ <strong class="dur-self">${n.duration}</strong>`,
+      title: `Durata stimata ${n.id}: ${n.duration}`
+    };
+  }
+  const subsText = descIds.map(cid => NODES[cid].duration).join(" + ");
+  const totalMin = n.durationMin + descIds.reduce((sum, cid) => sum + NODES[cid].durationMin, 0);
+  const detailParts = [`${n.id}: ${n.duration}`, ...descIds.map(cid => `${cid}: ${NODES[cid].duration}`)];
+  return {
+    html: `⏱ <strong class="dur-self">${n.duration}</strong><span class="dur-subs">&nbsp;+ ${subsText}</span>`,
+    title: `${detailParts.join(" + ")} (Totale ramo: ${totalMin} min · ${formatHoursMin(totalMin)})`
+  };
 }
 
 function getUnlocks(id) {
@@ -1040,6 +1089,7 @@ function buildTreeItem(id) {
   const missingPrereqs = n.prereqs.filter(p => !state.selected.has(p));
   const unlocks = getUnlocks(id);
   const descCount = hasChildren ? countDescendants(id) : 0;
+  const durInfo = formatDurationBadge(id);
 
   const limHref = `${n.folder}/${n.id}_LIM.html`;
   const mdHref = `${GH_BLOB}${n.folder}/${n.id}_Dispensa.md`;
@@ -1081,7 +1131,7 @@ function buildTreeItem(id) {
           <div class="node-meta-row">
             <span class="pill ${n.type}">${n.id} · ${TYPE_LABELS[n.type]}</span>
             <span class="enc-badge">${n.enc}</span>
-            <span class="dur-badge">⏱ ${n.duration}</span>
+            <span class="dur-badge" title="${durInfo.title}">${durInfo.html}</span>
             <a class="md-link" href="${mdHref}" target="_blank" rel="noopener" title="Apri la dispensa discorsiva stampabile">📄 Dispensa (.md)</a>
           </div>
           <div class="node-title">
@@ -1179,7 +1229,10 @@ function render(preserveOpen = true) {
     .map(id => `<span class="mini-chip" onclick="jumpToNode('${id}')">${id}</span>`)
     .join("");
   const totalVotes = Object.values(state.votes).reduce((a, b) => a + b, 0);
-  document.getElementById("summaryStats").textContent = `${ordered.length} nodi selezionati • ${totalVotes} voti registrati`;
+  const selectedMin = ordered.reduce((sum, id) => sum + NODES[id].durationMin, 0);
+  const totalWithIntro = selectedMin + INTRO_MIN;
+  document.getElementById("summaryStats").textContent =
+    `${ordered.length} nodi selezionati • ⏱ ${totalWithIntro} min (${formatHoursMin(totalWithIntro)}, incl. ${INTRO_MIN} min intro) / 15h • ${totalVotes} voti`;
 }
 
 function toggleBranch(id) {
@@ -1235,11 +1288,15 @@ document.getElementById("btnReset").addEventListener("click", () => {
 });
 document.getElementById("btnCopy").addEventListener("click", () => {
   const ordered = Object.keys(NODES).filter(id => state.selected.has(id));
+  const selectedMin = ordered.reduce((sum, id) => sum + NODES[id].durationMin, 0) + INTRO_MIN;
   const lines = ordered.map(id => {
     const n = NODES[id];
     return `- ${n.id} (${n.enc}, ${n.duration}): ${n.title} [Voti: ${state.votes[id]}]`;
   });
-  navigator.clipboard?.writeText("Percorso scelto dall'aula (C2110831) — Prof. Marco R. Cristaldi:\n" + lines.join("\n"));
+  navigator.clipboard?.writeText(
+    `Percorso scelto dall'aula (C2110831) — Prof. Marco R. Cristaldi\nDurata stimata totale (inclusi ${INTRO_MIN} min accoglienza): ${selectedMin} min (${formatHoursMin(selectedMin)})\n` +
+    lines.join("\n")
+  );
   alert("Riepilogo del percorso copiato negli appunti!");
 });
 
