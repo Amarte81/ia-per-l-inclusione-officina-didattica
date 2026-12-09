@@ -295,6 +295,49 @@
   @media print {
     .menu-fab { display: none !important; }
   }
+
+  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
+  .nav-bar { flex-wrap: wrap; }
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  @media (max-width: 780px) {
+    .nav-bar {
+      padding: 8px 10px;
+      gap: 6px;
+      justify-content: center;
+    }
+    .nav-group {
+      width: 100%;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      font-size: 12px;
+      padding: 6px 8px;
+      white-space: nowrap;
+    }
+    .nav-close-btn {
+      min-width: 32px;
+      padding: 6px 8px;
+    }
+    .counter {
+      font-size: 13px;
+      min-width: 48px;
+    }
+    .menu-fab {
+      right: 12px;
+      bottom: 12px;
+      padding: 8px 13px;
+      font-size: 13px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -396,7 +439,7 @@ Includi: profilo anonimo ICF, strumenti Google usati, risultato pratico per casa
   <div class="nav-group">
     <a class="nav-btn" href="https://github.com/Amarte81/ia-per-l-inclusione-officina-didattica/blob/main/08_N8_Showcase_Libreria_Dipartimento/N8_Dispensa.md" target="_blank" rel="noopener">📄 Dispensa (.md)</a>
     <button class="nav-btn" id="btnAll" onclick="toggleAll()">Vista completa / Stampa</button>
-    <button class="nav-btn" onclick="setNavOpen(false)" title="Nascondi menù">✕ Nascondi</button>
+    <button class="nav-btn nav-close-btn" onclick="setNavOpen(false)" title="Nascondi menù" aria-label="Nascondi menù">✕</button>
   </div>
 </nav>
 
