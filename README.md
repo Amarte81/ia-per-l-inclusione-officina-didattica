@@ -4,7 +4,7 @@
 **Strumenti di realizzazione:** Materiali progettati e realizzati con il supporto dell'intelligenza artificiale **Google Gemini**.  
 **Sito navigabile (GitHub Pages):** https://amarte81.github.io/ia-per-l-inclusione-officina-didattica/
 
-Corso pomeridiano operativo di **15 ore** (4 incontri: 10, 14, 17 e 21 dicembre) per **docenti di sostegno della Scuola Secondaria di Primo Grado** (alunni 11–14 anni).  
+Corso pomeridiano operativo di **15 ore** (4 incontri: 10, 14, 17 e 21 dicembre) per **docenti di Scuola dell'Infanzia (target prioritario), Scuola Primaria e Scuola Secondaria di Primo Grado** (alunni 3–14 anni, sostegno e curricolari).  
 Ecosistema: **Google Gemini**, **NotebookLM**, **Google Antigravity (IA Agentica)** e **Google Workspace for Education**.
 
 ## Standard Easy-to-Read dei materiali

@@ -295,7 +295,7 @@
           <p><strong>Strumenti:</strong> ARASAAC (arasaac.org), Cboard (cboard.io), AsTeRICS Grid, Google Slides, Google Gemini</p>
           <p><strong>Indice delle slide:</strong></p>
           <ol class="toc-list">
-            <li><button class="toc-link" onclick="show(1)">Cos&#x27;è la CAA (Comunicazione Aumentativa Alternativa)</button></li><li><button class="toc-link" onclick="show(2)">Le regole visive della CAA (rispettose dell&#x27;età 11–14)</button></li><li><button class="toc-link" onclick="show(3)">Strumenti gratuiti e pronti per costruire materiali CAA</button></li><li><button class="toc-link" onclick="show(4)">Come usare Gemini come ponte verso la CAA</button></li>
+            <li><button class="toc-link" onclick="show(1)">Cos&#x27;è la CAA (Comunicazione Aumentativa Alternativa)</button></li><li><button class="toc-link" onclick="show(2)">Le regole visive della CAA (calibrate per età: 3–14 anni)</button></li><li><button class="toc-link" onclick="show(3)">Strumenti gratuiti e pronti per costruire materiali CAA</button></li><li><button class="toc-link" onclick="show(4)">Come usare Gemini come ponte verso la CAA</button></li>
             <li><button class="toc-link" onclick="show(5)">Prompt personalizzabili e Checklist</button></li>
           </ol>
         </div>
@@ -314,7 +314,7 @@
           <ul><li><strong>Aumentativa</strong>: potenzia e sostiene la comunicazione che la persona già possiede (voce, gesti, sguardo).</li><li><strong>Alternativa</strong>: offre un canale visivo (pittogrammi, foto, simboli) quando la parola parlata fatica.</li><li><strong>Mito da sfatare</strong>: la CAA <strong>favorisce</strong> lo sviluppo del linguaggio orale e abbassa la frustrazione.</li></ul>
         </div>
         <div class="card soft-card">
-          <h2>A chi serve nella scuola media (11–14 anni)</h2>
+          <h2>A chi serve (Infanzia, Primaria e Secondaria)</h2>
           <ul><li>Studenti con <strong>autismo minimamente verbale</strong> o disabilità intellettiva media/grave.</li><li>Studenti con <strong>disturbi complessi del linguaggio</strong> o motori.</li><li>Alunni <strong>NAI neo-arrivati</strong>: le immagini creano comprensione immediata dal primo giorno.</li><li>Studenti con forte <strong>ansia scolastica</strong> o mutismo selettivo.</li></ul>
         </div>
       </div>
@@ -325,7 +325,7 @@
         <span class="badge">N3c · Slide 3 di 6</span>
         <span class="meta">CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)</span>
       </div>
-      <h1 class="slide-title">Le regole visive della CAA (rispettose dell&#x27;età 11–14)</h1>
+      <h1 class="slide-title">Le regole visive della CAA (calibrate per età: 3–14 anni)</h1>
       <div class="two-col">
         <div class="card">
           <h2>Codice colori (Chiave Fitzgerald)</h2>
@@ -333,7 +333,7 @@
         </div>
         <div class="card soft-card">
           <h2>Adattare la CAA ai preadolescenti</h2>
-          <ul><li>Scegli simboli puliti e sobri (<strong>ARASAAC</strong>), evitando grafiche infantili da scuola dell&#x27;infanzia.</li><li>Usa <strong>fotografie reali</strong> dei luoghi della scuola (laboratorio, palestra, mensa).</li><li>Scrivi la parola in <strong>carattere stampato minuscolo leggibile</strong> (font <strong>Lexend</strong>) sopra o sotto il simbolo.</li><li>Mantieni sempre la <strong>stessa posizione</strong> dei simboli chiave (es. <em>Aiuto</em>, <em>Pausa</em>, <em>Sì</em>, <em>No</em>).</li></ul>
+          <ul><li>Calibra i simboli <strong>ARASAAC</strong> sull&#x27;età: <strong>grandi e familiari per Infanzia (3–6 anni) e Primaria</strong>; <strong>sobri o con foto reali per 11–14 anni</strong>.</li><li>Usa <strong>fotografie reali</strong> dei luoghi della scuola (laboratorio, palestra, mensa).</li><li>Scrivi la parola in <strong>carattere stampato minuscolo leggibile</strong> (font <strong>Lexend</strong>) sopra o sotto il simbolo.</li><li>Mantieni sempre la <strong>stessa posizione</strong> dei simboli chiave (es. <em>Aiuto</em>, <em>Pausa</em>, <em>Sì</em>, <em>No</em>).</li></ul>
         </div>
       </div>
     </section>
@@ -384,20 +384,20 @@
         <div class="card">
           
           <h2>📋 Prompt A — Tabella CAA a tema (16 caselle con codice colori Fitzgerald)</h2>
-          <pre class="prompt-box" id="promptN3cA">Agisci come esperto di Comunicazione Aumentativa Alternativa (CAA) per la scuola secondaria di I grado (11–14 anni).
+          <pre class="prompt-box" id="promptN3cA">Agisci come esperto di Comunicazione Aumentativa Alternativa (CAA) per [ordine di scuola: Infanzia 3–6 anni / Primaria / Secondaria I grado].
 Contesto scolastico: [contesto: es. Laboratorio di Scienze / Lezione di Arte / Intervallo].
 Progetta una Tabella Comunicativa di 16 caselle (4×4) in formato tabella Markdown con 4 colonne:
 (1) Parola scritta breve, (2) Categoria e Colore Fitzgerald (Giallo=Persona, Verde=Verbo, Arancione=Oggetto, Blu=Stato/Emozione),
 (3) Parola esatta da cercare su ARASAAC, (4) Frase di esempio d&#x27;uso. Includi sempre &#x27;Aiuto&#x27;, &#x27;Pausa&#x27;, &#x27;Finito&#x27;, &#x27;Ripeti&#x27;.</pre>
           <h2 style="margin-top:16px;">📋 Prompt B — Traduci un testo di studio in frasi CAA + lista pittogrammi ARASAAC</h2>
-          <pre class="prompt-box" id="promptN3cB">Agisci come esperto di testi accessibili e CAA per la scuola media.
+          <pre class="prompt-box" id="promptN3cB">Agisci come esperto di storie/testi accessibili e CAA per [ordine di scuola: Infanzia 3–6 anni / Primaria / Secondaria I grado].
 Testo di partenza: [incolla 5–8 righe del capitolo di studio].
 Trasforma il testo in 6 micro-frasi CAA (massimo 5–6 parole ciascuna, struttura Soggetto-Verbo-Oggetto, forma attiva).
 Sotto ogni frase elenca i 3–4 termini chiave esatti da cercare su ARASAAC per costruire la striscia illustrata su Google Slides.</pre>
         </div>
         <div class="card accent-card">
           <h2>✅ Checklist del nodo N3c</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ho scelto pittogrammi sobri o foto reali adatti all&#x27;età 11–14 anni.</li><li><span class='chk'>☐</span> La tabella include sempre i simboli essenziali di autoregolazione (<em>Aiuto, Pausa, Sì, No</em>).</li><li><span class='chk'>☐</span> I colori seguono in modo coerente la chiave Fitzgerald (Giallo, Verde, Arancione, Blu).</li><li><span class='chk'>☐</span> Ho salvato la tabella CAA (o il Passaporto Comunicativo) nella cartella del Kit.</li></ul>
+          <ul class="chk-list"><li><span class='chk'>☐</span> Ho scelto pittogrammi o foto reali calibrati sull&#x27;età dell&#x27;alunno (Infanzia, Primaria o Secondaria).</li><li><span class='chk'>☐</span> La tabella include sempre i simboli essenziali di autoregolazione (<em>Aiuto, Pausa, Sì, No</em>).</li><li><span class='chk'>☐</span> I colori seguono in modo coerente la chiave Fitzgerald (Giallo, Verde, Arancione, Blu).</li><li><span class='chk'>☐</span> Ho salvato la tabella CAA (o il Passaporto Comunicativo) nella cartella del Kit.</li></ul>
         </div>
       </div>
     </section>

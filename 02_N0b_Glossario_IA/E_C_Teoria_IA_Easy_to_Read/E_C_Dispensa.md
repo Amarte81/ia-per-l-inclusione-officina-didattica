@@ -99,7 +99,7 @@ Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituis
 
 ```text
 Trasforma il concetto di 'Apprendimento Supervisionato' in un breve gioco di 5 minuti
-per una classe di 1ª media con alunni con BES.
+per [sezione/classe: es. Infanzia 5 anni / 3ª Primaria / 1ª Media] con alunni con BES.
 Usa oggetti quotidiani (es. frutta o figurine), frasi brevi e forma attiva.
 ```
 

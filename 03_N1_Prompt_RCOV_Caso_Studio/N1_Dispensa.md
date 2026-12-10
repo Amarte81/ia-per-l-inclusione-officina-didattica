@@ -38,7 +38,7 @@ Spiega la fotosintesi clorofilliana in modo semplice per un ragazzo con sostegno
 ### DOPO — Prompt strutturato con metodo R.C.O.V.
 
 ```text
-[R] Agisci come docente di sostegno esperto nella scuola secondaria di I grado.
+[R] Agisci come docente di sostegno esperto nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: Studente M. (2ª media). Punti di forza: memoria uditiva e passione per il calcio.
     Barriere: fatica con testi lunghi e parole astratte. Facilitatori: frasi brevi ed esempi concreti.
 [O] Spiega la fotosintesi clorofilliana in 5 brevi punti chiari e aggiungi 1 esempio sportivo.
@@ -64,7 +64,7 @@ Ogni buon prompt inclusivo contiene **4 blocchi ordinati**:
 
 | Blocco | Cosa definisce | Esempi pronti da riutilizzare |
 | :--- | :--- | :--- |
-| **R — Ruolo** | La competenza che assegni a Gemini. | *"Agisci come docente di sostegno delle medie"* · *"Agisci come esperto di italiano L2"* · *"Agisci come progettista di prove accessibili"*. |
+| **R — Ruolo** | La competenza che assegni a Gemini. | *"Agisci come docente di sostegno (Infanzia / Primaria / Secondaria)"* · *"Agisci come esperto di italiano L2"* · *"Agisci come progettista di prove accessibili"*. |
 | **C — Contesto ICF** | Il profilo anonimo dell'alunno e l'argomento. | Classe, **punti di forza**, **interessi**, **barriere**, **facilitatori** e il testo di partenza. |
 | **O — Obiettivo** | Il prodotto esatto che vuoi ricevere. | *"Scrivi 5 concetti chiave"* · *"Crea un glossario di 4 parole"* · *"Scomponi la consegna in 4 passi numerati"*. |
 | **V — Vincoli** | Le regole di stile **Easy-to-Read** e il formato. | *"Frasi di max 12 parole"* · *"Forma attiva"* · *"Parole chiave in grassetto"* · *"Formato tabella a 2 colonne"*. |
@@ -93,7 +93,7 @@ Scegli uno dei tre casi-esempio qui sotto e copialo in **Google Gemini** durante
 ### Esempio 1 — Caso A ("Marco", 2ª media · Scienze)
 
 ```text
-[R] Agisci come docente di sostegno esperto nella scuola secondaria di I grado.
+[R] Agisci come docente di sostegno esperto nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: Studente M. (2ª media). Punti di forza: socievolezza, buona memoria uditiva, passione per il calcio.
     Barriere: fatica nella comprensione di testi lunghi e nella memoria di lavoro.
     Facilitatori: frasi corte, esempi concreti, schemi audio.

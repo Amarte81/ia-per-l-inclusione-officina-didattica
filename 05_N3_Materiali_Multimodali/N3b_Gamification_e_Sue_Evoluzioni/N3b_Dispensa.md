@@ -55,7 +55,7 @@ Questa dispensa segue i criteri **Easy-to-Read**: frasi brevi, forma attiva e pa
 - **2. Premia il miglioramento personale**: conta il progresso rispetto a ieri, invece del podio unico.
 - **3. Offri tentativi multipli**: ogni errore sblocca un piccolo indizio.
 
-**Strumenti pronti per la scuola media**
+**Strumenti pronti dall'Infanzia alla Secondaria**
 
 - **Wordwall** (gratuito fino a 5 risorse): abbinamenti visivi, ruota, carte.
 - **Wayground (ex Quizizz) / Kahoot**: usa la modalità *Assegna a casa* o *Squadre* con lettura vocale.
@@ -93,8 +93,8 @@ Segui questi passaggi in ordine durante l'officina pratica:
 ### 📋 Prompt A — Progetta una Mini-Escape Room in 3 stanze (Moduli Google)
 
 ```text
-Agisci come docente di scuola media esperto di gamification inclusiva.
-Argomento: [argomento: es. L'Antico Egitto] — Classe: [classe: es. 1ª media] — Tema narrativo: [ambientazione: es. esplorazione di una piramide misteriosa].
+Agisci come docente esperto di gamification inclusiva per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+Argomento: [argomento: es. L'Antico Egitto] — Sezione/Classe: [classe: es. Infanzia 5 anni / 3ª Primaria / 1ª Media] — Tema narrativo: [ambientazione: es. esplorazione di una piramide misteriosa].
 Progetta una Mini-Escape Room di 3 stanze (durata 15 minuti) realizzabile con Moduli Google.
 Per ogni stanza scrivi: (1) breve testo narrativo di 3 righe in forma attiva, (2) 1 enigma facile a scelta multipla o parola chiave,
 (3) 1 indizio gentile se lo studente sbaglia. Evita enigmi ambigui o doppie negazioni.

@@ -109,7 +109,7 @@ Segui questi passaggi in ordine durante l'officina pratica:
 ### 📋 Prompt A — Scheda Guida Rapida strumenti NO-IA per alunno e famiglia
 
 ```text
-Agisci come docente di sostegno esperto di tecnologie assistive per la scuola media.
+Agisci come docente di sostegno esperto di tecnologie assistive per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 Profilo anonimo: [pseudonimo e classe: es. Studente M., 2ª media] con difficoltà in [area di fatica: es. lettura lenta e disgrafia].
 Strumenti NO-IA scelti: [strumenti: es. Chrome Modalità lettura, Google Docs Digitazione vocale, Mathigon Polypad].
 Crea una scheda pratica di 1 pagina (Easy-to-Read, frasi brevi e forma attiva) che spiega allo studente e ai genitori:

@@ -126,7 +126,7 @@ Tutti i prompt seguono il metodo **R.C.O.V.** (*Ruolo, Contesto ICF, Obiettivo, 
 ### Prompt 1 — Warm-up (20 min): dagli appunti sparsi alle 4 dimensioni PEI/ICF
 
 ```text
-[R] Agisci come docente di sostegno esperto di modello ICF nella scuola secondaria di I grado.
+[R] Agisci come docente di sostegno esperto di modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Appunti sparsi e anonimi della settimana: [incolla 4-5 osservazioni brevi senza nomi reali].
 [O] Ordina questi appunti nelle 4 dimensioni del PEI (Relazione, Comunicazione, Autonomia, Cognitiva).
     Per ogni dimensione scrivi: 1 punto di forza, 1 barriera ambientale e 1 facilitatore realistico.
@@ -136,7 +136,7 @@ Tutti i prompt seguono il metodo **R.C.O.V.** (*Ruolo, Contesto ICF, Obiettivo, 
 ### Prompt 2 — Master Laboratorio: 3 Obiettivi PEI + Micro-step + Rubrica a 4 livelli
 
 ```text
-[R] Agisci come docente esperto di didattica inclusiva e modello ICF nella scuola secondaria di I grado.
+[R] Agisci come docente esperto di didattica inclusiva e modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [incolla la tua Scheda Caso-Studio ICF].
     UDA della classe: [es. Storia — La Rivoluzione Industriale / Scienze — La fotosintesi].
 [O] Proponi:
@@ -153,7 +153,7 @@ Se usi uno dei profili-esempio del nodo `N1`, copia direttamente il prompt pront
 #### Caso A — "Marco" (2ª media · Scienze / Storia)
 
 ```text
-[R] Agisci come docente di sostegno esperto di modello ICF nella scuola secondaria di I grado.
+[R] Agisci come docente di sostegno esperto di modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: Studente M. (2ª media). Forza: socievolezza, memoria uditiva, passione per il calcio.
     Barriere: testi scritti lunghi e memoria di lavoro fragile. Facilitatori: frasi corte, mappe visive, audio, lavoro a coppie.
     UDA della classe: Scienze — La fotosintesi clorofilliana (oppure Storia — La Rivoluzione Industriale).

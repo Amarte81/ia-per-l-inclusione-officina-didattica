@@ -21,7 +21,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 - In aula convivono docenti esperti di **Gemini** e colleghi al primo accesso.
 - Le sigle inglesi rallentano il lavoro quando restano oscure.
 - **Dieci parole chiare** bastano per seguire tutti e quattro gli incontri con serenità.
-- Puoi stampare questa tabella, tenerla sulla cattedra e usarla anche con i ragazzi di 11–14 anni.
+- Puoi stampare questa tabella, tenerla in sezione o in classe e usarla anche con colleghi, famiglie e alunni (Infanzia, Primaria e Secondaria).
 - Se il gruppo (o tu in autonomia) vuole capire come funziona l'IA "sotto il cofano", nel grafo del corso trovi il nodo **`E_C` (Teoria IA Easy-to-Read)** pronto all'uso.
 
 ---

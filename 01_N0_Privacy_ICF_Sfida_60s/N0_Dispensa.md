@@ -24,7 +24,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 ### Giro di presentazione dei corsisti (1 minuto a testa)
 Presentati rapidamente al gruppo rispondendo a **3 domande semplici**:
-1. **Nome e classe/i** in cui insegni sostegno quest'anno (1ª, 2ª o 3ª media).
+1. **Nome e ordine di scuola** in cui lavori quest'anno (**Infanzia**, **Primaria** o **Secondaria di I grado**).
 2. **Il bisogno didattico prioritario** che vuoi risolvere subito (es. testi facili, PEI/ICF, verifiche, Esame di 3ª media, studio a casa).
 3. **Il tuo punto di partenza con l'IA** (primo accesso, uso occasionale o uso abituale): ogni livello ha il proprio percorso guidato.
 
@@ -171,7 +171,7 @@ Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli erro
 - **Controllo in 3 passi del docente (Human-in-the-loop):**
   1. **Esattezza disciplinare**: verifica nomi, date, formule e definizioni sul libro di testo.
   2. **Adattamento reale**: elimina parole ancora troppo astratte per il tuo alunno.
-  3. **Tono educativo**: assicurati che il testo risulti incoraggiante e rispettoso dell'età (11–14 anni).
+  3. **Tono educativo**: assicurati che il testo sia calibrato sull'età (3–6 anni Infanzia, 6–11 Primaria, 11–14 Secondaria).
 
 ---
 
@@ -180,7 +180,7 @@ Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli erro
 Esegui questi 5 passaggi con il collega di banco (1 smartphone + 1 PC):
 
 1. Apri l'app **Google Gemini** sullo smartphone (oppure `gemini.google.com` sul PC).
-2. Scegli una pagina di libro di testo delle medie (copri eventuali nomi scritti a matita sul margine).
+2. Scegli una pagina di albo illustrato, scheda didattica o libro di testo (copri eventuali nomi scritti a matita sul margine).
 3. Scatta la foto dentro Gemini e incolla oppure **detta a voce** il Prompt A qui sotto.
 4. Controlla il testo generato in 60 secondi: verifica esattezza scientifica e lunghezza delle frasi.
 5. Scegli una delle **3 Trappole** (o inventa una frase simile) e riscrivila in forma **ICF anonima**.
@@ -201,7 +201,7 @@ Metti in grassetto le parole chiave.
 ### Prompt B — Sfida 60 secondi con la voce (senza foto)
 
 ```text
-Devo spiegare [ARGOMENTO, es. il sistema solare] a uno studente di [1ª/2ª/3ª] media
+Devo proporre [ARGOMENTO, es. le stagioni / il sistema solare] a un alunno di [ordine di scuola e classe/età: es. Infanzia 5 anni / 3ª Primaria / 1ª Media]
 che si stanca davanti a testi lunghi.
 Dammi 5 punti chiave semplicissimi in forma attiva e 1 esempio legato a [INTERESSE, es. i videogiochi].
 ```

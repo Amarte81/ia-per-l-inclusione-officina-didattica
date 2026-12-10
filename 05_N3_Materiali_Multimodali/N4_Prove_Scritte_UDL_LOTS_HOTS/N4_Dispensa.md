@@ -96,7 +96,7 @@ Segui questi passaggi in ordine durante l'officina pratica:
 Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
 
 ```text
-Agisci come docente di sostegno esperto di progettazione UDL e scala LOTS -> HOTS nella scuola media.
+Agisci come docente di sostegno esperto di progettazione UDL e scala LOTS -> HOTS nella [ordine di scuola: Primaria / Secondaria di I grado (o osservazione giocosa all'Infanzia)].
 Ecco la verifica della classe: [incolla verifica].
 Profilo anonimo: [incolla Scheda Caso-Studio ICF].
 PASSO 1 (Radiografia): elenca in tabella le barriere linguistiche e il livello cognitivo di ogni esercizio.

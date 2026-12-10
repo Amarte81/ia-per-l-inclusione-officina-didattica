@@ -23,7 +23,7 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 - Molti alunni con **disabilità cognitiva**, **DSA**, **ADHD** o **italiano L2 (NAI)** memorizzano meglio con carte fisiche sul banco.
 - Le immagini trovate su internet spesso hanno stili diversi, sfondi confusi o scritte indesiderate.
-- Con **Google Gemini** generi in 15 secondi immagini coerenti, pulite e tarate sull'età **11–14 anni**.
+- Con **Google Gemini** generi in 15 secondi immagini coerenti e pulite, tarate sull'età (**calde e chiare per Infanzia 3–6 anni e Primaria; sobrie per 11–14 anni**).
 - Puoi impaginarle subito in **Google Slides** o **Google Docs** e stamparle per la classe o per casa.
 
 **I 3 materiali fisici che puoi produrre oggi**
@@ -91,7 +91,7 @@ Vincoli obbligatori:
 ### Prompt B — Carta visiva per Agenda di Routine / Storia Illustrata
 
 ```text
-Crea un'illustrazione chiara in stile fumetto pulito e sobrio (adatta a ragazzi di 11–14 anni, stile maturo e rispettoso dell'età).
+Crea un'illustrazione chiara e pulita (adatta a [età/ordine di scuola: es. Infanzia 4–5 anni stile albo illustrato caldo / Primaria / ragazzi 11–14 anni stile fumetto sobrio]).
 Scena: [scena: es. uno studente seduto al banco che rilegge con calma una scheda usando un evidenziatore giallo].
 Vincoli obbligatori:
 - Colori tenui e ben leggibili, sfondo bianco o molto chiaro.
@@ -108,7 +108,7 @@ Controlla questi punti prima di stampare o salvare il materiale:
 
 - [ ] Ho generato almeno **3–4 immagini coerenti** nello stesso stile grafico.
 - [ ] Ogni immagine è priva di testo distorto (ho aggiunto le etichette pulite in **Lexend** su Slides/Docs).
-- [ ] Lo stile grafico risulta sobrio e rispettoso dell'età **11–14 anni**.
+- [ ] Lo stile grafico è calibrato sull'età del bambino o ragazzo (**Infanzia, Primaria o Secondaria**).
 - [ ] Il documento A4 è pronto per la stampa, il taglio e l'eventuale plastificazione.
 
 ---

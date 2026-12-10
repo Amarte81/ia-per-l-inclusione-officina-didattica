@@ -100,7 +100,7 @@ Segui questi passaggi in ordine durante l'officina pratica:
 Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
 
 ```text
-Agisci come esperto di semplificazione linguistica e didattica inclusiva per la scuola media.
+Agisci come esperto di semplificazione linguistica e didattica inclusiva per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 Profilo anonimo: [incolla Scheda Caso-Studio ICF].
 Testo di partenza: [incolla o allega foto del capitolo].
 Produci: (A) Testo Base ad alta leggibilità (frasi da 12 parole, forma attiva, titoletti a domanda, grassetto);

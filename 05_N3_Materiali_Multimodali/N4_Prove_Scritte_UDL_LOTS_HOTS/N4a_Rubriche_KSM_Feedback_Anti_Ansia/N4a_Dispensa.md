@@ -81,7 +81,7 @@ Segui questi passaggi in ordine durante l'officina pratica:
 Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
 
 ```text
-Agisci come esperto di valutazione formativa inclusiva nella scuola media.
+Agisci come esperto di osservazione e valutazione formativa inclusiva nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 Parti da questa verifica adattata: [incolla verifica di N4 o E_B].
 Crea: (1) una Rubrica KSM su 4 livelli (Iniziale, Base, Intermedio, Avanzato) divisa in
 Conoscenze 40%, Abilità 40%, Metacognizione/Uso strumenti compensativi 20%, usando solo descrittori osservabili;

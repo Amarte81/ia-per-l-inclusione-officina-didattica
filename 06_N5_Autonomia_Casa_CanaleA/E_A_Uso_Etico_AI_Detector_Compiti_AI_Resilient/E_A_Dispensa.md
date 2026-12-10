@@ -79,7 +79,7 @@ Segui questi passaggi in ordine durante l'officina pratica:
 Copia questo testo in **Google Gemini** (o nello strumento indicato) e sostituisci le parti tra parentesi quadre:
 
 ```text
-Agisci come docente di scuola media esperto di didattica inclusiva e uso etico dell'IA.
+Agisci come docente esperto di didattica inclusiva e uso etico dell'IA per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 Ecco un compito a casa tradizionale: [es. Fai il riassunto di pagina 42 sulle leve].
 Trasformalo in un compito AI-Resilient 'Cacciatore di Errori':
 (1) scrivi un breve testo facile sull'argomento inserendo esattamente 3 errori evidenti;

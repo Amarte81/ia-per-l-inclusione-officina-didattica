@@ -9,7 +9,7 @@
 
 ## 1. Perché questo argomento serve a scuola
 
-Soddisfa il modulo obbligatorio del corso: fornisce podcast audio, flashcard e strumenti vocali che il ragazzo 11–14enne usa a casa da solo e in sicurezza.
+Soddisfa il modulo obbligatorio del corso: fornisce audio-fiabe, podcast di ripasso, infografiche e flashcard che famiglie e alunni (Infanzia, Primaria e Secondaria, 3–14 anni) usano a casa senza account IA.
 
 Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa consigliamo il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
 
@@ -17,12 +17,12 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole
 
 ## 2. Concetti chiave
 
-### 2.1 Il nodo chiave per gli 11–14 anni
+### 2.1 Il nodo chiave per i minori sotto i 14 anni (Infanzia, Primaria e Secondaria)
 
 **Perché serve il Canale A**
 
 - In Italia il consenso digitale autonomo scatta a **14 anni**.
-- Molti studenti delle medie studiano da soli con lo smartphone.
+- All'Infanzia e alla Primaria il bambino fruisce di audio-fiabe e carte visive con il genitore; alle medie lo studente ripassa in autonomia dallo smartphone.
 - Aprire un chatbot libero senza guida porta a distrazione o copia passiva.
 - Nel **Canale A** il docente usa l'IA **a monte** per creare risorse chiuse e sicure.
 
@@ -128,7 +128,7 @@ pulsante 'Leggi ad alta voce' con sintesi vocale italiana del browser (Web Speec
 Crea un'infografica didattica in italiano ad alta leggibilità per uno studente di [classe: es. 2ª media] con BES/DSA.
 Argomento: [argomento: es. La Rivoluzione Industriale].
 Organizza il contenuto in massimo 5 blocchi numerati e ben distanziati, con frasi brevi, parole chiave evidenti e alto contrasto.
-Mantieni uno stile sobrio e ordinato, adatto a ragazzi di 11–14 anni e leggibile anche da smartphone o stampa A4.
+Calibra lo stile sull'età ([ordine di scuola: es. Infanzia 3–6 anni / Primaria / Secondaria 11–14 anni]) e rendilo leggibile anche da smartphone o stampa A4.
 ```
 
 ---

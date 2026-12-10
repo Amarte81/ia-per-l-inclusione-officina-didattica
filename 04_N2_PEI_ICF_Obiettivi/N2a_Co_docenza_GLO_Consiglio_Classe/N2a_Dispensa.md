@@ -10,7 +10,7 @@
 
 ## 1. Perché questo argomento serve a scuola
 
-Alle scuole medie molti docenti ruotano nella stessa classe. Il tempo per parlarsi tra un'ora e l'altra scarseggia, e un PEI di 15 pagine resta spesso chiuso nel registro.
+Tra team di sezione all'Infanzia, team docente alla Primaria e Consiglio di Classe alla Secondaria, i docenti che collaborano sullo stesso alunno sono molti. Il tempo per parlarsi tra un'ora e l'altra scarseggia, e un PEI di 15 pagine resta spesso chiuso nel registro.
 
 Questo nodo trasforma i tuoi obiettivi del nodo `N2` in una **Scheda Ponte di 1 pagina** leggibile in **2 minuti**. Ti aiuta inoltre a preparare una **scaletta chiara per il GLO** e messaggi collaborativi per i colleghi di materia.
 
@@ -80,7 +80,7 @@ Tutti i prompt usano i blocchi `[R] [C] [O] [V]` e partono dai materiali già cr
 ### Prompt 1 (Core) — Scheda Ponte CdC + Mini-tabella Co-docenza
 
 ```text
-[R] Agisci come docente di sostegno coordinatore nella scuola secondaria di I grado.
+[R] Agisci come docente di sostegno coordinatore nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Materiali anonimi di partenza: [incolla Scheda Caso-Studio + Obiettivi N2].
     Destinatari: docenti disciplinari del Consiglio di Classe ([es. tutte le materie / Matematica e Inglese]).
 [O] Crea una 'Scheda Ponte' che stia dentro una sola pagina A4, leggibile in 2 minuti.
@@ -92,7 +92,7 @@ Tutti i prompt usano i blocchi `[R] [C] [O] [V]` e partono dai materiali già cr
 ### Prompt 2 (Extra A) — Scaletta operativa per il GLO in 5 punti
 
 ```text
-[R] Agisci come docente di sostegno esperto di modello ICF e conduzione del GLO alle scuole medie.
+[R] Agisci come docente di sostegno esperto di modello ICF e conduzione del GLO nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Materiali anonimi di partenza: [incolla Scheda Caso-Studio + Obiettivi N2].
     Tipo di incontro: [es. GLO intermedio di verifica / GLO finale].
     Note sintetiche del periodo: [incolla 3-4 osservazioni anonime su progressi e difficoltà].
