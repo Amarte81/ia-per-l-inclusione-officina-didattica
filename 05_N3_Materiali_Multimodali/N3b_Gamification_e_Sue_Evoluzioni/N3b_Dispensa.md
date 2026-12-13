@@ -1,125 +1,197 @@
-# N3b — Gamification e Sue Evoluzioni: dal Quiz al Game-Based Learning Inclusivo
+# N3b — Dal Gioco Strutturato e Coding Unplugged su Carta alla Gamification senza Ansia
 
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
-> **Ruolo nel corso:** OPZIONALE / FOGLIA · **Incontro:** Incontro 2–3 · Nodo Opzionale · **Durata:** 45–60 minuti  
-> **Prerequisiti:** N3 (Materiali Multimodali ad Alta Leggibilità)  
-> **Strumenti:** Wordwall, Wayground (Quizizz) / Kahoot (modalità senza timer), Moduli Google Escape Room, Gemini Canvas
+> **Ruolo nel corso:** FOGLIA · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 50 minuti  
+> **Prerequisiti:** N3 (Officina Materiali Multimodali: Storie Visive e Testi ad Alta Leggibilità)  
+> **Strumenti:** Google Gemini, Gemini Canvas, Google Slides (stampa A4), Moduli Google, Wordwall  
+> **Versione:** v2 — Materiale completo con esempi operativi per l'aula
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Trasforma il ripasso in una sfida cooperativa senza ansia da cronometro, attivando la motivazione anche degli alunni più stanchi o demotivati.
+Trasformi gli obiettivi linguistici, logici e disciplinari in **esperienze di gioco strutturate e inclusive**. Parti dal tappeto di carta **senza schermo** fino ai giochi digitali cooperativi **senza timer ansiogeno**.
 
-Questa dispensa segue i criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa consigliamo il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
+Nei quiz tradizionali a tempo chi decodifica lentamente finisce ultimo e si blocca. Il **gioco strutturato a tappe chiare** abbatte l'ansia, coinvolge il corpo e valorizza i talenti visivi e motori di tutta la sezione o classe.
 
----
-
-## 2. Concetti chiave
-
-### 2.1 Gamification vs Game-Based Learning
-
-**Gamification (elementi di gioco)**
-
-- Inserisce **meccaniche ludiche** dentro attività di studio reali.
-- Esempi: missioni a tappe, badge di progresso, barre di avanzamento, ruoli di squadra.
-- L'obiettivo resta l'apprendimento della disciplina.
-- Aumenta la partecipazione e il senso di competenza.
-
-**Game-Based Learning (imparare giocando)**
-
-- Usa un **vero gioco completo** (da tavolo o digitale) per far scoprire concetti.
-- Esempi: **Escape Room didattica**, **Libro-game** a scelte, memory storico.
-- L'errore diventa parte naturale del gioco: **riprovi subito** senza vergogna.
-- Ideale per consolidare il metodo di studio nelle ore pomeridiane.
-
-### 2.2 Le 3 evoluzioni della Gamification
-
-**Dalla 1.0 (classifiche) alla 2.0 (cooperativa)**
-
-- **Gamification 1.0 (PBL)**: Punti, Badge e Classifiche veloci. *Rischio*: chi legge piano (DSA, NAI) finisce sempre ultimo e si scoraggia.
-- **Gamification 2.0 (Narrativa e Cooperativa)**: sfide a **squadre**, missioni con storia, **Escape Room** dove ognuno porta un talento diverso.
-
-**Gamification 3.0 (Adattiva con l'IA)**
-
-- **Mini-giochi su misura** costruiti in 2 minuti con **Gemini Canvas**.
-- Storia e sfide ambientate negli **interessi reali** dell'alunno (calcio, anime, spazio, musica).
-- Singolo file HTML con font **Lexend**, sintesi vocale e **zero login**.
-- Difficoltà calibrata sul PEI del singolo studente.
-
-### 2.3 5 regole d'oro per la Gamification Inclusiva
-
-**Come eliminare l'ansia da gioco**
-
-- **1. Disattiva il timer punitivo**: su Kahoot, Wayground (Quizizz) e Wordwall togli i punti legati alla velocità.
-- **2. Premia il miglioramento personale**: conta il progresso rispetto a ieri, invece del podio unico.
-- **3. Offri tentativi multipli**: ogni errore sblocca un piccolo indizio.
-
-**Strumenti pronti dall'Infanzia alla Secondaria**
-
-- **Wordwall** (gratuito fino a 5 risorse): abbinamenti visivi, ruota, carte.
-- **Wayground (ex Quizizz) / Kahoot**: usa la modalità *Assegna a casa* o *Squadre* con lettura vocale.
-- **Moduli Google (Escape Room)**: 3 sezioni bloccate da parole chiave o indovinelli.
-- **Gemini Canvas**: genera Memory, Cruciverba facilitati e Avventure a scelte in HTML.
-
-### 2.4 Laboratorio pratico: Crea il tuo gioco inclusivo (35 min)
-
-**Scegli una delle 2 piste**
-
-- **Pista A — Escape Room su Moduli Google**: usa il Prompt A per progettare 3 stanze con 3 enigmi facili sul capitolo di `N3`.
-- **Pista B — Mini-Gioco HTML in Gemini Canvas**: usa il Prompt B per generare subito un Memory o una mini-avventura a scelte.
-
-**Collaudo in coppia**
-
-- Fai provare il gioco al collega di banco in 3 minuti.
-- Controlla: pulsanti grandi? Frasi corte? Zero ansia da cronometro?
-- Salva il file HTML o il link nel tuo Kit come `03b_Gioco_Inclusivo`.
+Questa dispensa rispetta le regole **Easy-to-Read**: frasi brevi di 10–15 parole, forma attiva e **parole chiave in grassetto**. Per la stampa usa il font **Lexend** (12–14 pt), allineamento a sinistra e interlinea 1,5.
 
 ---
 
-## 3. Laboratorio passo dopo passo
+## 2. Confronto PRIMA e DOPO: dal foglio passivo al tappetino Unplugged (Edo & Samira)
 
-Segui questi passaggi in ordine durante l'officina pratica:
+**Contesto ICF anonimo (Infanzia 5 anni / 1ª Primaria):** **Edo** ama numeri e lettere ma fatica nel gioco libero caotico coi pari. **Samira** ha italiano L2 emergente, ama muoversi e si perde nelle spiegazioni solo verbali delle storie.
 
-1. Scegli l'argomento del testo adattato in `N3` e l'interesse chiave del tuo Caso-Studio.
-2. Scegli **Pista A** (Escape Room su Moduli Google) oppure **Pista B** (gioco HTML in Gemini Canvas).
-3. Personalizza il prompt direttamente nella slide, copialo in Gemini e genera il gioco.
-4. Verifica l'assenza di timer ansiogeni e fai collaudare il gioco al collega di banco.
+### PRIMA — Scheda individuale statica o gioco libero rumoroso
+
+> *"Colorate in silenzio le quattro vignette della storia sulla fotocopia e numeratele da 1 a 4. Poi andate a giocare liberamente nell'angolo tappeto."*
+
+- La scheda muta in bianco e nero annoia **Edo** e disorienta **Samira** sul lessico.
+- Il gioco libero privo di ruoli espliciti isola chi fatica a negoziare regole verbali veloci.
+
+### DOPO — Tappetino 4×4 di Storytelling & Coding Unplugged progettato con Gemini
+
+Il docente chiede a Gemini la mappa di una **griglia 4×4 stampabile su 4 fogli A4 uniti con lo scotch** (o disegnata su cartellone a pavimento) e un mazzo di **carte-freccia** (`⬆️ Avanti`, `↪️ Gira a destra`, `↩️ Gira a sinistra`):
+
+1. **Missione Cooperativa per Edo (5 anni · Numeri e Compagni):**
+   - Edo ha il ruolo di **Programmatore dei Numeri**, un compagno fa il **Robot Esploratore**.
+   - Il robot parte dalla casella `1` e deve raggiungere la casella `10` evitando 2 caselle "pozzanghera".
+   - Lungo il percorso raccoglie i **biglietti con le lettere iniziali** (`M`, `S`, `L`) dei compagni seduti intorno al tappeto e li saluta per nome.
+2. **Missione Narrativa per Samira (5–7 anni · 4 Scene della Fiaba):**
+   - Sulle caselle della griglia `4×4` poggiano le **4 immagini chiave della storia** letta in `N3` (*1. Bosco · 2. Chiave d'oro · 3. Ponte · 4. Castello*).
+   - Samira dispone in fila sul banco le **carte-freccia** per guidare il personaggio dalla Scena 1 alla Scena 4 nell'ordine temporale giusto, nominando ogni parola-chiave insieme al compagno.
 
 ---
 
-## 4. Prompt pronti da personalizzare
+## 3. Concetti chiave operativi: i 3 livelli del gioco inclusivo (3–14 anni)
 
-### 📋 Prompt A — Progetta una Mini-Escape Room in 3 stanze (Moduli Google)
+### 3.1 Livello 1 — Storytelling & Coding Unplugged su Carta (Infanzia e 1ª–3ª Primaria)
+
+Il **Coding Unplugged** allena sequenze logiche, orientamento spaziale, linguaggio e turnazione **a schermo spento**:
+
+- **Griglia `4×4` (3–6 anni) o `5×5` (6–9 anni):** stampi 16 o 25 riquadri grandi con punto di **Partenza**, **Traguardo**, **2 ostacoli** e **3–4 tappe tematiche**.
+- **Separazione dei ruoli in coppia:** un bambino sceglie e ordina le **carte-freccia** sul banco (*Programmatore*), l'altro muove la pedina o cammina sul cartellone (*Esecutore*), poi si scambiano.
+- **Errore gentile (*Debugging* fisico):** se il robot finisce fuori pista, la coppia osserva la fila di frecce, cambia una sola carta e riprova subito ridendo insieme.
+
+### 3.2 Livello 2 — Gamification Cooperativa 2.0 senza Timer (Primaria e Secondaria)
+
+Nella Scuola Primaria (**Caso 3 — Giulia, 4ª Primaria**) e Secondaria (**Caso 4 — Youssef e Sofia**) evolviamo dai quiz competitivi 1.0 (*classifiche a velocità*) alla **Gamification Cooperativa 2.0**:
+
+- **Zero cronometro punitivo:** disattiva sempre i punti legati alla velocità su **Wordwall**, **Moduli Google** o quiz d'aula. Chi ha dislessia o discalculia lavora con calma e precisione.
+- **Escape Room Didattica a Ruoli Differenziati:** in **Moduli Google** crei 3 stanze narrative sbloccate da un codice. Nel piccolo gruppo ognuno ha un incarico valorizzante (*Lettore delle piste*, *Custode della mappa visiva*, *Cercatore del codice*).
+- **Indizio graduato immediato:** ogni risposta imprecisa apre un suggerimento visivo gentile e permette di riprovare subito.
+
+### 3.3 Livello 3 — Mini-Giochi Audio-Visivi 3.0 con Gemini Canvas (3–14 anni)
+
+Con **Gemini Canvas** generi in 2 minuti un **singolo file HTML** su misura per l'interesse dell'alunno (treni, animali, dinosauri, spazio):
+
+- Include pulsanti grandi ad alto contrasto, font **Lexend** e **zero login**.
+- Integra un pulsante **"🔊 Ascolta"** tramite la sintesi vocale italiana gratuita del browser (**Web Speech API**), prezioso per bambini dell'Infanzia, alunni con **dislessia** o **italiano L2**.
+- Sostituisce punti rossi ed errori sonori bruschi con **feedback incoraggianti** (*"Quasi! Guarda bene il colore del fossile e riprova"*).
+
+### 📊 Perché questo metodo funziona (Evidenze scientifiche di efficacia)
+
+- **+4 mesi con il gioco guidato e +7 mesi sui giochi numerici:** le meta-analisi dell'[**Education Endowment Foundation — Early Years Toolkit**](https://educationendowmentfoundation.org.uk/early-years/toolkit) documentano **+4 mesi** di progresso medio annuo per il *Play-based learning* e fino a **+7 mesi** per le attività ludiche precoci su numeri, percorsi e quantità.
+- **Abbattimento del blocco da ansia:** le [**Linee Guida CAST UDL 3.0**](https://udlguidelines.cast.org) (Principio *Engagement* — ridurre minacce e distrazioni) confermano che eliminare la pressione temporale competitiva libera la **memoria di lavoro** nei profili con **DSA**, **spettro autistico** e ansia da prestazione.
+
+---
+
+## 4. Controllo critico del docente (Human-in-the-loop)
+
+Prima di portare il gioco sul tappeto o sulla LIM, controlla la proposta di Gemini con questa matrice:
+
+| Elemento del gioco | ✅ Tenere subito | ✏️ Riscrivere | 🗑️ Scartare |
+| :--- | :--- | :--- | :--- |
+| **Regole e consegne** | Massimo 3 regole brevi spiegate con esempio visivo. | Consegne lunghe o con termini tecnici complicati. | Enigmi basati su giochi di parole ambigui o doppie negazioni. |
+| **Gestione del tempo** | Ritmo disteso, turni chiari e tentativi illimitati. | Sfide troppo lunghe (oltre 15–20 minuti): riduci a 3–4 tappe. | Conto alla rovescia veloce con sirena o classifica degli ultimi. |
+| **Accessibilità fisica/visiva** | Frecce grandi, alto contrasto, pulsante voce in Canvas. | Griglie troppo fitte (es. `8×8` all'Infanzia: porta subito a `4×4`). | Colori lampeggianti, suoni di errore forti o testi minuscoli. |
+
+---
+
+## 5. Prompt R.C.O.V. pronti da copiare
+
+### Prompt Master A — Tappetino Stampabile di Storytelling & Coding Unplugged (Zero Schermo)
 
 ```text
-Agisci come docente esperto di gamification inclusiva per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-Argomento: [argomento: es. L'Antico Egitto] — Sezione/Classe: [classe: es. Infanzia 5 anni / 3ª Primaria / 1ª Media] — Tema narrativo: [ambientazione: es. esplorazione di una piramide misteriosa].
-Progetta una Mini-Escape Room di 3 stanze (durata 15 minuti) realizzabile con Moduli Google.
-Per ogni stanza scrivi: (1) breve testo narrativo di 3 righe in forma attiva, (2) 1 enigma facile a scelta multipla o parola chiave,
-(3) 1 indizio gentile se lo studente sbaglia. Evita enigmi ambigui o doppie negazioni.
+[R] Agisci come esperto di didattica ludica inclusiva, psicomotricità e coding unplugged per la fascia 3-10 anni.
+[C] Ordine di scuola: [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+    Profilo ICF anonimo: [punti di forza, interessi e facilitatori del bambino o piccolo gruppo].
+    Tema o storia di partenza: [es. i numeri da 1 a 10 / le 4 stagioni / la fiaba letta in sezione / il ciclo dell'acqua].
+[O] Progetta un Kit completo di Gioco Unplugged su griglia 4x4 (o 5x5) pronto da stampare su fogli A4:
+    1) Mappa esatta della griglia in tabella Markdown (coordinate A1-D4 con Partenza, 4 tappe illustrate, 2 ostacoli buffi e Traguardo);
+    2) Testo di 4 Carte-Missione brevi per giocare in coppia (Ruolo Programmatore con carte-freccia + Ruolo Robot Esploratore);
+    3) Elenco delle icone semplici da disegnare o cercare su ARASAAC per stampare le caselle.
+[V] Stile Easy-to-Read: massimo 12 parole per frase, forma attiva, regole semplicissime, zero competizione ansiogena e parole chiave in grassetto.
 ```
 
-### 📋 Prompt B — Avventura Interattiva / Memory HTML inclusivo (Gemini Canvas)
+### Prompt Master B — Escape Room Cooperativa o Mini-Gioco HTML Vocale (Gemini Canvas)
 
 ```text
-Attiva Canvas e crea un mini-gioco web in singolo file HTML per uno studente di [classe: es. 2ª media].
-Argomento: [argomento: es. Le fonti di energia rinnovabile] — Passione dello studente: [interesse: es. calcio / videogiochi / spazio].
-Tipo di gioco: [tipo: es. Memory a 6 coppie termine-definizione / Avventura a 5 scelte].
-Vincoli inclusivi: font Lexend grande, alto contrasto, zero timer, feedback incoraggiante a ogni mossa,
-pulsante 'Leggi ad alta voce' in italiano (Web Speech API) e compatibilità con smartphone.
+[R] Agisci come progettista di Game-Based Learning accessibile e sviluppatore di mini-giochi didattici inclusivi.
+[C] Ordine di scuola: [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+    Profilo ICF anonimo: [es. Giulia, 4ª Primaria, dislessia e discalculia, passione per i dinosauri, ansia da timer].
+    Argomento didattico: [es. i fossili e le ere geologiche / comprensione della storia / lessico base L2].
+[O] Attiva Gemini Canvas e crea un mini-gioco cooperativo in un singolo file HTML autosufficiente con:
+    1) 4 missioni progressive a scelta illustrata con emoji grandi e storia legata all'interesse scelto;
+    2) Pulsante "Ascolta ad alta voce" su ogni testo tramite Web Speech API in lingua italiana (it-IT);
+    3) Indizio gentile immediato in caso di errore per riprovare subito con serenità.
+[V] Usa font Google Lexend grande (minimo 18px), allineamento a sinistra, alto contrasto, ZERO timer, ZERO classifiche punitive e funzionamento completo offline su LIM o tablet.
+```
+
+### Varianti rapide sui Casi-Guida Filo Rosso
+
+#### Caso 1 & 2 — "Edo e Samira" (Infanzia 5 anni / 1ª Primaria · Griglia 4×4 Unplugged)
+
+```text
+[R] Agisci come insegnante della Scuola dell'Infanzia esperto di coding unplugged e inclusione L2/autismo.
+[C] Ordine di scuola: Infanzia (5 anni) / Ponte 1ª Primaria.
+    Piccolo gruppo cooperativo: Edo ama i numeri da 1 a 10 e le lettere; Samira ha italiano L2 emergente e impara bene con immagini di animali esploratori e movimento.
+[O] Progetta su griglia 4x4 a pavimento il gioco "Il Treno degli Animali Esploratori": tabella completa delle 16 caselle, 4 carte-missione numerate 1->4 con parole-chiave facili da nominare a voce e regole per scambiarsi i ruoli di Capotreno (frecce) ed Esploratore.
+[V] Frasi di massimo 10 parole in forma attiva, zero schermo, zero doppie negazioni e 1 pittogramma ARASAAC consigliato per ogni casella speciale.
+```
+
+#### Caso 3 & 4 — "Giulia" (4ª Primaria) / "Youssef e Sofia" (Secondaria · Escape Room Moduli Google)
+
+```text
+[R] Agisci come docente di sostegno esperto di Escape Room didattiche cooperative senza ansia per Primaria e Secondaria di I grado.
+[C] Ordine di scuola: [4ª Primaria per Giulia sui dinosauri e i fossili OPPURE 2ª-3ª Media per Youssef e Sofia su Scienze/Storia].
+    Barriere: fatica di lettura su testi lunghi e ansia da prestazione a tempo. Facilitatori: lavoro in squadra a 3 ruoli, frasi corte e indizi visivi.
+[O] Progetta una Mini-Escape Room di 3 stanze per Moduli Google: per ogni stanza scrivi 3 righe narrative in forma attiva, 1 enigma chiaro con codice finale, 1 indizio gentile per chi sbaglia e i 3 cartellini-ruolo per la squadra.
+[V] Linguaggio Easy-to-Read, zero trabocchetti linguistici, zero timer e parole chiave in grassetto.
+```
+
+### Prompt Chaining (2° messaggio) — Semplificazione per la stampa immediata
+
+```text
+Ottimo lavoro. Ora prepara in una pagina pulita solo i materiali da stampare e ritagliare per domani mattina:
+1) Le 12 carte-freccia (6 Avanti, 3 Gira a destra, 3 Gira a sinistra) con simbolo grande ed etichetta in stampato;
+2) Le 4 Carte-Missione numerate con al massimo 8 parole per riga.
 ```
 
 ---
 
-## 5. Checklist di verifica finale
+## 6. Laboratorio pratico passo-passo a 3 livelli (50 minuti) e Raccordo
 
-Controlla questi punti prima di chiudere il modulo:
+| Livello | Attività pratica nei 50 minuti ai tavoli | Prodotto nel Kit Drive |
+| :--- | :--- | :--- |
+| **Livello Base (Unplugged)** | Genera con il **Prompt Master A** (o la variante *Edo & Samira*) un tappetino `4×4` + 4 carte-missione e impagina le caselle su **Google Slides A4** pronte da stampare. | `03b_Tappetino_Unplugged_A4` |
+| **Livello Intermedio (2.0)** | Genera con la variante *Giulia / Youssef* una **Mini-Escape Room cooperativa in 3 stanze** senza timer e monta la prima stanza con blocco risposta in **Moduli Google**. | `03b_EscapeRoom_Cooperativa` |
+| **Livello Avanzato (Canvas 3.0)** | Attiva **Gemini Canvas** con il **Prompt Master B**, collauda il pulsante vocale italiano **Web Speech API**, verifica font Lexend e salva il file `.html` pronto per LIM o QR code. | `03b_MiniGioco_Vocale.html` |
 
-- [ ] Il gioco elimina il cronometro punitivo e valorizza ogni tentativo.
-- [ ] Il linguaggio usa frasi brevi, font leggibile e consegne chiare.
-- [ ] Lo studente può giocare anche a casa da smartphone o tablet senza login.
-- [ ] Ho salvato il gioco (HTML o link Modulo) nella cartella del Kit.
+### Passi operativi in ordine
+
+1. Scegli il canale più adatto all'età dei tuoi alunni: **Unplugged su carta (3–8 anni)**, **Escape Room cooperativa (8–14 anni)** o **Canvas vocale HTML (3–14 anni)**.
+2. Personalizza il prompt scegliendo l'**interesse speciale** del tuo Caso-Studio.
+3. Collauda subito il gioco con il collega di tavolo simulando un errore: l'errore fa sorridere e offre un indizio chiaro?
+4. Salva la scheda A4 o il file HTML nella cartella `Kit_Inclusione_[Pseudonimo]`.
+
+### Raccordo con gli altri nodi del Grafo
+
+- **Con `N3d` e `N3e`:** puoi illustrare le caselle del tappetino con il personaggio coerente di **`N3d`** o trasformarlo in un percorso numerico CPA in **`N3e`**.
+- **Con `N4i`, `N4b` e `N5`:** il tappetino unplugged diventa un **compito autentico osservabile** in **`N4i`**, mentre il file HTML di Canvas può essere condiviso a casa senza account nel **Canale A (`N5`)**.
 
 ---
-*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3b*
+
+## 7. Checklist di verifica finale
+
+- [ ] Ho progettato un'attività ludica allineata a un **obiettivo reale** dei Campi di Esperienza o della disciplina.
+- [ ] Nel percorso **Unplugged** i ruoli di coppia (*Programmatore* e *Robot*) favoriscono turnazione e linguaggio attivo.
+- [ ] Nel gioco digitale ho rimosso **qualsiasi timer ansiogeno** e qualsiasi classifica punitiva.
+- [ ] Ogni errore attiva un **indizio gentile** (o un debugging visivo) che invita a riprovare subito.
+- [ ] Font **Lexend**, contrasto visivo, eventuale voce italiana e **privacy ICF** sono stati verificati dal docente.
+
+---
+
+## Valutazione delle Fonti secondo il Criterio KSM
+
+Tutte le fonti citate sono vagliate con il **Criterio KSM**: **K — Knowledge (35%)**, **S — Skills & Methodology (40%)**, **M — Mindset & Motivation (25%)** (*zero fonti di Grado D*).
+
+| Fonte / Riferimento Esterno | K — Knowledge (35%) | S — Skills & Methodology (40%) | M — Mindset & Motivation (25%) | Grado KSM |
+| :--- | :--- | :--- | :--- | :---: |
+| **[Education Endowment Foundation (EEF) — Early Years Toolkit](https://educationendowmentfoundation.org.uk/early-years/toolkit)** — *Play-based learning* & *Early numeracy approaches* | Sintesi meta-analitica indipendente di riferimento internazionale per la fascia prescolare e primaria iniziale. | Evidenze quantitative su studi controllati: `+4 mesi` di progresso medio annuo per l'apprendimento guidato tramite il gioco e `+7 mesi` per i giochi numerici precoci. | Fondazione pubblica indipendente senza fini commerciali, con indicatori trasparenti di affidabilità metodologica. | **Grado A** |
+| **[CAST — Universal Design for Learning Guidelines 3.0](https://udlguidelines.cast.org)** | Standard scientifico internazionale per l'accessibilità universale dei contesti di apprendimento. | Linee guida operative su coinvolgimento (*Engagement*), collaborazione tra pari, feedback orientato alla padronanza e rimozione delle minacce ansiogene (timer competitivi). | Organizzazione di ricerca no-profit riconosciuta a livello internazionale e ministeriale. | **Grado A** |
+| **[Programma il Futuro (MIM – Consorzio CINI)](https://programmailfuturo.it) & [CS Unplugged — University of Canterbury](https://csunplugged.org)** | Iniziativa istituzionale italiana MIM–CINI per il pensiero computazionale a scuola e progetto accademico universitario fondativo dell'informatica senza schermo. | Repertorio strutturato e sperimentato di percorsi su griglia fisica, carte direzionali e *debugging* corporeo per Infanzia e Primaria. | Risorse didattiche pubbliche, gratuite e non commerciali triangolate con la ricerca pedagogica di Grado A. | **Grado B / C** |
+| **[Google Gemini Canvas Help](https://support.google.com/gemini) & [MDN Web Speech API Documentation](https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API)** | Documentazione tecnica ufficiale per la generazione di applicazioni HTML monofoglio e sintesi vocale nativa del browser. | Specifiche tecniche riproducibili per creare mini-giochi accessibili offline con lettura vocale italiana `speechSynthesis` senza raccolta dati. | Fonti tecniche documentali usate per la correttezza implementativa in aula. | **Grado B** |
+
+---
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3b (v2 Completo con esempi)*

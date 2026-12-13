@@ -1,222 +1,178 @@
-# N0 — Privacy ICF, GDPR e Sfida 60 secondi da Smartphone
+# N0 — Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)
 
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
 > **Ruolo nel corso:** OBBLIGATORIO · **Incontro:** Incontro 1 · 10 Dicembre · **Durata:** 40 minuti  
-> **Prerequisiti:** Nessun prerequisito (punto di partenza del corso)  
-> **Strumenti:** App Google Gemini (smartphone o PC), Fotocamera, Protocollo Privacy  
-> **Versione:** v2 — Materiale completo con esempi operativi per l'aula
+> **Prerequisiti:** Primo nodo del corso (aperto a tutti i livelli di partenza)  
+> **Strumenti:** App Google Gemini (smartphone o PC), Fotocamera, Microfono, Protocollo Privacy ICF  
+> **Versione:** v2 — Materiale completo con esempi operativi multi-ordine (Infanzia, Primaria, Secondaria I grado)
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Impari subito a semplificare una pagina del libro cartaceo con lo smartphone. Proteggi i dati sensibili degli alunni fin dal primo minuto.
+Impari subito a trasformare un albo illustrato, una scheda o una pagina del sussidiario con lo **smartphone**. Proteggi i **dati sensibili** dei bambini e dei ragazzi fin dal primo minuto di lavoro.
 
-Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa usa il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
-
----
-
-## 2. Accoglienza: conosciamoci e formiamo i gruppi (10 minuti)
-
-### Chi tiene il corso
-- **Prof. Marco R. Cristaldi**, docente formatore del corso *L'IA per l'inclusione: officina didattica*.
-- L'obiettivo dell'officina è pratico: costruire materiali inclusivi reali pronti per il banco, usando l'IA come supporto e mantenendo il docente sempre al centro.
-
-### Giro di presentazione dei corsisti (1 minuto a testa)
-Presentati rapidamente al gruppo rispondendo a **3 domande semplici**:
-1. **Nome e ordine di scuola** in cui lavori quest'anno (**Infanzia**, **Primaria** o **Secondaria di I grado**).
-2. **Il bisogno didattico prioritario** che vuoi risolvere subito (es. testi facili, PEI/ICF, verifiche, Esame di 3ª media, studio a casa).
-3. **Il tuo punto di partenza con l'IA** (primo accesso, uso occasionale o uso abituale): ogni livello ha il proprio percorso guidato.
-
-### Formazione di coppie o piccoli gruppi con esigenze simili
-Dopo il giro di presentazioni, forma una **coppia** o un **piccolo gruppo (2–3 docenti)** usando due criteri:
-- **Esigenze didattiche simili (criterio principale):** scegli colleghi che lavorano su **classi o bisogni affini** (esempio: preparazione all'Esame di 3ª media, disabilità cognitiva e testi facili, spettro autistico e strutturazione visiva, oppure italiano L2/NAI).
-- **Dotazione BYOD (criterio pratico):** assicuratevi di avere nel tavolo almeno **1 PC e 1 smartphone** per lavorare subito insieme.
-- **Perché conviene:** un gruppo con bisogni simili può condividere il **Caso-Studio**, confrontare i prompt e portare in classe il doppio dei materiali pronti.
+Questa dispensa segue le regole **Easy-to-Read**: frasi brevi di 10–15 parole, **forma attiva** e **parole chiave in grassetto**. Per la stampa usa il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
 
 ---
 
-## 3. Prima di partire: una sperimentazione su misura (il Grafo del Corso)
+## 2. Accoglienza multi-ordine e Grafo del Corso (10 minuti)
 
-Questo corso è una **sperimentazione didattica**. Approfittiamo del **gruppo ridotto** per personalizzare il percorso in modo **dinamico**, passo dopo passo.
+L'officina accoglie docenti di **Scuola dell'Infanzia (~40%)**, **Scuola Primaria (~35%)** e **Secondaria di I grado (~25%)**. Presentati in 1 minuto indicando **ordine di scuola**, **bisogno inclusivo prioritario** ed **esperienza con l'IA**.
 
-Invece di seguire un programma rigido uguale per tutti, navighiamo insieme il **Grafo del Corso** (la mappa interattiva nell'indice del corso). Le parti nate inizialmente come "extra" oggi fanno parte del corso dentro lo stesso grafo.
-
-**Come costruiamo insieme il percorso nei 4 incontri:**
-
-| Tipo di nodo nel grafo | Cosa include | Come lo scegliamo |
-| :--- | :--- | :--- |
-| **Nodi obbligatori** | Privacy ICF (`N0`), Glossario (`N0b`), Prompt R.C.O.V. (`N1`), Autonomia a casa (`N5`). | Formano la base comune di sicurezza e metodo per tutti. |
-| **Spina dorsale e Bivi d'aula** | PEI e ICF (`N2`), Materiali multimodali (`N3`), Prove scritte (`N4`) o Prova orale (`E_B`), Tutor Socratico (`N6`) o Uso etico (`E_A`), IA Agentica (`N7`) o Deep-Dive (`E_D`). | Scegliamo **l'intero percorso** insieme in base ai bisogni reali della classe. |
-| **Nodi-foglia e Approfondimenti** | Teoria IA (`E_C`), Co-docenza e GLO (`N2a`), Storie sociali e CAA (`N3a`), Rubriche KSM (`N4a`), Quiz ramificati (`N4b`). | Li attiviamo in aula se utili al gruppo, oppure restano pronti per lo studio autonomo. |
-
-**Un vantaggio in più per tutti:** ogni nodo del grafo ha già la sua presentazione LIM e la sua dispensa pronta. Anche i rami che lasciamo fuori dalle 15 ore in presenza restano a tua disposizione come **materiale extra** da usare liberamente quando ti serve a scuola.
-
-> **Riferimenti europei (D.M. 219/2025):** questo percorso si raccorda ai framework europei [**DigCompEdu**](https://joint-research-centre.ec.europa.eu/digcompedu_en) (Area 2 *Risorse digitali* e Area 5 *Valorizzazione delle potenzialità / Inclusione*) e [**DigComp 3.0**](https://joint-research-centre.ec.europa.eu/digcomp_en) (Aree 2 e 3: collaborazione e creazione di contenuti digitali accessibili).
+Forma poi una **coppia o un tavolo affine (2–3 docenti)** dello stesso ordine di scuola con almeno **1 smartphone e 1 PC**:
+- **Chi usa lo smartphone** inquadra l'albo o il libro e detta il prompt col **microfono**.
+- **Chi usa il PC** controlla il risultato e lo salva nella cartella **Google Drive**.
+- Insieme navighiamo il **Grafo a 24 nodi**: una spina dorsale comune più **bivi su misura** per Infanzia, Primaria e Secondaria.
 
 ---
 
-## 4. Sfida 60 secondi: dalla carta al digitale inclusivo
+## 3. Confronto PRIMA e DOPO: la Sfida 60 secondi con lo smartphone
 
-### Perché partiamo dallo smartphone
+### Esempio 1 (Principale — Scuola dell'Infanzia e 1ª Primaria): Albo o scheda sull'autunno
 
-- In classe il docente di sostegno lavora spesso accanto al banco.
-- Lo **smartphone** resta sempre pronto in tasca o sulla cattedra.
-- La **fotocamera** e il **microfono** eliminano il tempo di ricopiatura manuale.
-- Nelle **coppie o piccoli gruppi affini** chi ha lo smartphone scatta e detta, mentre chi ha il PC salva su **Google Drive**.
+**PRIMA — Materiale cartaceo statico sul tavolo di sezione:**
+> Una scheda stagionale densa di testo per adulti: *"Durante la stagione autunnale gli alberi decidui perdono il fogliame, che muta pigmentazione passando dal verde al giallo, all'arancione e al marrone sotto l'azione degli agenti atmosferici."* Troppo astratta per il cerchio del mattino con bambini di 4–6 anni, profili L2 (**Samira**) o bisogno di routine chiare (**Edo**).
 
-### Esempio completo PRIMA e DOPO (Storia, 2ª media)
-
-**Testo originale fotografato dal libro di testo (difficile):**
-
-> *"Nella seconda metà del Settecento, in Inghilterra, l'introduzione della macchina a vapore perfezionata da James Watt e l'impiego di telai meccanici determinarono il graduale superamento del sistema artigianale a domicilio, favorendo la concentrazione della manodopera negli stabilimenti industriali e un massiccio fenomeno di urbanizzazione."*
-
-**Prompt inviato a Google Gemini (con la foto della pagina):**
-
+**Prompt inviato o dettato a Google Gemini (con la foto della pagina):**
 ```text
-Osserva la foto di questa pagina del libro di testo (Storia, 2ª media).
-Estrai 5 concetti chiave con frasi brevi (massimo 12 parole) e forma attiva.
-Aggiungi un glossario di 4 parole difficili spiegate con esempi quotidiani.
-Metti in grassetto le parole chiave.
+Osserva la foto di questa pagina sull'autunno per [ordine di scuola: Infanzia 4-5 anni / 1ª Primaria].
+Estrai: (1) 4 frasi ritmiche da 6-8 parole per il cerchio del mattino;
+(2) 4 parole-simbolo chiave da cercare su ARASAAC per la CAA;
+(3) 1 micro-gioco motorio inclusivo di 3 minuti per tutta la sezione.
+Usa forma attiva e parole chiave in grassetto.
 ```
 
-**Risultato reale prodotto da Gemini (in meno di 60 secondi):**
-
-> **5 concetti chiave — La Rivoluzione Industriale**
-> 1. Nel **Settecento** nasce in **Inghilterra** un nuovo modo di produrre merci.
-> 2. **James Watt** migliora la **macchina a vapore** per dare forza alle macchine.
-> 3. I **telai meccanici** tessono stoffe molto più velocemente del lavoro a mano.
-> 4. Gli operai lasciano le botteghe di casa e lavorano dentro grandi **fabbriche**.
-> 5. Molte famiglie lasciano la campagna e si trasferiscono nelle **città industriali**.
+**DOPO — Risultato prodotto da Gemini in meno di 60 secondi:**
+> **1. Quattro frasi ritmiche per il cerchio (6–8 parole)**
+> - Soffia il **vento** tra i rami alti.
+> - Le **foglie gialle** ballano allegre nell'aria.
+> - Cadono piano sopra il **prato** morbido.
+> - Raccogliamo insieme i **colori** dell'autunno!
 >
-> **Glossario facile**
-> - **Macchina a vapore**: motore che usa il vapore dell'acqua bollente per muovere gli ingranaggi, come il coperchio di una pentola che si solleva.
-> - **Telaio meccanico**: grande macchina che intreccia i fili e crea tessuti in modo automatico.
-> - **Stabilimento industriale (fabbrica)**: grande edificio dove lavorano insieme centinaia di operai e macchine.
-> - **Urbanizzazione**: spostamento di molte persone dalla campagna alla città per cercare lavoro.
+> **2. Quattro parole-simbolo da cercare su ARASAAC:** `VENTO` · `FOGLIA` · `ALBERO` · `CADERE`.
+>
+> **3. Micro-gioco motorio inclusivo ("Le foglie e il vento"):**
+> Tutti i bambini stanno in cerchio (o seduti sulla propria **isola-cerchio** a terra). Quando l'insegnante mostra il simbolo **VENTO**, tutti muovono lentamente le braccia. Quando mostra **CADERE** e conta **3–2–1**, tutti si accovacciano morbidi come foglie sul tappeto.
+
+### Esempio 2 (Affiancato — 4ª Primaria / Secondaria, Caso Giulia): Pagina sui fossili
+
+**PRIMA — Paragrafo denso del sussidiario (4ª Primaria):**
+> *"Il processo di fossilizzazione si verifica raramente, allorché i resti organici di un organismo estinto vengono rapidamente sepolti da strati di sedimenti minerali che, nel corso delle ere geologiche, sostituiscono le parti dure trasformandole in roccia."*
+
+**DOPO — Output di Gemini (5 concetti attivi + glossario quotidiano):**
+> 1. I **fossili** conservano nella roccia le tracce di antichi esseri viventi.
+> 2. Dopo la morte, il fango ricopre subito **ossa**, denti o conchiglie.
+> 3. Nuovi strati di **sedimenti** schiacciano e proteggono i resti.
+> 4. In milioni di anni i **minerali** trasformano le ossa in pietra.
+> 5. I **paleontologi** scavano le rocce e ricostruiscono la vita dei **dinosauri**.
+> - **Glossario quotidiano:** **Sedimento** = strato morbido di sabbia o fango che copre un oggetto come una coperta pesante.
 
 ---
 
-## 5. Regola d'oro: Privacy, GDPR (art. 9) e protocollo ICF
+## 4. Concetti chiave operativi: Privacy, GDPR (Art. 9) e Ottica ICF
 
-### Quali dati proteggiamo nel sostegno
+Nel sostegno trattiamo **dati sanitari ed educativi** protetti al massimo livello dall'**Articolo 9 del GDPR**, dall'**AI Act europeo** e dalle **Linee Guida MIM**. La regola **Zero Dati Sensibili** vale sempre, sia sull'**account scolastico** sia sull'**account personale**:
 
-- Nel sostegno gestiamo **dati sanitari** ed educativi molto delicati.
-- L'**articolo 9 del GDPR**, l'**AI Act** europeo e le **Linee Guida MIM** impongono tutele rigide.
-- La regola vale sia sull'**account scolastico** sia sull'**account personale**.
-- La responsabilità legale ed educativa resta sempre del **docente**.
-
-### Tabella pratica: cosa evitare e cosa scrivere al suo posto
-
-| Dato VIETATO nei prompt | Alternativa SICURA in ottica ICF | Perché funziona meglio |
+| Dato VIETATO nei prompt | Alternativa SICURA in ottica ICF | Vantaggio didattico immediato |
 | :--- | :--- | :--- |
-| Nome e cognome (*Luca Rossi*) | **Pseudonimo** (*Studente M.*) | Protegge l'identità reale dell'alunno. |
-| Classe e sezione esatta (*2ªB, IC Manzoni*) | Solo l'anno scolastico (*2ª media*) | Evita di identificare il ragazzo nella scuola. |
-| Codice diagnostico clinico (*ICD-10 F70 / F81.0*) | **Funzionamento ICF** (*fatica in memoria di lavoro*) | L'IA progetta meglio sui bisogni concreti che sulle sigle. |
-| Data di nascita o Codice Fiscale | Fascia d'età generica (*12 anni*) | Basta per calibrare il linguaggio dell'età. |
-| PDF di diagnosi, PEI reali o foto con volto | Testo ricopiato in forma **anonima** | Elimina il caricamento di documenti riservati. |
-| Dettagli familiari unici (*madre infermiera*) | Livello di supporto (*poco supporto a casa*) | Evita l'identificazione indiretta della famiglia. |
+| Nome reale e sezione (*Matteo Verdi, sez. Coccinelle*) | **Pseudonimo** + età (*Bambino E., Infanzia 5 anni*) | Protegge al 100% l'identità del minore. |
+| Sigla diagnostica (*ICD-10 F84.0 / F81.0 / F81.2*) | **Profilo funzionale ICF** (*passione numeri; fatica nei cambi*) | L'IA progetta su **facilitatori concreti** invece che su etichette cliniche. |
+| PDF di diagnosi NPI, PEI reali o cartelloni coi nomi | Brevi appunti riscritti in forma **anonima** | Impedisce l'invio di documenti riservati ai server esterni. |
+| Foto con volti di bambini o quaderni col nome in alto | **Post-it** sul nome prima dello scatto fotografico | Mantiene sicuro l'uso quotidiano dello smartphone al banco. |
+
+- **Account Workspace for Education (Scuola):** offre tutela contrattuale scolastica dedicata ed è la prima scelta in sezione e in classe.
+- **Account Google personale:** sblocca **Gemini**, **NotebookLM** e **Google Antigravity** per i laboratori; apri **Gemini → Attività → Disattiva** e inserisci esclusivamente **profili ICF anonimi**.
+
+### 📊 Perché questo metodo funziona (Evidenze scientifiche di efficacia)
+
+- **Risparmio di tempo e riduzione del carico estraneo:** descrivere l'interazione tra **barriere ambientali** e **facilitatori** secondo il modello biopsicosociale [**ICF dell'OMS**](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health) sposta la progettazione sull'ambiente di apprendimento, fa risparmiare **oltre il 50% del tempo** di adattamento dei materiali cartacei e **azzera l'esposizione di dati sanitari**.
+- **Conformità normativa ed europea:** l'anonimizzazione preventiva rispetta l'**Art. 9 del Regolamento UE 2016/679 (GDPR)** vigilato dal [**Garante Privacy**](https://www.garanteprivacy.it/temi/scuola), il [**Regolamento UE 2024/1689 (AI Act)**](https://eur-lex.europa.eu/eli/reg/2024/1689/oj) sulla sorveglianza umana, le [**Linee Guida MIM sull'IA a Scuola (D.M. 166/2025)**](https://www.mim.gov.it/) e le competenze digitali inclusive di [**JRC DigCompEdu**](https://joint-research-centre.ec.europa.eu/digcompedu_en) e [**DigComp 3.0**](https://joint-research-centre.ec.europa.eu/digcomp_en).
 
 ---
 
-## 6. Account scolastico vs Account personale
+## 5. Gioco pratico: le 3 Trappole di Privacy multi-ordine
 
-| Aspetto | Account Workspace for Education (Scuola) | Account Google personale (Privato) |
+1. **Trappola 1 — Infanzia (Cartellone con nomi + codice clinico):**
+   - *ERRATO:* *"Ecco la foto del cartellone presenze della sezione Coccinelle dell'IC Verdi. Crea un gioco di accoglienza per Matteo Rossi, codice ICD-10 F84.0."*
+   - *Errori (4):* foto con nomi/cognomi dei bambini di sezione, nome della scuola/sezione, nome reale del bambino, codice clinico `F84.0`.
+   - *SICURO (ICF — Caso Edo):* *"Progetta un gioco di accoglienza al cerchio per una sezione Infanzia (5 anni) che includa Bambino E. Forza: memoria visiva e passione per i numeri 1–10. Barriere: stress nel rumore e nei cambi improvvisi. Facilitatori: tappe numerate e turno prevedibile."*
+2. **Trappola 2 — Primaria (PDF relazione NPI allegato):**
+   - *ERRATO:* *"Ti allego il PDF della diagnosi NPI di Giulia Bianchi della 4ªB plesso Rodari (dislessia F81.0 e discalculia F81.2). Semplifica questa scheda sui fossili."*
+   - *Errori (4):* caricamento PDF clinico reale, nome e cognome, classe/plesso identificabili, codici diagnostici.
+   - *SICURO (ICF — Caso Giulia):* *"Adatta questo testo sui fossili per Alunna G. (4ª Primaria). Forza: ragionamento visivo e passione per i dinosauri. Barriere: pagine fitte e testo verboso. Facilitatori: frasi brevi in forma attiva, parole chiave in grassetto e glossario concreto."*
+3. **Trappola 3 — Secondaria / L2 (Foto del quaderno con nome):**
+   - *ERRATO:* *"Ecco la foto del testo di Youssef Benali della 3ªA, arrivato a ottobre. Correggi gli errori e scrivi un'email alla mamma Amina."*
+   - *Errori (4):* nome visibile sul foglio fotografato, sezione esatta, dettaglio biografico identificante, nome del genitore.
+   - *SICURO (ICF — Caso Youssef):* *(Copri il nome col post-it prima dello scatto)* *"Leggi questo testo di un alunno di 3ª Secondaria di I grado con italiano L2 livello A2. Indica 2 punti di forza espressivi, 3 errori prioritari su cui lavorare e una bozza generica accogliente di invito al colloquio per la famiglia."*
+
+---
+
+## 6. Revisione critica Human-in-the-loop: Allucinazioni e Incoerenze
+
+L'IA genera bozze rapide ma commette **errori fattuali** o **errori pedagogici** con tono sicurissimo:
+
+- **Errore 1 — Incoerenza pedagogica all'Infanzia (4 anni):** chiedi un'attività sull'autunno e Gemini risponde *"Fai copiare sul quaderno a righe piccole 5 definizioni sugli alberi decidui"*. **Correzione del docente:** a 4 anni si lavora su **manipolazione sensoriale, voce, immagini e movimento**, mai su copiatura astratta!
+- **Errore 2 — Allucinazione disciplinare in Scienze (Primaria / Secondaria):** Gemini scrive *"I vulcani effusivi come il Vesuvio eruttano lava fluida senza esplosioni pericolose"*. **Correzione del docente:** il **Vesuvio** è un vulcano **esplosivo** (a differenza dei vulcani hawaiani); va sempre verificata l'esattezza scientifica sul libro.
+
+| Cosa TENERE della bozza IA | Cosa RISCRIVERE o calibrare | Cosa SCARTARE subito |
 | :--- | :--- | :--- |
-| **Protezione dati** | Contratto scolastico dedicato; i prompt restano privati. | Regole consumer; disattiva **Attività nelle app Gemini**. |
-| **Strumenti attivi** | Gemini di solito attivo; alcune scuole bloccano **Gems** o **NotebookLM**. | Accesso immediato a **Gemini**, **NotebookLM** e **Antigravity**. |
-| **Uso consigliato** | Prima scelta per il lavoro quotidiano a scuola. | Ottimo per laboratori su **Antigravity** e prove personali. |
-| **Regola privacy** | **Zero dati sensibili** (solo pseudonimi ICF). | **Zero dati sensibili** (solo pseudonimi ICF). |
-
-> **Consiglio operativo su account personale:** apri **Gemini** → clicca in basso a sinistra su **Attività** → scegli **Disattiva** per impedire la conservazione della cronologia delle chat.
+| Frasi brevi attive, ritmo chiaro, idee di giochi motori o esempi concreti. | Parole ancora lontane dall'esperienza quotidiana della tua sezione o classe. | Compiti inadatti all'età evolutiva e dati scientifici o storici imprecisi. |
 
 ---
 
-## 7. Gioco pratico: Trova l'errore di privacy (3 Prompt-Trappola)
+## 7. Prompt R.C.O.V. pronti da copiare (con Prompt Chaining)
 
-Leggi ogni prompt-trappola con il tuo collega di banco. Individua tutti gli errori di privacy, poi confronta la tua riscrittura con la versione sicura.
-
-### Trappola 1 — Dati anagrafici e codice clinico
-
-- **Prompt ERRATO:** *"Scrivi un PEI di Storia per Luca Rossi della 2ªB, diagnosi F70, nato il 12/04/2013."*
-- **Errori presenti (4):** nome e cognome (`Luca Rossi`), sezione esatta (`2ªB`), codice clinico (`F70`), data di nascita (`12/04/2013`).
-- **Versione SICURA (ICF):** *"Proponi 3 obiettivi di Storia per Studente M. (2ª media). Punti di forza: buona memoria uditiva e interesse per lo sport. Barriere: fatica nella lettura di testi lunghi. Facilitatori: frasi brevi, mappe e audio."*
-
-### Trappola 2 — Allegati riservati e identificazione indiretta
-
-- **Prompt ERRATO:** *"Ti allego il PDF della relazione NPI e la verifica di Giulia Bianchi. È l'unica ragazza in carrozzina della 3ªC della scuola Dante. Adatta la verifica."*
-- **Errori presenti (4):** caricamento PDF NPI reale, nome e cognome (`Giulia Bianchi`), sezione e nome scuola (`3ªC Dante`), dettaglio unico che rende riconoscibile l'alunna (`unica ragazza in carrozzina`).
-- **Versione SICURA (ICF):** *"Adatta questa verifica di Scienze (3ª media) per Studente S. Punti di forza: ottima comprensione logica. Barriere: affaticamento rapido nella scrittura manuale. Facilitatori: esercizi a risposta breve, scelta multipla e uso della tastiera."*
-
-### Trappola 3 — Foto del quaderno con nome e dati familiari
-
-- **Prompt ERRATO:** *"Ecco la foto del tema di Ahmed della 3ªA, arrivato dal Marocco a ottobre. Correggi gli errori e scrivi un'email alla mamma Fatima per fissare un colloquio."*
-- **Errori presenti (4):** foto di un foglio che contiene nome dell'alunno, sezione esatta (`3ªA`), provenienza e data precisa combinate, nome del genitore (`Fatima`).
-- **Versione SICURA (ICF):** *(Copri il nome sul foglio con un post-it prima di fotografare)* *"Leggi questo testo scritto da uno studente di 3ª media con italiano L2 livello A2. Segnala 3 punti di forza e 3 errori prioritari su cui lavorare. Scrivi poi una bozza di invito generico al colloquio per i genitori, con tono accogliente."*
-
----
-
-## 8. Il tuo ruolo: Human-in-the-loop e Allucinazioni
-
-### Cosa fa l'IA e cosa fai tu
-
-- **L'Intelligenza Artificiale** produce bozze rapide, semplifica il lessico e suggerisce esempi creativi.
-- **L'IA può sbagliare** e inventare fatti falsi con tono molto sicuro (**allucinazione**).
-- **Il docente di sostegno** conosce il ragazzo, controlla i contenuti e valida ogni scheda prima di consegnarla.
-
-### Esempio reale di allucinazione da correggere (Scienze, 1ª media)
-
-- **Testo generato dall'IA:** *"I vulcani effusivi come il Vesuvio eruttano lava molto fluida senza esplosioni pericolose."*
-- **Errore grave nascosto:** il **Vesuvio** è un vulcano prevalentemente **esplosivo**, distinto dall'**Etna** o dai vulcani delle Hawaii (più effusivi). L'IA ha mescolato un esempio famoso con una definizione opposta.
-- **Controllo in 3 passi del docente (Human-in-the-loop):**
-  1. **Esattezza disciplinare**: verifica nomi, date, formule e definizioni sul libro di testo.
-  2. **Adattamento reale**: elimina parole ancora troppo astratte per il tuo alunno.
-  3. **Tono educativo**: assicurati che il testo sia calibrato sull'età (3–6 anni Infanzia, 6–11 Primaria, 11–14 Secondaria).
-
----
-
-## 9. Laboratorio passo dopo passo (20 minuti)
-
-Esegui questi 5 passaggi con il collega di banco (1 smartphone + 1 PC):
-
-1. Apri l'app **Google Gemini** sullo smartphone (oppure `gemini.google.com` sul PC).
-2. Scegli una pagina di albo illustrato, scheda didattica o libro di testo (copri eventuali nomi scritti a matita sul margine).
-3. Scatta la foto dentro Gemini e incolla oppure **detta a voce** il Prompt A qui sotto.
-4. Controlla il testo generato in 60 secondi: verifica esattezza scientifica e lunghezza delle frasi.
-5. Scegli una delle **3 Trappole** (o inventa una frase simile) e riscrivila in forma **ICF anonima**.
-
----
-
-## 10. Prompt pronti da copiare
-
-### Prompt A — Sfida 60 secondi con la fotocamera
-
+### Prompt A — Master Multi-Ordine Sfida 60 secondi (Albo o Scheda per Infanzia / 1ª–2ª Primaria)
 ```text
-Osserva la foto di questa pagina del libro di testo (2ª media).
-Estrai i 5 concetti chiave con frasi brevi (massimo 12 parole) e forma attiva.
-Aggiungi un glossario di 4 parole difficili spiegate con esempi quotidiani.
-Metti in grassetto le parole chiave.
+[R] Agisci come insegnante esperto di didattica inclusiva nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Osserva la foto di questa pagina su [tema: es. l'autunno / gli animali del bosco]. In sezione/classe sono presenti bambini con italiano L2 emergente e bisogno di routine visive chiare.
+[O] Estrai: (1) 4 frasi ritmiche da 6-8 parole per il cerchio; (2) 4 parole-simbolo concrete da cercare su ARASAAC; (3) 1 micro-gioco motorio inclusivo di 3 minuti senza materiali complessi.
+[V] Usa solo forma attiva, lessico concreto e parole chiave in grassetto. Evita compiti di letto-scrittura astratta.
 ```
 
-### Prompt B — Sfida 60 secondi con la voce (senza foto)
-
+### Prompt B — Sfida 60 secondi Sussidiario o Libro (3ª–5ª Primaria / Secondaria I grado)
 ```text
-Devo proporre [ARGOMENTO, es. le stagioni / il sistema solare] a un alunno di [ordine di scuola e classe/età: es. Infanzia 5 anni / 3ª Primaria / 1ª Media]
-che si stanca davanti a testi lunghi.
-Dammi 5 punti chiave semplicissimi in forma attiva e 1 esempio legato a [INTERESSE, es. i videogiochi].
+[R] Agisci come docente di sostegno esperto in alta leggibilità per [ordine di scuola: Primaria 4ª classe / Secondaria di I grado].
+[C] Osserva la foto di questa pagina su [argomento: es. i fossili / il ciclo dell'acqua]. Profilo anonimo ICF: fatica davanti a testi lunghi e densi; punto di forza nel ragionamento visivo.
+[O] Trasforma la pagina in 5 concetti chiave numerati e aggiungi un glossario di 4 termini spiegati con oggetti della vita quotidiana.
+[V] Scrivi frasi di massimo 12 parole, in forma attiva, con parole chiave in grassetto.
+```
+
+### 2° messaggio di rifinitura (Prompt Chaining)
+```text
+Ottima base! Ora rendi la frase 2 ancora più concreta per un bambino di [età: es. 5 anni / 9 anni] e aggiungi una domanda-gioco orale per verificare subito la comprensione in modo sereno.
 ```
 
 ---
 
-## 11. Checklist di verifica finale
+## 8. Laboratorio pratico a 3 livelli e Checklist finale
 
-Controlla questi punti prima di passare al nodo **N0b (Glossario Essenziale IA)**:
+| Livello | Attività operativa nei 20 minuti ai tavoli (1 smartphone + 1 PC) |
+| :--- | :--- |
+| **Base** | Fotografa un albo o una pagina del sussidiario, invia il **Prompt A** o il **Prompt B** su Gemini e verifica la bozza con il collega. |
+| **Intermedio** | Esegui la **Sfida 60 secondi** dettando il prompt a voce e riscrivi in ottica **ICF sicura** una delle **3 Trappole di Privacy**. |
+| **Avanzato** | Completa la foto + il **2° messaggio di Prompt Chaining**, correggi un dettaglio evolutivo *Human-in-the-loop* e salva l'output su **Google Drive**. |
 
-- [ ] Ho testato **Google Gemini** da smartphone (fotocamera o voce) o da PC.
-- [ ] So trasformare un dato identificativo o clinico in una descrizione **ICF anonima**.
-- [ ] Ho individuato e corretto gli errori nelle **3 Trappole di privacy**.
-- [ ] Conosco la differenza tra account scolastico e account personale.
-- [ ] Applico sempre la verifica **Human-in-the-loop** contro le allucinazioni.
+### Checklist di verifica prima di passare a `N0b`
+- [ ] Ho testato **Google Gemini** con fotocamera o microfono su un materiale del mio ordine di scuola.
+- [ ] So trasformare nomi e codici clinici in **Punti di forza, Barriere e Facilitatori ICF**.
+- [ ] Ho individuato gli errori nelle **3 Trappole di Privacy** (Infanzia, Primaria, Secondaria).
+- [ ] Controllo sempre esattezza disciplinare e **coerenza evolutiva** (*Human-in-the-loop*).
+
+---
+
+## 9. Valutazione delle Fonti secondo il Criterio KSM
+
+Ogni riferimento esterno di questa dispensa è valutato secondo tre dimensioni ponderate: **K — Knowledge (35%)** per autorevolezza scientifica/istituzionale e aggiornamento; **S — Skills & Methodology (40%)** per rigore metodologico, linee guida validate e trasferibilità didattica; **M — Mindset & Motivation (25%)** per indipendenza, assenza di bias commerciali e triangolazione. Sono ammesse esclusivamente fonti certificate di **Grado A** *(Primaria / Istituzionale eccellente)*, **Grado B** *(Tecnica ufficiale qualificata e triangolata)* e **Grado C** *(Divulgativa/Associativa verificata)*.
+
+| Fonte / Riferimento Esterno | K — Knowledge (35%) | S — Skills & Methodology (40%) | M — Mindset & Motivation (25%) | Grado KSM |
+| :--- | :--- | :--- | :--- | :---: |
+| **Garante Privacy & UE** — *GDPR Art. 9 (Reg. UE 2016/679) e AI Act (Reg. UE 2024/1689)* ([garanteprivacy.it](https://www.garanteprivacy.it/temi/scuola) · [eur-lex.europa.eu](https://eur-lex.europa.eu/eli/reg/2024/1689/oj)) | Fonte normativa primaria vincolante europea e nazionale sulla tutela dei minori e dei dati sanitari. | Prescrizioni operative dirette su minimizzazione dei dati, anonimizzazione e sorveglianza umana (*Art. 14 AI Act*). | Massima terzietà istituzionale e tutela dei diritti fondamentali degli alunni. | **Grado A** |
+| **Ministero dell'Istruzione e del Merito (MIM)** — *Linee Guida per l'introduzione dell'IA nelle Istituzioni Scolastiche, D.M. 166/2025* ([mim.gov.it](https://www.mim.gov.it/)) | Indirizzo istituzionale primario per tutte le scuole italiane del primo e secondo ciclo. | Protocolli applicativi chiari su governance, etica, centralità del docente e divieto di profilazione dei minori. | Fonte pubblica ufficiale orientata all'equità educativa e alla sicurezza scolastica. | **Grado A** |
+| **Organizzazione Mondiale della Sanità (OMS)** — *Classificazione Internazionale del Funzionamento, della Disabilità e della Salute (ICF)* ([who.int](https://www.who.int/standards/classifications/international-classification-of-functioning-disability-and-health)) | Standard scientifico globale OMS alla base del modello italiano di PEI inclusivo. | Framework metodologico rigoroso per osservare e progettare su barriere e facilitatori ambientali. | Piena neutralità scientifica e superamento dello stigma medico-individuale. | **Grado A** |
+| **Commissione Europea — JRC** — *Quadro europeo DigCompEdu & DigComp 3.0* ([joint-research-centre.ec.europa.eu](https://joint-research-centre.ec.europa.eu/digcompedu_en)) | Centro comune di ricerca scientifico della Commissione Europea sulle competenze digitali dei docenti. | Descrittori validati per l'Area 2 (Risorse digitali) e l'Area 5 (Inclusione, accessibilità e personalizzazione). | Ricerca pubblica indipendente validata a livello internazionale. | **Grado A** |
+| **Google Workspace for Education** — *Privacy & Security Center* ([edu.google.com](https://edu.google.com/intl/ALL_it/why-google/privacy-security/)) | Documentazione tecnica ufficiale del fornitore degli strumenti cloud usati nel laboratorio. | Specifiche verificabili su separazione dei dati scolastici e disattivazione della cronologia consumer. | Fonte tecnica aziendale triangolata con le prescrizioni del Garante Privacy e del MIM. | **Grado B** |
 
 ---
 *Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N0 (v2 Completo con esempi)*

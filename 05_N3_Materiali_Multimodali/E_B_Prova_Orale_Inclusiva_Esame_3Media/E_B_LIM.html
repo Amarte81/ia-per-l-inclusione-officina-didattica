@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>E_B — Prova Orale Inclusiva e Colloquio Esame di 3ª Media (LIM)</title>
+<title>E_B — Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #b06000;
-    --soft: #fef7e0;
+    --accent: #b45309;
+    --soft: #fef3c7;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,147 +452,199 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">E_B · BIVIO D'AULA</span>
-        <span class="meta">Incontro 3 · 17 Dicembre (Bivio 1B) &nbsp;•&nbsp; ⏱ 80 minuti</span>
+
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">E_B · BIVIO 1C (SECONDARIA &amp; 5ª PRIMARIA) · v2</span>
+      <span class="meta">Incontro 3 &nbsp;•&nbsp; ⏱ 80 minuti</span>
+    </div>
+    <h1 class="cover-title">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Elimina il <strong>&quot;blocco del foglio bianco vocale&quot;</strong> durante le interrogazioni e il <strong>Colloquio d&#x27;Esame di 3ª media</strong>. Sostituisce la memoria meccanica con <strong>Scalette &quot;Semi-Mute&quot; per parole-gancio</strong>, domande progressive <code>LOTS → HOTS</code> e allenamento orale guidato con NotebookLM. Include anche un adattamento snello per la <strong>4ª–5ª Primaria</strong> (<em>&quot;La mia prima esposizione di 2 minuti&quot;</em>).</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Gli interventi strutturati sull'esposizione orale con parole-gancio generano <strong>+6 mesi di progresso espressivo</strong> e liberano memoria di lavoro durante il colloquio.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N3 (Officina Multimodale)</p>
       </div>
-      <h1 class="cover-title">Prova Orale Inclusiva e Colloquio Esame di 3ª Media</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Elimina il &#x27;foglio bianco vocale&#x27; con Scalette Semi-Mute per parole-gancio e prepara in modo sereno il Colloquio di 3ª Media.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N3 (Materiali Multimodali ad Alta Leggibilità)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini, NotebookLM, Google Docs (e Modulo Extra B in cartella)</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Le 3 barriere nascoste dell&#x27;interrogazione orale</li><li>La Scaletta &#x27;Semi-Muta&#x27; per parole-gancio</li><li>Colloquio Esame di Stato di 3ª Media</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini, NotebookLM, Google Docs (font Lexend)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: dal blocco orale alla Scaletta &quot;Semi-Muta&quot; (Caso &quot;Youssef&quot;)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave: Domande LOTS → HOTS e Ponte con la 5ª Primaria</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica: Human-in-the-loop</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare</button></li>
+          <li><button class="toc-link" onclick="show(5)">Laboratorio passo dopo passo (80 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">E_B · Slide 2 di 5</span>
-        <span class="meta">Prova Orale Inclusiva e Colloquio Esame di 3ª Media</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 2 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: dal blocco orale alla Scaletta &quot;Semi-Muta&quot; (Caso &quot;Youssef&quot;)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>❌ PRIMA — Interrogazione aperta che blocca la memoria di lavoro</h2>
+<div class="quote-box"><em>&quot;Allora Youssef, parlami della Seconda Guerra Mondiale e collegala a Geografia e Scienze.&quot;</em></div>
+<ul><li><strong>Cosa succede:</strong> lo studente (3ª media, italiano L2 A2 e calo attentivo) resta fermo in silenzio, perde il filo cronologico e sembra non aver studiato anche se conosce i fatti principali.</li></ul>
       </div>
-      <h1 class="slide-title">Le 3 barriere nascoste dell&#x27;interrogazione orale</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Perché l&#x27;orale può bloccare</h2>
-          <ul><li><strong>1. Foglio bianco vocale</strong>: <em>&quot;Parlami della Rivoluzione Industriale&quot;</em> manda in tilt.</li><li><strong>2. Memoria di lavoro sotto stress</strong>: l&#x27;alunno sa il concetto ma dimentica un nome.</li><li><strong>3. Valutazione a impressione</strong>: premia chi parla veloce e penalizza chi riflette o usa L2.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>La soluzione strutturata (Modulo Extra B)</h2>
-          <ul><li>Sostituiamo la mappa piena di frasi con una <strong>Scaletta Semi-Muta</strong>.</li><li>Consegniamo in anticipo <strong>4 Domande-Guida progressive (LOTS → HOTS)</strong>.</li><li>Usiamo <strong>NotebookLM</strong> per l&#x27;allenamento vocale a casa.</li><li>Usiamo una griglia chiara condivisa prima del colloquio.</li></ul>
-        </div>
+      <div class="card ok-card">
+<h2>✅ DOPO — Scaletta &quot;Semi-Muta&quot; con 4 Parole-Gancio (ammessa nel PDP/PEI)</h2>
+<p>La Scaletta Semi-Muta <strong>non contiene frasi da leggere</strong>: mostra solo <strong>4 parole-gancio</strong> e <strong>1 connettore</strong> per ogni tappa, lasciando allo studente il merito di costruire il discorso a voce:</p>
+<table class="clean-table"><thead><tr><th>Tappa</th><th>Parola-Gancio visiva</th><th>Connettore d&#x27;avvio</th><th>Disciplina collegata</th></tr></thead><tbody><tr><td><strong>1. Origine</strong></td><td><strong>1939 · Invasione Polonia</strong></td><td><em>&quot;Tutto inizia quando...&quot;</em></td><td>Storia</td></tr><tr><td><strong>2. Svolta</strong></td><td><strong>1943–1945 · Liberazione</strong></td><td><em>&quot;La svolta arriva grazie a...&quot;</em></td><td>Storia / Ed. Civica</td></tr><tr><td><strong>3. Energia</strong></td><td><strong>Atomo · Uso pacifico</strong></td><td><em>&quot;In Scienze questo si collega a...&quot;</em></td><td>Scienze</td></tr><tr><td><strong>4. Diritti</strong></td><td><strong>Costituzione · Art. 11</strong></td><td><em>&quot;Oggi questo ci insegna che...&quot;</em></td><td>Educazione Civica</td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">E_B · Slide 3 di 5</span>
-        <span class="meta">Prova Orale Inclusiva e Colloquio Esame di 3ª Media</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 3 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave: Domande LOTS → HOTS e Ponte con la 5ª Primaria</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Tre livelli progressivi di domande all&#x27;orale</h2>
+<ol><li><strong>Avvio rassicurante (<code>LOTS</code> — Ricordare/Comprendere):</strong> <em>&quot;Osserva la prima parola-gancio: quale evento racconta?&quot;</em> (abbassa subito l&#x27;ansia).</li><li><strong>Sviluppo guidato (<code>Ponte</code> — Applicare/Analizzare):</strong> <em>&quot;Quale differenza noti tra il prima e il dopo?&quot;</em></li><li><strong>Valorizzazione del pensiero (<code>HOTS</code> — Valutare/Collegare):</strong> <em>&quot;Quale collegamento trovi con l&#x27;Articolo 11 della Costituzione oggi?&quot;</em></li></ol>
       </div>
-      <h1 class="slide-title">La Scaletta &#x27;Semi-Muta&#x27; per parole-gancio</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Come è fatta (1 pagina sul banco)</h2>
-          <ul><li>Divisa in <strong>4 blocchi numerati</strong> (1. Definizione · 2. Sviluppo · 3. Cause/Effetti · 4. Esempio).</li><li>Ogni blocco contiene <strong>solo 3 parole-gancio in grassetto</strong> e 1 freccia logica.</li><li>Include un piccolo box con 4 date, nomi o formule difficili.</li><li>Evita frasi intere: lo studente <strong>espone con parole sue</strong> senza leggere.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Le 4 Domande-Guida progressive</h2>
-          <ul><li><strong>D1 (Rompighiaccio · LOTS)</strong>: domanda chiusa o guidata per iniziare sereni.</li><li><strong>D2 (Esposizione · Ponte)</strong>: spiega i blocchi 2 e 3 con 2 connettivi suggeriti.</li><li><strong>D3 (Confronto · HOTS)</strong>: paragona due aspetti usando la scaletta.</li><li><strong>D4 (Riflessione)</strong>: collega il tema a un esempio di oggi.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 Adattamento per la 4ª–5ª Primaria (Caso &quot;Giulia&quot;): &quot;La mia prima esposizione in 2 minuti&quot;</h2>
+<p>Preparare l&#x27;esposizione orale già alla Primaria costruisce fiducia per la Secondaria:</p>
+<ul><li>Prepara <strong>4 carte-gancio illustrate</strong> (es. <em>1. Cos&#x27;è un fossile · 2. Come si forma · 3. Dove si trova · 4. Il mio dinosauro preferito</em>).</li><li>Giulia tiene in mano le 4 carte in ordine, parla <strong>30 secondi per carta</strong> e riceve un feedback <strong><code>2 Stelle + 1 Passo</code></strong>.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">E_B · Slide 4 di 5</span>
-        <span class="meta">Prova Orale Inclusiva e Colloquio Esame di 3ª Media</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 4 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Revisione critica: Human-in-the-loop</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli nella scaletta generata da Gemini</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Parole-gancio brevi (max 3 parole), collegamenti interdisciplinari realistici e avvio rassicurante.</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Frasi lunghe dentro la scaletta (trasformale in parole-chiave pure, così lo studente parla e non legge).</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Collegamenti forzati o argomenti mai trattati nel programma reale della classe.</td></tr></tbody></table>
       </div>
-      <h1 class="slide-title">Colloquio Esame di Stato di 3ª Media</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Collegamenti veri (zero forzature)</h2>
-          <ul><li>Parti da una <strong>passione reale</strong> dell&#x27;alunno (es. sport, musica, ambiente).</li><li>Chiedi a Gemini <strong>4–5 collegamenti naturali</strong> tra le materie del PEI.</li><li>Prepara una <strong>mappa visiva di 1 pagina</strong> e un discorso di apertura da 1 minuto.</li><li>Allenati a fare il colloquio con il <strong>Role-Play su Gemini</strong>.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Laboratorio pratico (80 minuti)</h2>
-          <ul><li>Genera la <strong>Scaletta Semi-Muta</strong> + <strong>4 Domande-Guida</strong> sul testo di <code>N3</code>.</li><li>Per chi segue la 3ª media: genera la <strong>mappa dei collegamenti d&#x27;Esame</strong>.</li><li>Consulta il documento completo <strong>Modulo Extra B</strong> già presente in cartella.</li><li>Salva la scaletta in Google Docs con font <strong>Lexend 14 pt</strong>.</li></ul>
-        </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">E_B · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 5 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt 1 — Scaletta &quot;Semi-Muta&quot; + 3 Domande LOTS→HOTS per Esame 3ª Media (Caso Youssef)</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come docente di sostegno esperto di colloquio orale inclusivo e Esame di Stato nella Scuola Secondaria di I grado.
+[C] Profilo anonimo: [es. Youssef, 3ª media, italiano L2 livello A2, fatica attentiva].
+    Tema centrale e discipline: [es. La Pace e la Seconda Guerra Mondiale — Storia, Scienze, Educazione Civica].
+[O] Crea: (1) una Scaletta &quot;Semi-Muta&quot; in 4 tappe con SOLO 2-3 parole-gancio e 1 breve connettore di avvio per tappa (nessuna frase completa);
+    (2) 3 domande progressive per la commissione (1 LOTS rassicurante, 1 Ponte di confronto, 1 HOTS di riflessione personale);
+    (3) 1 mini-prompt di allenamento orale (role-play) da fare in classe o a casa.
+[V] Italiano chiaro livello A2, parole chiave in grassetto, forma attiva, pronto per Google Docs (Lexend).</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Agisci come docente esperto di prove orali inclusive nella scuola media.
-Argomento: [ARGOMENTO] — Profilo anonimo: [incolla Scheda Caso-Studio].
-Crea su una sola pagina pulita:
-(1) una SCALETTA SEMI-MUTA in 4 blocchi numerati (solo 3 parole-gancio in grassetto per blocco + box 4 termini difficili);
-(2) 4 DOMANDE-GUIDA PROGRESSIVE (D1 rompighiaccio, D2 esposizione con 2 connettivi, D3 confronto, D4 esempio concreto).
-Usa frasi brevi e forma attiva.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> La Scaletta Semi-Muta entra in una singola pagina A4 leggibile sul banco.</li><li><span class='chk'>☐</span> Le 4 Domande-Guida partono con un rompighiaccio rassicurante.</li><li><span class='chk'>☐</span> Ho verificato che lo studente possa esporre con parole proprie usando i ganci.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>Prompt 2 — &quot;La mia prima esposizione in 2 minuti&quot; per 4ª–5ª Primaria (Caso Giulia)</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come docente di Scuola Primaria esperto di DSA e didattica inclusiva.
+[C] Profilo anonimo: [es. Giulia, 4ª Primaria, dislessia, ama i dinosauri, prova ansia quando parla davanti alla classe].
+    Argomento: [es. Come nasce un fossile].
+[O] Progetta 4 carte-gancio stampabili per una mini-esposizione orale di 2 minuti (30 secondi a carta):
+    per ogni carta scrivi 1 titolo breve, 2 parole-chiave, 1 frase di avvio gentile e 1 icona suggerita.
+[V] Frasi di massimo 10 parole, tono caldo e incoraggiante, zero doppie negazioni.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 6 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Laboratorio passo dopo passo (80 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ol><li><strong>Livello Base:</strong> genera con il <strong>Prompt 1</strong> (o <strong>Prompt 2</strong> per Primaria) la <strong>Scaletta Semi-Muta</strong> sul tuo Caso-Studio e impaginala su 1 sola pagina Google Docs in font <strong>Lexend 14 pt</strong>.</li><li><strong>Livello Intermedio:</strong> carica i testi adattati di <code>N3</code> in <strong>NotebookLM</strong> e genera l&#x27;<strong>Audio Overview</strong> + <strong>5 domande di allenamento orale</strong> da ascoltare prima della prova.</li><li><strong>Livello Avanzato:</strong> attiva un breve <strong>role-play orale</strong> con Gemini (a voce sull&#x27;app smartphone) impostando il ruolo di <em>&quot;esaminatore gentile che fa 1 domanda per volta e dà un feedback <code>2 Stelle + 1 Passo</code>&quot;</em>.</li></ol>
+      </div>
+      <div class="card soft-card">
+<p>Salva il file nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code> come <code>04_Scaletta_Orale_Inclusiva</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">E_B · Slide 7 di 7</span>
+      <span class="meta">Prova Orale Inclusiva, Esposizione Guidata e Colloquio Esame 3ª Media</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> La Scaletta Semi-Muta contiene <strong>solo parole-gancio</strong> (nessun testo intero da leggere a voce).</li><li><span class="chk">☐</span> Le domande procedono in modo graduale da <strong>LOTS</strong> (avvio sereno) verso <strong>HOTS</strong> (collegamento personale).</li><li><span class="chk">☐</span> Ho predisposto un momento di prova guidata prima dell&#x27;interrogazione o del colloquio ufficiale.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 7</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 5</span>
+    <span class="counter" id="counter">1 / 7</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -638,13 +673,9 @@ Usa frasi brevi e forma attiva.</pre>
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -794,7 +825,6 @@ Usa frasi brevi e forma attiva.</pre>
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N2a — Co-docenza, GLO e Mediazione col Consiglio di Classe (LIM)</title>
+<title>N2a — N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #37474f;
-    --soft: #eceff1;
+    --accent: #1a73e8;
+    --soft: #e8f0fe;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
@@ -182,32 +182,31 @@
   .ok-card .quote-box { border-left-color: var(--ok-border); }
   .accent-card .quote-box { border-left-color: var(--accent); }
   .info-card .quote-box { border-left-color: var(--info-border); }
-  .warn-card .quote-box { border-left-color: var(--warn-border); }
 
   .clean-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14.5px;
+    font-size: 15px;
     background: #ffffff;
     border-radius: 10px;
     overflow: hidden;
     border: 1.5px solid var(--border);
   }
   .clean-table th, .clean-table td {
-    padding: 8px 10px;
+    padding: 9px 11px;
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
   }
   .clean-table th {
     background: #f1f5f9;
-    font-size: 13.5px;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
   }
   .clean-table tr:last-child td { border-bottom: none; }
 
-  .box-tag {
+  .pill {
     display: inline-block;
     border-radius: 6px;
     padding: 2px 8px;
@@ -215,9 +214,10 @@
     font-weight: 700;
     margin-right: 4px;
   }
-  .tag-green { background: #dcfce7; color: #166534; }
-  .tag-blue { background: #dbeafe; color: #1e40af; }
-  .tag-amber { background: #fef3c7; color: #92400e; }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
 
   code {
     background: #eef2f6;
@@ -396,7 +396,7 @@
   .prompt-field input:focus, .prompt-editor:focus {
     outline: none;
     border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(55, 71, 79, 0.16);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
   }
   .prompt-editor {
     width: 100%;
@@ -467,285 +467,234 @@
     .slide { display: block !important; page-break-after: always; }
     .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
-      <span class="badge">N2a · FOGLIA / EXTRA · v2</span>
-      <span class="meta">Incontro 2 · Foglia ai Tavoli &nbsp;•&nbsp; ⏱ 55 min (oppure Sprint 15–20 min)</span>
+      <span class="badge">N2a · FOGLIA AI TAVOLI · v2</span>
+      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 55 minuti (oppure Sprint 15–20 min)</span>
     </div>
-    <h1 class="cover-title">Co-docenza, GLO e Mediazione col Consiglio di Classe</h1>
+    <h1 class="cover-title">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Trasforma gli obiettivi PEI in una Scheda Ponte di 1 pagina leggibile in 2 minuti dai colleghi di materia.</p>
-        <p class="small-note"><strong>Prerequisiti:</strong> N2 (Laboratorio PEI, Osservazione ICF e Micro-step)</p>
-        <p class="small-note"><strong>Output oggi:</strong> <code>02a_Scheda_Ponte_CdC</code> + extra GLO / Messaggio colleghi.</p>
+        <p class="big-text">Un bambino incontra ogni giorno molti adulti diversi: il <strong>team di sezione all&#x27;Infanzia</strong> (docenti curricolari, sostegno ed educatore), il <strong>team di modulo alla Primaria</strong> o gli 8–10 docenti del <strong>Consiglio di Classe alla Secondaria</strong>. Un PEI di 18 pagine resta spesso chiuso nel cassetto per mancanza di tempo nei cambi di turno.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Allineare gli stessi facilitatori visivi tra tutti gli adulti della sezione, della classe e della famiglia genera in media <strong>+5 mesi di progresso</strong> aggiuntivo annuo.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N2 (Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step)</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e indice delle slide</h2>
+        <h2>🧰 Strumenti e percorso delle slide</h2>
         <p><strong>Strumenti:</strong> Google Gemini, Google Docs, Google Slides</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: PEI burocratico vs Scheda Ponte</button></li>
-          <li><button class="toc-link" onclick="show(2)">Esempio completo: i 3 Box e la Mini-tabella di Co-docenza</button></li>
-          <li><button class="toc-link" onclick="show(3)">Google Docs, Google Slides e Regola Privacy (GDPR)</button></li>
-          <li><button class="toc-link" onclick="show(4)">Prompt 1 (Core): Scheda Ponte CdC + Co-docenza</button></li>
-          <li><button class="toc-link" onclick="show(5)">Prompt 2 (Extra A): Scaletta operativa per il GLO</button></li>
-          <li><button class="toc-link" onclick="show(6)">Prompt 3 (Extra B): Messaggio diplomatico ai colleghi</button></li>
-          <li><button class="toc-link" onclick="show(7)">Laboratorio a doppio ritmo, Raccordo N2/N3 e Checklist</button></li>
+          <li><button class="toc-link" onclick="show(1)">Il Lavoro di Squadra nei 3 Ordini di Scuola</button></li>
+          <li><button class="toc-link" onclick="show(2)">Confronto PRIMA e DOPO: la Scheda-Ponte di 1 Pagina</button></li>
+          <li><button class="toc-link" onclick="show(3)">Sintesi Operativa per il GLO e Regola Privacy (GDPR)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Revisione Critica: Human-in-the-loop</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. Pronti (Scheda-Ponte, GLO, Colleghi e Chaining) (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. Pronti (Scheda-Ponte, GLO, Colleghi e Chaining) (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Laboratorio a Doppio Ritmo (15 min o 55 min) e Test dei 2 Minuti</button></li>
+          <li><button class="toc-link" onclick="show(8)">Checklist di Verifica Finale del Nodo N2a</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: CONFRONTO PRIMA E DOPO -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N2a · Slide 2 di 8</span>
-      <span class="meta">La sfida della co-docenza (Infanzia, Primaria e Secondaria)</span>
+      <span class="badge">N2a · Slide 2 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">PRIMA e DOPO: dal PEI burocratico alla Scheda Ponte</h1>
+    <h1 class="slide-title">Il Lavoro di Squadra nei 3 Ordini di Scuola</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>❌ PRIMA — Estratto PEI di 15 pagine</h2>
-        <div class="quote-box">
-          "L'alunno evidenzia persistente fragilità attentiva e nella memoria di lavoro, con compromissione della comprensione inferenziale e demotivazione su consegne complesse..."
-        </div>
-        <ul>
-          <li>Un periodo da <strong>41 parole</strong> pieno di gergo clinico.</li>
-          <li>Descrive il deficit, ma trascura cosa fare domani in classe.</li>
-          <li>Un collega nel cambio d'ora fatica a leggerlo e applicarlo.</li>
-        </ul>
+      <div class="card">
+<p>La contitolarità funziona quando ogni adulto applica gli <strong>stessi facilitatori</strong> concordati:</p>
       </div>
-      <div class="card ok-card">
-        <h2>✅ DOPO — Scheda Ponte da leggere in 2 minuti</h2>
-        <ul>
-          <li>Sta dentro <strong>1 sola pagina A4</strong> (o 1 slide orizzontale).</li>
-          <li>Organizza il lavoro in <strong>3 Box chiari</strong> centrati sui facilitatori ICF.</li>
-          <li>Include una <strong>mini-tabella di co-docenza</strong> (chi fa cosa in classe).</li>
-          <li>Aiuta ogni docente disciplinare ad agire subito in una classe di 22 ragazzi.</li>
-        </ul>
+      <div class="card soft-card">
+<ul><li><strong>Scuola dell&#x27;Infanzia (Team di Sezione + Educatore):</strong> insegnanti del turno mattutino, turno pomeridiano, sostegno ed educatore condividono <strong>le stesse parole-chiave e gli stessi cartellini visivi</strong> durante accoglienza, cerchio, mensa e salone.</li><li><strong>Scuola Primaria (Team di Modulo / Classe):</strong> docenti dell&#x27;area linguistica, matematico-scientifica, inglese, sostegno e specialisti allineano il formato delle schede (<strong>Lexend</strong>), l&#x27;approccio <strong>CPA</strong> e i tempi distesi.</li><li><strong>Scuola Secondaria di I grado (Consiglio di Classe):</strong> docenti disciplinari e sostegno concordano un calendario condiviso per adattare prove e mappe con <strong>5 giorni di anticipo</strong>.</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: ESEMPIO COMPLETO SCHEDA PONTE + CO-DOCENZA -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N2a · Slide 3 di 8</span>
-      <span class="meta">Modello pronto per il Consiglio di Classe</span>
+      <span class="badge">N2a · Slide 3 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">Esempio completo: i 3 Box e la Mini-tabella Co-docenza</h1>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: la Scheda-Ponte di 1 Pagina</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📄 I 3 Box della Scheda Ponte (Studente [Sigla])</h2>
-        <ul>
-          <li><span class="box-tag tag-green">Box 1</span> <strong>Forza e leve:</strong> memoria uditiva, buon rapporto coi pari, interesse per sport e video brevi, lavoro a coppie.</li>
-          <li><span class="box-tag tag-blue">Box 2</span> <strong>5 azioni pratiche:</strong> (1) frasi corte + grassetto; (2) 1 consegna per volta; (3) mappa visiva in verifica; (4) tempi distesi; (5) orale con 3 parole-gancio.</li>
-          <li><span class="box-tag tag-amber">Box 3</span> <strong>3 barriere da evitare:</strong> pagine fitte, lettura ad alta voce a sorpresa, verifiche inviate all'ultimo minuto.</li>
-        </ul>
+<p>Osserva cosa succede quando sostituisci un estratto burocratico con una <strong>Scheda-Ponte operativa</strong> per il team.</p>
+<h2>PRIMA — Estratto burocratico che lascia il team senza accordi</h2>
+<div class="quote-box"><em>&quot;L&#x27;alunno manifesta marcata disregolazione comportamentale e oppositività in corrispondenza delle variazioni non strutturate del setting di sezione e delle richieste verbali multiple, necessitando di mediazione adulta costante per il contenimento emotivo.&quot;</em></div>
+<p><strong>Perché questo testo blocca la collaborazione:</strong></p>
+<ul><li>Contiene <strong>35 parole</strong> in una sola frase piena di etichette astratte.</li><li>Lascia ogni collega libero di improvvisare regole diverse tra mattina e pomeriggio.</li><li>Crea confusione nel bambino quando gli adulti usano segnali contraddittori.</li></ul>
       </div>
-      <div class="card soft-card">
-        <h2>🤝 Mini-tabella di Co-docenza integrata</h2>
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Momento</th>
-              <th>Docente di materia</th>
-              <th>Docente di sostegno</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Prima</strong></td>
-              <td>Invia argomento e verifica <strong>5 giorni prima</strong>.</td>
-              <td>Prepara scheda breve e mappa visiva.</td>
-            </tr>
-            <tr>
-              <td><strong>Lezione</strong></td>
-              <td>Segna alla LIM 3–4 <strong>parole chiave</strong> per tutti.</td>
-              <td>Avvia i micro-step con la coppia di banco.</td>
-            </tr>
-            <tr>
-              <td><strong>Verifica</strong></td>
-              <td>Consegna la prova adattata e tutela i tempi.</td>
-              <td>Verifica la consegna e sostiene l'autonomia.</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="card ok-card">
+<h2>DOPO — Doppio Esempio di Scheda-Ponte Coerente (Lettura in 2 minuti)</h2>
+<h3>Esempio A — Team di Sezione Infanzia (Caso &quot;Edo&quot;, 5 anni + nota &quot;Samira&quot;)</h3>
+<div class="quote-box"><strong>SCHEDA-PONTE DI SEZIONE — Bambino [Pseudonimo: Edo], 5 anni (Infanzia)</strong><br/><strong>1. Punti di forza e leve da valorizzare</strong><br/>- Memoria visiva eccellente e grande passione per <strong>numeri (1–20)</strong>, calendari e <strong>lettere</strong>.<br/>- Risponde subito positivamente se riceve un <strong>incarico numerato</strong> chiaro.<br/><strong>2. Cinque accordi visivi identici per TUTTI gli adulti (mattina, mensa, pomeriggio)</strong><br/>1. Mostriamo sempre il <strong>cartellino countdown <code>3 - 2 - 1</code></strong> tre minuti prima di ogni cambio attività.<br/>2. Affidiamo a Edo il ruolo di <strong>&quot;Capotreno dei Numeri&quot;</strong> per riordinare e chiamare <strong>2 compagni</strong> con i biglietti-lettera.<br/>3. Teniamo sul tavolo la striscia visiva <strong>PRIMA → DOPO</strong> (stesse icone ARASAAC usate anche per <em>Samira</em>).<br/>4. Lasciamo sempre accessibile l&#x27;<strong>Angolo della Calma</strong> con il <em>Termometro 1–4</em> come spazio sicuro di ricarica.<br/>5. Diamo <strong>una sola indicazione breve e letterale</strong> per volta con voce calma.<br/><strong>3. Tre ostacoli ambientali da evitare</strong><br/>- Evita di togliere i materiali di gioco dalle mani senza il preavviso visivo <code>3-2-1</code>.<br/>- Evita richiami ad alta voce da lontano mentre il salone è rumoroso.<br/>- Evita mai di presentare l&#x27;Angolo della Calma come castigo o punizione.</div>
+<h3>Esempio B — Team Primaria / Secondaria (Caso &quot;Giulia&quot;, 4ª Primaria)</h3>
+<div class="quote-box"><strong>SCHEDA-PONTE DI CLASSE — Alunna [Pseudonimo: Giulia], 4ª Primaria</strong><br/>- <strong>Leve:</strong> ottimo ragionamento visivo, passione per <strong>dinosauri</strong> e giochi cooperativi a coppie.<br/>- <strong>5 accordi del team:</strong> (1) Schede stampate in <strong>Lexend 13 pt</strong> allineate a sinistra; (2) Problemi matematici con <strong>modello a barre CPA</strong> e tavola pitagorica sempre sul banco; (3) Una consegna numerata per volta; (4) Verifiche programmate <strong>senza timer</strong>; (5) Correzione con feedback <strong>2 Stelle + 1 Passo</strong>.<br/>- <strong>3 barriere da evitare:</strong> lettura ad alta voce a sorpresa, gare di calcolo rapido a tempo, fotocopie rimpicciolite.</div>
+<h2>Mini-tabella di Co-docenza Multi-Ordine (Chi fa cosa)</h2>
+<table class="clean-table"><thead><tr><th>Momento didattico</th><th>Docente di sezione / curricolare</th><th>Docente di sostegno / Educatore</th></tr></thead><tbody><tr><td><strong>Prima dell&#x27;attività</strong></td><td>Condivide tema della settimana o verifica con <strong>5 giorni di anticipo</strong>.</td><td>Prepara cartellini <code>3-2-1</code>, simboli CAA o scheda in <strong>Lexend</strong> per la classe.</td></tr><tr><td><strong>Durante i cambi o la spiegazione</strong></td><td>Mostra alla sezione/classe la striscia <strong>Prima → Dopo</strong> o le 3 parole chiave alla LIM.</td><td>Affianca il piccolo gruppo cooperativo nell&#x27;avvio dei <strong>micro-step</strong>.</td></tr><tr><td><strong>Osservazione o verifica</strong></td><td>Garantisce tempi distesi e facilitatori visivi concordati nel team.</td><td>Osserva il livello di <strong>autonomia</strong> raggiunto con la rubrica a 4 livelli.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: DOCS VS SLIDES + PRIVACY GDPR -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N2a · Slide 4 di 8</span>
-      <span class="meta">Formati pratici di consegna e tutela GDPR</span>
+      <span class="badge">N2a · Slide 4 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">Google Docs, Google Slides e Regola Privacy</h1>
+    <h1 class="slide-title">Sintesi Operativa per il GLO e Regola Privacy (GDPR)</h1>
     <div class="two-col">
-      <div class="card info-card">
-        <h2>🛠️ Scegli il formato giusto per il tuo CdC</h2>
-        <ul>
-          <li><strong>Google Docs (standard A4):</strong> salva il file <code>02a_Scheda_Ponte_CdC</code> nella cartella <code>Kit_Inclusione_[Pseudonimo]</code>. Ideale da stampare e per la <strong>scaletta GLO</strong>.</li>
-          <li><strong>Google Slides (alternativa visiva lampo):</strong> impagina la scheda in <strong>1 sola slide orizzontale</strong> a <strong>3 colonne/box colorati</strong>. Esportala in PDF per consultarla subito sul telefono o nella bacheca CdC.</li>
-        </ul>
+      <div class="card">
+<p>Il <strong>GLO</strong> funziona davvero quando i genitori comprendono ogni parola e si sentono <strong>alleati attivi</strong>. Chiedi a Gemini di tradurre il linguaggio tecnico in una scaletta di <strong>5 punti chiari</strong>:</p>
+<ol><li><strong>Progressi concreti osservati</strong> a scuola (partendo sempre dai punti di forza).</li><li><strong>Due traguardi pratici</strong> su cui lavoriamo nei prossimi mesi.</li><li><strong>Facilitatori visivi o compensativi</strong> che tutta la sezione o classe utilizza.</li><li><strong>Piccola continuità casa-scuola</strong> sostenibile per la famiglia (es. 5 minuti di audio-storia o routine serale).</li><li><strong>Prossimo appuntamento</strong> e modalità semplice di aggiornamento.</li></ol>
       </div>
-      <div class="card warn-card">
-        <h2>🔒 Regola GDPR — Zero Dati Sensibili</h2>
-        <ul>
-          <li>Su <strong>Google Gemini</strong> usa sempre <strong>sigle o pseudonimi</strong> (es. <em>Studente M.</em>).</li>
-          <li>Evita nomi, cognomi, codici diagnostici o la sezione reale nella chat IA.</li>
-          <li>Inserisci i nomi reali <strong>solo offline</strong> sul file finale oppure sul registro elettronico ufficiale della scuola.</li>
-        </ul>
-        <p class="small-note">Vale per la Scheda Ponte, la scaletta GLO e le bozze di email ai colleghi.</p>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Regola inderogabile Privacy / GDPR:</strong> su <strong>Google Gemini</strong> inserisci esclusivamente <strong>sigle o pseudonimi</strong> e descrizioni funzionali ICF. Aggiungi nome, cognome e classe reale <strong>solo offline</strong> sul documento ufficiale archiviato nel registro della scuola.</div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: PROMPT 1 CORE -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N2a · Slide 5 di 8</span>
-      <span class="meta">Prompt 1 (Core) · Obbligatorio per Sprint e Completo</span>
+      <span class="badge">N2a · Slide 5 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">Prompt 1 (Core): Scheda Ponte CdC + Co-docenza</h1>
+    <h1 class="slide-title">Revisione Critica: Human-in-the-loop</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📋 Prompt 1 — Scheda Ponte A4 + Co-docenza</h2>
-        <pre class="prompt-box" id="promptSchedaPonte">[R] Agisci come docente di sostegno coordinatore nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
-    Destinatari: docenti del Consiglio di Classe ([es. tutte le materie / Matematica e Inglese]).
-[O] Crea una 'Scheda Ponte' di massimo 1 pagina A4, leggibile in 2 minuti.
-    Dividila in 3 box: (1) Punti di forza da attivare, (2) 5 azioni pratiche in spiegazione e verifica, (3) 3 barriere/ostacoli da evitare.
-    Aggiungi una mini-tabella di co-docenza (Momento | Docente disciplinare | Docente di sostegno).
-[V] Elenchi puntati, frasi max 15 parole, forma attiva, grassetto sulle parole chiave e solo pseudonimi.</pre>
-        <button class="copy-btn">Copia Prompt 1</button>
+<p>Prima di stampare o condividere la Scheda-Ponte in <strong>Google Docs</strong> o <strong>Google Slides</strong>, controlla la bozza:</p>
       </div>
       <div class="card soft-card">
-        <h2>⏱️ Il "Test dei 2 minuti" (Peer Review)</h2>
-        <ul>
-          <li>Passa lo schermo a un collega del tuo tavolo prima di salvare.</li>
-          <li><strong>Domanda 1:</strong> un collega di matematica o inglese legge tutto in <strong>2 minuti</strong>?</li>
-          <li><strong>Domanda 2:</strong> le 5 azioni sono realistiche dentro una classe di <strong>22 ragazzi</strong>?</li>
-          <li><strong>Domanda 3:</strong> il testo entra davvero in <strong>1 sola pagina A4</strong> (o 1 slide)?</li>
-        </ul>
+<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli nella bozza di Gemini</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Azioni brevi e identiche per tutti gli adulti, tono accogliente per la famiglia e divisione equa dei compiti.</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Frasi che suonano come ordini dall&#x27;alto ai colleghi o termini clinici poco chiari per i genitori al GLO.</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Promesse organizzative irrealizzabili per una sezione di 24 bambini o qualsiasi riferimento identificativo.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: PROMPT 2 EXTRA A (GLO) -->
   <section class="slide" data-index="5">
     <div class="slide-header">
-      <span class="badge">N2a · Slide 6 di 8</span>
-      <span class="meta">Prompt 2 (Extra A) · Percorso Completo 55 min</span>
+      <span class="badge">N2a · Slide 6 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">Prompt 2 (Extra A): Scaletta operativa per il GLO</h1>
+    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Scheda-Ponte, GLO, Colleghi e Chaining) (1/2)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📋 Prompt 2 — Scaletta GLO in 5 punti</h2>
-        <pre class="prompt-box" id="promptGLO">[R] Agisci come docente di sostegno esperto di modello ICF e conduzione del GLO nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
-    Incontro: [es. GLO intermedio di verifica / GLO finale].
-    Note del periodo: [incolla 3-4 osservazioni anonime su progressi e difficoltà].
-[O] Prepara una scaletta di 5 punti per il GLO: (1) Traguardi raggiunti e punti di forza, (2) 2 nodi aperti, (3) Facilitatori proposti in classe, (4) Alleanza pratica con la famiglia, (5) Prossimo passo condiviso.
-[V] Tono costruttivo e rispettoso, frasi brevi in forma attiva, zero giudizi personali, massimo 1 pagina A4.</pre>
-        <button class="copy-btn">Copia Prompt 2</button>
-      </div>
-      <div class="card accent-card">
-        <h2>🧭 Perché la scaletta migliora il GLO</h2>
-        <ul>
-          <li>Sostituisce elenchi di lamentele con <strong>fatti osservabili</strong> e risorse ICF.</li>
-          <li>Dà a famiglia, specialisti e docenti una traccia chiara di <strong>15–20 minuti</strong>.</li>
-          <li>Condividi la scaletta con i colleghi prima della riunione per allineare le proposte.</li>
-          <li>Salvala in fondo allo stesso Google Doc <code>02a_Scheda_Ponte_CdC</code>.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 7: PROMPT 3 EXTRA B (MESSAGGIO COLLEGHI) -->
-  <section class="slide" data-index="6">
-    <div class="slide-header">
-      <span class="badge">N2a · Slide 7 di 8</span>
-      <span class="meta">Prompt 3 (Extra B) · Comunicazione collaborativa</span>
-    </div>
-    <h1 class="slide-title">Prompt 3 (Extra B): Messaggio diplomatico ai colleghi</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>📋 Prompt 3 — Richiesta verifica 5 giorni prima</h2>
-        <pre class="prompt-box" id="promptEmailCdC">[R] Agisci come docente di sostegno esperto di comunicazione collaborativa nel Consiglio di Classe.
-[C] Materiali anonimi: [incolla Scheda Caso-Studio + Obiettivi N2].
-    Situazione: chiedo al collega di [materia] la bozza della prossima verifica con 5 giorni di anticipo per adattarla insieme.
-[O] Scrivi un messaggio breve (max 10 righe) cordiale, paritario e operativo.
-    Offri subito un aiuto pratico per alleggerire il lavoro del collega e proponi una scadenza semplice.
-[V] Tono empatico e professionale, frasi brevi, forma attiva, zero toni accusatori. Usa una sigla al posto del nome.</pre>
-        <button class="copy-btn">Copia Prompt 3</button>
+<h2>Prompt 1 (Core Multi-Ordine) — Scheda-Ponte di 1 Pagina + Tabella Co-docenza</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come docente coordinatore dell&#x27;inclusione nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Materiali anonimi di partenza: [incolla Scheda Caso-Studio N1 + Obiettivi N2].
+    Destinatari: [team di sezione Infanzia ed educatore / team docenti Primaria / Consiglio di Classe Secondaria].
+[O] Crea una &quot;Scheda-Ponte&quot; di 1 sola pagina A4, leggibile in 2 minuti.
+    Dividila in 3 box: (1) Punti di forza e interessi-leva, (2) 5 accordi pratici e visivi coerenti per tutti gli adulti, (3) 3 barriere ambientali da evitare.
+    Chiudi con una tabella &quot;Chi fa cosa&quot; a 3 colonne (Momento | Docente curricolare/di sezione | Sostegno/Educatore).
+[V] Frasi brevi di massimo 15 parole, forma attiva, parole chiave in grassetto, tono paritario e solo pseudonimi.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
       <div class="card soft-card">
-        <h2>💬 4 regole per evitare attriti nel CdC</h2>
-        <ul>
-          <li><strong>1. Tono paritario:</strong> evita ordini o richiami alla norma; punta all'obiettivo comune.</li>
-          <li><strong>2. Offri sollievo pratico:</strong> proponi di preparare tu la versione semplificata o la mappa.</li>
-          <li><strong>3. Tempistica chiara:</strong> 5 giorni prima permettono un adattamento sereno e curato.</li>
-          <li><strong>4. Privacy sempre attiva:</strong> incolla il nome reale solo quando invii dal canale ufficiale.</li>
-        </ul>
+<h2>Prompt 2 — Sintesi Operativa e Accogliente del GLO per la Famiglia</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come docente esperto di conduzione del GLO e dialogo scuola-famiglia nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Obiettivi e osservazioni anonime del periodo: [incolla 3-4 progressi e i nuovi obiettivi N2 senza nomi reali].
+    Tipo di incontro: [GLO iniziale / GLO intermedio di verifica / GLO finale].
+[O] Prepara una sintesi di 1 pagina in 5 punti chiari comprensibile anche per genitori non addetti ai lavori:
+    (1) Conquiste e punti di forza osservati, (2) 2 prossimi micro-obiettivi, (3) Facilitatori usati dal team a scuola, (4) 1-2 piccole abitudini condivise a casa senza stress, (5) Prossimo passo insieme.
+[V] Linguaggio caldo, concreto ed Easy-to-Read, zero sigle burocratiche oscure, forma attiva e zero giudizi sulla persona.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: LAB DOPPIO RITMO + RACCORDO + CHECKLIST -->
-  <section class="slide" data-index="7">
+  <section class="slide" data-index="6">
     <div class="slide-header">
-      <span class="badge">N2a · Operativo & Chiusura</span>
-      <span class="meta">Laboratorio a doppio ritmo · Raccordo Incontro 2</span>
+      <span class="badge">N2a · Slide 7 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
     </div>
-    <h1 class="slide-title">Scegli il ritmo del tavolo e controlla la Checklist</h1>
+    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Scheda-Ponte, GLO, Colleghi e Chaining) (2/2)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>⏱️ Laboratorio a doppio ritmo</h2>
-        <ul>
-          <li><strong>Percorso Sprint (15–20 min · fine N2):</strong> usa il <strong>Prompt 1</strong> per creare e salvare <code>02a_Scheda_Ponte_CdC</code> (Docs A4 o 1 slide Slides).</li>
-          <li><strong>Percorso Completo (55 min):</strong> crea la Scheda Ponte, aggiungi <strong>Scaletta GLO</strong> (Prompt 2) e/o <strong>Messaggio colleghi</strong> (Prompt 3) e fai il <strong>Test dei 2 minuti</strong>.</li>
-        </ul>
-        <h2 style="margin-top:14px;">🧭 Raccordo nel percorso</h2>
-        <ul>
-          <li><a class="inline-link" href="../N2_LIM.html">← Torna a N2 (Obiettivi PEI, ICF e Micro-step)</a></li>
-          <li><a class="inline-link" href="../../05_N3_Materiali_Multimodali/N3_LIM.html">Prosegui verso N3 (Materiali Multimodali Alta Leggibilità) →</a></li>
-        </ul>
+<h2>Prompt 3 — Messaggio Collaborativo al Team di Sezione / Collega di Materia</h2>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come docente di sostegno esperto di comunicazione collaborativa tra colleghi.
+[C] Situazione: voglio proporre a [collega di sezione / collega di Matematica o Storia] di allineare un segnale visivo comune oppure ricevere l&#x27;argomento della prossima attività con 5 giorni di anticipo per preparare i materiali facilitati per tutta la classe.
+[O] Scrivi un messaggio breve (massimo 8 righe) cordiale, concreto e paritario che offra subito un vantaggio pratico per l&#x27;intera sezione o classe.
+[V] Tono empatico e rispettoso, frasi brevi in forma attiva, zero toni prescrittivi e solo una sigla per l&#x27;alunno.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>Prompt 4 — Prompt Chaining (2° messaggio): Formato Flash su 1 Slide Orizzontale</h2>
+<pre class="prompt-box" id="prompt_4">[R] Mantieni il ruolo di coordinatore inclusivo.
+[C] Devo inserire la Scheda-Ponte appena creata dentro 1 sola slide orizzontale di Google Slides a 3 colonne colorate (Verde = Leve, Blu = 5 Accordi del team, Ambra = 3 Ostacoli da evitare).
+[O] Sintetizza ogni punto in massimo 10 parole mantenendo intatti tutti i facilitatori pratici concordati.
+[V] Elenchi puntati secchi, forma attiva e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 8 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
+    </div>
+    <h1 class="slide-title">Laboratorio a Doppio Ritmo (15 min o 55 min) e Test dei 2 Minuti</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Percorso</th><th>Tempo</th><th>Output da salvare in <code>Kit_Inclusione_[Pseudonimo]</code></th></tr></thead><tbody><tr><td><strong>Percorso Sprint</strong> <em>(dopo N2)</em></td><td><strong>15–20 min</strong></td><td>Genera con il <strong>Prompt 1</strong> la <code>02a_Scheda_Ponte_Team</code> in Google Docs (font <strong>Lexend</strong>) o in 1 slide Google Slides.</td></tr><tr><td><strong>Percorso Completo</strong> <em>(tavolo N2a)</em></td><td><strong>55 min</strong></td><td>Produci <code>02a_Scheda_Ponte_Team</code> + la <strong>Sintesi GLO per la famiglia</strong> (<strong>Prompt 2</strong>) + il <strong>Test dei 2 minuti</strong> in coppia.</td></tr></tbody></table>
+      </div>
+      <div class="card soft-card">
+<p><strong>Test dei 2 minuti (Peer Check al tavolo):</strong> scambia lo schermo con il collega vicino e verifica:</p>
+<ol><li>Un insegnante del turno pomeridiano o di un&#x27;altra materia legge tutto in <strong>meno di 2 minuti</strong>?</li><li>I 5 accordi sono sostenibili domani mattina con <strong>22–25 bambini</strong> presenti?</li></ol>
+<ul><li><strong>Prossimo passo (<code>N3</code>):</strong> porta i tuoi accordi visivi e di leggibilità nell&#x27;<strong>Officina Materiali Multimodali (<code>N3</code>)</strong> per produrre storie in 5 scene o testi adattati in Lexend.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="8">
+    <div class="slide-header">
+      <span class="badge">N2a · Slide 9 di 9</span>
+      <span class="meta">N2a — Co-docenza, Team di Sezione / Modulo Primaria e GLO</span>
+    </div>
+    <h1 class="slide-title">Checklist di Verifica Finale del Nodo N2a</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> La <code>02a_Scheda_Ponte_Team</code> entra in <strong>1 sola pagina A4</strong> (o 1 slide) e supera il <strong>Test dei 2 minuti</strong>.</li><li><span class="chk">☐</span> I <strong>5 accordi pratici</strong> garantiscono gli stessi segnali visivi e compensativi tra tutti gli adulti del team.</li><li><span class="chk">☐</span> La <strong>Sintesi GLO</strong> usa parole chiare e valorizzanti, subito comprensibili per la famiglia.</li><li><span class="chk">☐</span> Tutti i prompt e i file su Drive contengono <strong>zero dati identificativi o sanitari</strong> (solo pseudonimi).</li></ul>
       </div>
       <div class="card accent-card">
-        <h2>✅ Checklist finale del nodo N2a</h2>
-        <ul class="chk-list">
-          <li><span class="chk">☐</span> La <code>02a_Scheda_Ponte_CdC</code> sta in <strong>1 sola pagina A4</strong> (o 1 slide) e si legge in 2 minuti.</li>
-          <li><span class="chk">☐</span> Contiene i <strong>3 Box ICF</strong> e la <strong>mini-tabella di co-docenza</strong> realistica per 22 alunni.</li>
-          <li><span class="chk">☐</span> Ho usato <strong>zero dati sensibili</strong> su Gemini e nel file su Drive.</li>
-          <li><span class="chk">☐</span> <em>(Percorso Completo)</em> Ho creato almeno 1 extra (GLO o Messaggio) e superato la peer-review.</li>
-        </ul>
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 8</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">

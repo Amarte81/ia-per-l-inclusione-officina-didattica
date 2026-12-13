@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N2 — Laboratorio PEI, Osservazione ICF e Micro-step (LIM)</title>
+<title>N2 — Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -467,372 +467,274 @@
     .slide { display: block !important; page-break-after: always; }
     .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
       <span class="badge">N2 · SPINA DORSALE · v2</span>
-      <span class="meta">Incontro 2 · 14 Dicembre &nbsp;•&nbsp; ⏱ 1h 30 minuti (20 min Warm-up + 70 min Lab)</span>
+      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 1h 30 minuti (Warm-up: 20 min + Laboratorio: 70 min)</span>
     </div>
-    <h1 class="cover-title">Laboratorio PEI, Osservazione ICF e Micro-step</h1>
+    <h1 class="cover-title">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Trasforma appunti sparsi di classe in obiettivi PEI misurabili, micro-step concreti e rubriche osservative.</p>
-        <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V. e Scheda Caso-Studio ICF)</p>
-        <p class="small-note"><strong>Output oggi:</strong> file <code>02_Obiettivi_PEI_e_Rubrica</code> in Google Docs (utile per PEI e PDP).</p>
+        <p class="big-text">Questo laboratorio trasforma i tuoi appunti liberi di sezione o di classe in <strong>obiettivi PEI e PDP osservabili</strong>, <strong>micro-step operativi</strong> e <strong>rubriche a 4 livelli</strong>. Riduce il tempo speso nella burocrazia e lascia ogni decisione pedagogica al docente (<strong>Human-in-the-loop</strong>).</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Scomporre un traguardo complesso in micro-step osservabili con facilitatori espliciti produce un <strong>Effect Size d = 0,79–0,80</strong> sulla riuscita nel compito.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V. e i 4 Casi-Studio ICF)</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e indice delle slide</h2>
+        <h2>🧰 Strumenti e percorso delle slide</h2>
         <p><strong>Strumenti:</strong> Google Gemini, Google Docs</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: dall'appunto sparso all'ICF</button></li>
-          <li><button class="toc-link" onclick="show(2)">Le 4 dimensioni del PEI e l'ottica ICF</button></li>
-          <li><button class="toc-link" onclick="show(3)">Formula dell'obiettivo chiaro e Verbi osservabili</button></li>
-          <li><button class="toc-link" onclick="show(4)">Esempio di Rubrica Osservativa ICF a 4 livelli</button></li>
-          <li><button class="toc-link" onclick="show(5)">Revisione Human-in-the-loop e Prompt 1 (Warm-up)</button></li>
-          <li><button class="toc-link" onclick="show(6)">Prompt 2 (Master) e Prompt 3 (Rifinitura critica)</button></li>
-          <li><button class="toc-link" onclick="show(7)">Prompt pronti sui casi di N1: Marco e Sofia</button></li>
-          <li><button class="toc-link" onclick="show(8)">Caso C (Youssef) e Laboratorio a 3 livelli (70 min)</button></li>
-          <li><button class="toc-link" onclick="show(9)">Raccordo verso N2a / N3 e Checklist finale</button></li>
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: il Caso di Edo (Infanzia, 5 anni)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Doppio Binario Curricolare, 4 Dimensioni PEI e Verbi Osservabili</button></li>
+          <li><button class="toc-link" onclick="show(3)">Esempio di Rubrica Osservativa ICF a 4 Livelli</button></li>
+          <li><button class="toc-link" onclick="show(4)">Revisione Critica: Human-in-the-loop</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. Pronti (Warm-up, Master, 4 Casi-Guida e Chaining) (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. Pronti (Warm-up, Master, 4 Casi-Guida e Chaining) (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Laboratorio Pratico a 3 Livelli (70 min) e Raccordo</button></li>
+          <li><button class="toc-link" onclick="show(8)">Checklist di Verifica Finale del Nodo N2</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: CONFRONTO PRIMA E DOPO -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N2 · Slide 2 di 10</span>
-      <span class="meta">Warm-up · Dall'appunto grezzo all'obiettivo ICF</span>
+      <span class="badge">N2 · Slide 2 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
     </div>
-    <h1 class="slide-title">Confronto PRIMA e DOPO: dall'appunto sparso all'obiettivo ICF</h1>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: il Caso di Edo (Infanzia, 5 anni)</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>❌ PRIMA — Appunto veloce e obiettivo vago</h2>
-        <div class="quote-box">
-          <strong>Appunto in classe:</strong> "Martedì Studente M. si distrae durante Storia. Chiude il libro sulla Rivoluzione Industriale e guarda fuori."
-        </div>
-        <div class="quote-box">
-          <strong>Obiettivo scritto di fretta:</strong> "Migliora l'attenzione e conosce l'argomento della classe."
-        </div>
-        <ul>
-          <li>Usa <strong>verbi vaghi</strong> (<em>migliora, conosce</em>).</li>
-          <li>Ignora il contesto della lezione e le barriere reali.</li>
-          <li>Impedisce di misurare i progressi nel quadrimestre.</li>
-        </ul>
+      <div class="card">
+<p>Osserva come cambia la progettazione quando traduci un&#x27;osservazione reale della <strong>Scuola dell&#x27;Infanzia</strong> con il modello <strong>ICF</strong> su <strong>Google Gemini</strong>.</p>
       </div>
-      <div class="card ok-card">
-        <h2>✅ DOPO — Lettura ICF, Obiettivo chiaro e Micro-step</h2>
-        <p><strong>Lettura ICF:</strong> Barriera = pagina fitta · Facilitatore = 5 frasi corte + mappa visiva + lavoro a coppie.</p>
-        <div class="quote-box">
-          <strong>Obiettivo chiaro:</strong> "Individua <strong>3 cause</strong> della Rivoluzione Industriale su 4, usando una <strong>mappa visiva</strong> e una <strong>scheda breve</strong>."
-        </div>
-        <ol>
-          <li><strong>Step 1:</strong> sottolinea 4 parole chiave nella scheda.</li>
-          <li><strong>Step 2:</strong> abbina ogni parola all'immagine sulla mappa.</li>
-          <li><strong>Step 3:</strong> espone 3 cause al compagno con frasi brevi.</li>
-        </ol>
+      <div class="card soft-card">
+<h2>PRIMA — Appunto grezzo e obiettivo vago (da evitare)</h2>
+<p><strong>Appunto veloce sul taccuino di sezione:</strong></p>
+<div class="quote-box"><em>&quot;Durante il cambio dal gioco libero al cerchio Edo urla se togliamo le tessere dei numeri.&quot;</em></div>
+<p><strong>Obiettivo PEI scritto di fretta:</strong></p>
+<div class="quote-box"><em>&quot;Migliora l&#x27;autocontrollo nei cambi di attività e socializza positivamente nel cerchio.&quot;</em></div>
+<p><strong>Perché questo obiettivo crea problemi in sezione:</strong></p>
+<ul><li>Usa <strong>verbi astratti</strong> (<em>migliora, socializza</em>) impossibili da misurare in modo oggettivo.</li><li>Ignora l&#x27;<strong>ambiente</strong> (il rumore del salone e l&#x27;interruzione improvvisa del gioco).</li><li>Trascura i <strong>punti di forza</strong> di Edo (la passione per i <strong>numeri</strong> e le <strong>lettere</strong>).</li></ul>
+<h2>DOPO — Lettura ICF, Obiettivo nel Campo di Esperienza e 3 Micro-step</h2>
+<p><strong>Lettura ambientale in ottica ICF:</strong></p>
+<ul><li><strong>Barriera:</strong> interruzione brusca del gioco libero e confusione vocale durante lo spostamento.</li><li><strong>Facilitatore:</strong> preavviso visivo numerico (<code>3-2-1</code>), incarico di <strong>Capotreno dei Numeri</strong> e biglietti con le <strong>lettere iniziali</strong> dei compagni.</li></ul>
+<p>**Obiettivo PEI osservabile (Campo <em>&quot;Il sé e l&#x27;altro&quot;</em> · Dimensione Relazione e Autonomia):**</p>
+<div class="quote-box"><em>&quot;Con <strong>preavviso visivo di 3 minuti</strong> e incarico di <strong>&#x27;Capotreno dei Numeri&#x27;</strong>, Edo riordina le tessere e raggiunge il cerchio chiamando per <strong>lettera iniziale 2 compagni</strong>, in <strong>4 mattine su 5</strong>.&quot;</em></div>
+<p><strong>Scomposizione in 3 Micro-step operativi:</strong></p>
+<ol><li><strong>Step 1:</strong> al cartellino visivo <code>-3 minuti</code>, Edo ripone le tessere <code>1–10</code> nella scatola-vagone.</li><li><strong>Step 2:</strong> pesca <strong>2 biglietti</strong> con le lettere iniziali di due compagni e li invita sul tappeto.</li><li><strong>Step 3:</strong> siede sul <strong>bollino numero 1</strong> del cerchio per i primi 5 minuti di canto o racconto.</li></ol>
+<p>Ogni micro-step trasforma una transizione faticosa in una <strong>piccola vittoria quotidiana</strong> condivisa con i pari.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: 4 DIMENSIONI PEI E OTTICA ICF -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N2 · Slide 3 di 10</span>
-      <span class="meta">Struttura PEI e Ambiente di apprendimento</span>
+      <span class="badge">N2 · Slide 3 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
     </div>
-    <h1 class="slide-title">Le 4 dimensioni del PEI e l'ottica ICF</h1>
+    <h1 class="slide-title">Doppio Binario Curricolare, 4 Dimensioni PEI e Verbi Osservabili</h1>
     <div class="two-col">
       <div class="card">
-        <h2>Le 4 dimensioni del modello PEI</h2>
-        <ul>
-          <li><strong>1. Relazione e socializzazione:</strong> rapporto con pari, lavoro a coppie e scambio con gli adulti.</li>
-          <li><strong>2. Comunicazione e linguaggio:</strong> comprensione delle consegne ed espressione orale o scritta.</li>
-          <li><strong>3. Autonomia e orientamento:</strong> gestione di diario, materiali, tempo e spazi scolastici.</li>
-          <li><strong>4. Cognitiva e dell'apprendimento:</strong> attenzione, memoria di lavoro e strategie di studio.</li>
-        </ul>
-        <p class="small-note"><strong>Nota:</strong> questa logica aiuta il PEI, ma calibra bene anche gli obiettivi di un <strong>PDP</strong>.</p>
+<h2>3.1 I due binari progettuali: 5 Campi di Esperienza e Discipline</h2>
+<p>Google Gemini adatta gli obiettivi all&#x27;età reale dei bambini grazie a due binari paralleli:</p>
+<p><strong>Binario 1 — Scuola dell&#x27;Infanzia (i 5 Campi di Esperienza):</strong></p>
+<ol><li><strong>Il sé e l&#x27;altro:</strong> emozioni, regole condivise, attesa del turno e gioco cooperativo con i compagni.</li><li><strong>Il corpo e il movimento:</strong> orientamento nello spazio, motricità fine e autoregolazione sensoriale.</li><li><strong>Immagini, suoni, colori:</strong> linguaggi visivi, disegno, segnali sonori e ritmo delle routine.</li><li><strong>I discorsi e le parole:</strong> ascolto attivo, simboli <strong>CAA</strong>, lessico quotidiano, rime e prime storie.</li><li><strong>La conoscenza del mondo:</strong> sequenze numeriche, ordine temporale <em>Prima → Dopo</em>, forme ed esplorazione.</li></ol>
+<p><strong>Binario 2 — Scuola Primaria e Secondaria di I grado (Discipline e UDA):</strong></p>
+<ul><li>Collega il nucleo fondante dell&#x27;<strong>UDA di classe</strong> (<em>Italiano, Matematica, Scienze, Storia</em>) ai facilitatori del <strong>PEI</strong> o alle misure compensative del <strong>PDP</strong>.</li><li>Mantiene alta la sfida cognitiva e rimuove le barriere di lettura, calcolo meccanico o ansia da tempo.</li></ul>
       </div>
       <div class="card soft-card">
-        <h2>Barriere e Facilitatori reali</h2>
-        <ul>
-          <li>In ottica <strong>ICF</strong> la difficoltà nasce spesso da un ambiente pieno di ostacoli.</li>
-          <li><strong>Barriere frequenti:</strong> testo fitto, consegna doppia, rumore continuo, tempo breve.</li>
-          <li><strong>Facilitatori efficaci:</strong> tempo disteso, mappa visiva, sintesi vocale, lavoro a coppie.</li>
-          <li>Chiedi a Gemini solo <strong>facilitatori presenti davvero</strong> nella tua aula.</li>
-        </ul>
+<h2>3.2 Incrocio con le 4 Dimensioni del PEI nazionale</h2>
+<p>Ogni osservazione sui Campi di Esperienza o sulle Discipline confluisce nelle <strong>4 dimensioni del PEI</strong>:</p>
+<ol><li><strong>Relazione, interazione e socializzazione:</strong> scambio con pari e adulti, partecipazione alle routine e lavoro in coppia.</li><li><strong>Comunicazione e linguaggio:</strong> comprensione delle consegne ed espressione verbale, gestuale, grafica o con <strong>CAA</strong>.</li><li><strong>Autonomia e orientamento:</strong> cura dei materiali, gestione delle transizioni, del tempo e degli spazi scolastici.</li><li><strong>Cognitiva, neuropsicologica e dell&#x27;apprendimento:</strong> attenzione, memoria di lavoro, prerequisiti e strategie operative.</li></ol>
+<h2>3.3 La formula dell&#x27;obiettivo chiaro a 3 ingredienti</h2>
+<p>Costruisci sempre ogni obiettivo unendo <strong>tre elementi verificabili</strong>:</p>
+<ol><li><strong>Verbo d&#x27;azione osservabile</strong> (<em>riordina, abbina, seleziona, risolve, espone</em>).</li><li><strong>Condizione o Facilitatore reale</strong> (<em>con countdown visivo, con modello a barre, con mappa</em>).</li><li><strong>Criterio di successo</strong> (<em>in 4 mattine su 5, almeno 3 problemi su 4, per 10 minuti</em>).</li></ol>
+<table class="clean-table"><thead><tr><th>❌ Verbi vaghi da evitare</th><th>✅ Verbi osservabili da usare</th></tr></thead><tbody><tr><td>Capire, comprendere a fondo</td><td><strong>Indica</strong>, <strong>seleziona</strong>, <strong>abbina</strong>, <strong>sottolinea</strong></td></tr><tr><td>Conoscere, sapere l&#x27;argomento</td><td><strong>Elenca</strong>, <strong>ordina</strong> le 4 scene, <strong>completa</strong> lo schema</td></tr><tr><td>Autocontrollarsi, socializzare</td><td><strong>Ripone</strong> il gioco al segnale, <strong>invita</strong> 2 compagni per turno</td></tr><tr><td>Migliorare l&#x27;attenzione</td><td><strong>Mantiene</strong> l&#x27;attività per <strong>8 minuti</strong> con timer visivo</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: FORMULA OBIETTIVO E VERBI OSSERVABILI -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N2 · Slide 4 di 10</span>
-      <span class="meta">Progettazione di obiettivi misurabili</span>
+      <span class="badge">N2 · Slide 4 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
     </div>
-    <h1 class="slide-title">Formula dell'obiettivo chiaro e Verbi osservabili</h1>
+    <h1 class="slide-title">Esempio di Rubrica Osservativa ICF a 4 Livelli</h1>
     <div class="two-col">
       <div class="card">
-        <h2>La formula a 3 ingredienti</h2>
-        <ul>
-          <li><strong>1. Verbo d'azione osservabile:</strong> mostra un comportamento visibile in classe.</li>
-          <li><strong>2. Condizione o Facilitatore:</strong> indica lo strumento di supporto usato dallo studente.</li>
-          <li><strong>3. Criterio di successo:</strong> definisce quando raggiunge l'obiettivo (quanti elementi o minuti).</li>
-        </ul>
-        <div class="quote-box">
-          <strong>Esempio:</strong> "<em>Completa</em> (verbo) la linea del tempo con <em>carte visive</em> (facilitatore) collocando <em>4 eventi su 5</em> (criterio)."
-        </div>
+<p>La rubrica osserva <strong>autonomia</strong> e <strong>uso dei facilitatori</strong> nei 4 livelli ufficiali (<strong>Iniziale, Base, Intermedio, Avanzato</strong>). Descrive azioni concrete ed evita qualsiasi giudizio sulla persona.</p>
       </div>
       <div class="card soft-card">
-        <h2>❌ Verbi vaghi vs ✅ Verbi osservabili</h2>
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>❌ Evita (astratti)</th>
-              <th>✅ Usa (osservabili)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Capire, comprendere</td>
-              <td><strong>Individua, seleziona, sottolinea</strong></td>
-            </tr>
-            <tr>
-              <td>Conoscere, sapere</td>
-              <td><strong>Elenca, abbina, completa</strong></td>
-            </tr>
-            <tr>
-              <td>Interessarsi, impegnarsi</td>
-              <td><strong>Partecipa</strong> al turno, <strong>esegue</strong> 3 passi</td>
-            </tr>
-            <tr>
-              <td>Migliorare l'attenzione</td>
-              <td><strong>Mantiene</strong> il compito 10 min con timer</td>
-            </tr>
-          </tbody>
-        </table>
+<p>**Obiettivo osservato (Edo, 5 anni — Campo <em>&quot;Il sé e l&#x27;altro&quot;</em>):** transizione dal gioco libero al cerchio con il ruolo di <em>Capotreno dei Numeri</em>.</p>
+<table class="clean-table"><thead><tr><th>Livello</th><th>Descrittore osservabile (Autonomia + Facilitatore)</th></tr></thead><tbody><tr><td><strong>Iniziale</strong></td><td>Riordina le tessere e raggiunge il tappeto con <strong>affiancamento fisico vicino</strong> dell&#x27;adulto e countdown <code>3-2-1</code>.</td></tr><tr><td><strong>Base</strong></td><td>Esegue il cambio con il <strong>cartellino visivo <code>-3 minuti</code></strong> e un richiamo verbale calmo del docente per chiamare i compagni.</td></tr><tr><td><strong>Intermedio</strong></td><td>Usa in <strong>autonomia</strong> il countdown visivo e i <strong>2 biglietti-lettera</strong> per invitare i compagni al cerchio in 4 mattine su 5.</td></tr><tr><td><strong>Avanzato</strong></td><td>Gestisce il cambio da solo, sceglie compagni diversi e accetta piccole variazioni nella routine del mattino.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: RUBRICA OSSERVATIVA ICF A 4 LIVELLI -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N2 · Slide 5 di 10</span>
-      <span class="meta">Valutazione e osservazione in classe</span>
+      <span class="badge">N2 · Slide 5 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
     </div>
-    <h1 class="slide-title">Esempio di Rubrica Osservativa ICF a 4 livelli</h1>
+    <h1 class="slide-title">Revisione Critica: Human-in-the-loop</h1>
     <div class="two-col">
       <div class="card">
-        <h2>Tabella modello sulla UDA di Storia</h2>
-        <table class="clean-table">
-          <thead>
-            <tr>
-              <th>Livello</th>
-              <th>Descrittore osservabile</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><span class="pill pill-init">Iniziale</span></td>
-              <td>Riconosce 1–2 concetti chiave solo con <strong>guida costante</strong> dell'adulto.</td>
-            </tr>
-            <tr>
-              <td><span class="pill pill-base">Base</span></td>
-              <td>Individua 3 concetti con <strong>mappa visiva</strong> e aiuto di un compagno.</td>
-            </tr>
-            <tr>
-              <td><span class="pill pill-inter">Intermedio</span></td>
-              <td>Completa la mappa e spiega 3 concetti usando i <strong>facilitatori da solo</strong>.</td>
-            </tr>
-            <tr>
-              <td><span class="pill pill-adv">Avanzato</span></td>
-              <td>Collega concetti ad <strong>esempi concreti</strong> in piena autonomia.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="card accent-card">
-        <h2>🧭 Come leggere i 4 livelli</h2>
-        <ul>
-          <li>Riprendono i 4 livelli scolastici ufficiali: <strong>Iniziale, Base, Intermedio, Avanzato</strong>.</li>
-          <li><strong>Regola d'oro:</strong> la rubrica misura il grado di <strong>autonomia</strong> e l'uso dei <strong>facilitatori</strong>.</li>
-          <li>Evita giudizi sulla persona (<em>scarso, pigro, bravo</em>) e descrivi azioni visibili.</li>
-          <li>Usa gli stessi descrittori in classe con i docenti disciplinari e nel GLO.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 6: HUMAN-IN-THE-LOOP + PROMPT 1 WARM-UP -->
-  <section class="slide" data-index="5">
-    <div class="slide-header">
-      <span class="badge">N2 · Slide 6 di 10</span>
-      <span class="meta">Fase 1 Warm-up (20 min) e Controllo pedagogico</span>
-    </div>
-    <h1 class="slide-title">Human-in-the-loop e Prompt 1 (Warm-up)</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>🔍 Controlla la bozza di Gemini</h2>
-        <ul>
-          <li><strong>✅ Tenere:</strong> ordine nelle 4 dimensioni, micro-step sequenziali e agganci agli interessi.</li>
-          <li><strong>✏️ Riscrivere:</strong> verbi vaghi (<em>capisce, sa</em>), frasi lunghe o obiettivi fuori portata nel quadrimestre.</li>
-          <li><strong>🗑️ Scartare:</strong> facilitatori assenti a scuola (es. tablet mancanti) o dettagli inventati.</li>
-        </ul>
-        <p class="small-note">L'IA propone in 10 secondi, ma il <strong>docente</strong> decide cosa entra nel PEI.</p>
-      </div>
-      <div class="card info-card">
-        <h2>📋 Prompt 1 (Warm-up) — Appunti → ICF</h2>
-        <pre class="prompt-box" id="promptWarmup">[R] Agisci come docente di sostegno esperto di modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Appunti sparsi e anonimi della settimana: [incolla 4-5 osservazioni brevi senza nomi reali].
-[O] Ordina questi appunti nelle 4 dimensioni del PEI (Relazione, Comunicazione, Autonomia, Cognitiva).
-    Per ogni dimensione scrivi: 1 punto di forza, 1 barriera ambientale e 1 facilitatore realistico.
-[V] Usa elenchi puntati, frasi brevi di massimo 15 parole, forma attiva e zero dati sensibili.</pre>
-        <button class="copy-btn">Copia Prompt 1</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 7: PROMPT 2 MASTER + PROMPT 3 CHAINING -->
-  <section class="slide" data-index="6">
-    <div class="slide-header">
-      <span class="badge">N2 · Slide 7 di 10</span>
-      <span class="meta">Prompt R.C.O.V. principali del laboratorio</span>
-    </div>
-    <h1 class="slide-title">Prompt 2 (Master) e Prompt 3 (Rifinitura critica)</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>📋 Prompt 2 (Master) — PEI + Micro-step + Rubrica</h2>
-        <pre class="prompt-box" id="promptMaster">[R] Agisci come docente esperto di didattica inclusiva e modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Profilo anonimo: [incolla la tua Scheda Caso-Studio ICF].
-    UDA della classe: [es. Storia — La Rivoluzione Industriale].
-[O] Proponi: (1) 3 obiettivi PEI osservabili (Verbo + Facilitatore + Criterio);
-    (2) 3 micro-step operativi per obiettivo;
-    (3) 1 rubrica osservativa a 4 livelli (Iniziale, Base, Intermedio, Avanzato).
-[V] Frasi brevi, forma attiva, parole chiave in grassetto e facilitatori reali in aula.</pre>
-        <button class="copy-btn">Copia Prompt 2</button>
-      </div>
-      <div class="card warn-card">
-        <h2>🔁 Prompt 3 (2° messaggio) — Rifinitura critica</h2>
-        <p>Invia questo secondo messaggio dopo la prima risposta per correggere la bozza:</p>
-        <pre class="prompt-box" id="promptChain">[R] Mantieni il ruolo di docente esperto di modello ICF.
-[C] Ho rivisto la bozza. Correggi questi punti: [es. cambia il verbo "comprende" in azione visibile, semplifica l'obiettivo 2 e usa solo schede su carta].
-[O] Riscrivi solo le parti corrette mantenendo obiettivi misurabili, 3 micro-step e rubrica coerente.
-[V] Frasi di massimo 15 parole, forma attiva, parole chiave in grassetto.</pre>
-        <button class="copy-btn">Copia Prompt 3</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 8: ESEMPI PRONTI MARCO E SOFIA -->
-  <section class="slide" data-index="7">
-    <div class="slide-header">
-      <span class="badge">N2 · Slide 8 di 10</span>
-      <span class="meta">Casi-Guida di N1 (1/2) · Livello Base</span>
-    </div>
-    <h1 class="slide-title">Prompt R.C.O.V. pronti: Caso A (Marco) e Caso B (Sofia)</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>⚽ Caso A — "Marco" (2ª media · Scienze / Storia)</h2>
-        <pre class="prompt-box" id="promptMarcoN2">[R] Agisci come docente di sostegno esperto di modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Profilo anonimo: Studente M. (2ª media). Forza: socievolezza, memoria uditiva, calcio. Barriere: testi lunghi, memoria di lavoro fragile. Facilitatori: frasi corte, mappe visive, audio, lavoro a coppie.
-    UDA: [es. Scienze — La fotosintesi / Storia — Rivoluzione Industriale].
-[O] Proponi 3 obiettivi PEI misurabili, 3 micro-step per obiettivo e una rubrica a 4 livelli (Iniziale, Base, Intermedio, Avanzato).
-[V] Frasi brevi, forma attiva, verbi osservabili e un esempio legato al calcio.</pre>
-        <button class="copy-btn">Copia Prompt Marco</button>
+<p>Gemini genera una bozza ordinata in pochi secondi. Il <strong>docente</strong> verifica e adatta ogni riga prima di portarla in <strong>Google Docs</strong> o nel GLO:</p>
       </div>
       <div class="card soft-card">
-        <h2>🎨 Caso B — "Sofia" (1ª media · Storia)</h2>
-        <pre class="prompt-box" id="promptSofiaN2">[R] Agisci come docente di sostegno esperto in spettro autistico (liv. 1) e modello ICF.
-[C] Profilo anonimo: Studente S. (1ª media). Forza: memoria visiva, precisione, disegno, tabelle. Barriere: ansia davanti a compiti aperti. Facilitatori: passi numerati, tabelle ordinate, tono calmo.
-    UDA: Storia — Le civiltà dei fiumi: i Sumeri.
-[O] Proponi 3 obiettivi PEI equipollenti, 3 micro-step numerati ciascuno e una rubrica a 4 livelli centrata sull'autonomia.
-[V] Linguaggio letterale, zero metafore ambigue, frasi brevi in forma attiva.</pre>
-        <button class="copy-btn">Copia Prompt Sofia</button>
+<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli nella bozza di Gemini</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Collegamento preciso alle 4 dimensioni PEI, ai Campi di Esperienza/UDA e agli interessi reali dell&#x27;alunno.</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Verbi generici (<em>capisce, interiorizza</em>), frasi oltre 15 parole o criteri troppo ambiziosi per il quadrimestre.</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Strumenti assenti nella tua scuola, richieste astratte inadatte all&#x27;età (es. scrittura a 4 anni) o dettagli inventati.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: CASO C YOUSSEF + LAB 3 LIVELLI -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N2 · Slide 6 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Warm-up, Master, 4 Casi-Guida e Chaining) (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt 1 — Warm-up (20 min): dagli appunti liberi alle 4 dimensioni PEI/ICF</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come docente esperto di didattica inclusiva e modello ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Appunti sparsi e anonimi della settimana: [incolla 4-5 osservazioni brevi di sezione o classe senza nomi reali].
+[O] Ordina gli appunti nelle 4 dimensioni del PEI (Relazione, Comunicazione, Autonomia, Cognitiva) e indica il Campo di Esperienza o la Disciplina coinvolta.
+    Per ogni dimensione scrivi: 1 punto di forza, 1 barriera ambientale e 1 facilitatore realistico.
+[V] Usa elenchi puntati, frasi brevi di massimo 15 parole, forma attiva, parole chiave in grassetto e zero dati sensibili.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>Prompt 2 — Master Multi-Ordine: 3 Obiettivi PEI/PDP + Micro-step + Rubrica</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come docente di sostegno esperto di progettazione ICF nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Profilo anonimo: [incolla la tua Scheda Caso-Studio ICF].
+    Attività di sezione o UDA di classe: [es. Campo &quot;Il sé e l&#x27;altro&quot;: il cerchio del mattino / Scienze 4ª Primaria: I fossili].
+[O] Proponi:
+    (1) 3 obiettivi osservabili (Verbo d&#x27;azione + Facilitatore reale + Criterio di successo);
+    (2) 3 micro-step operativi in sezione o classe per ciascun obiettivo;
+    (3) 1 rubrica osservativa a 4 livelli (Iniziale, Base, Intermedio, Avanzato) basata su autonomia e uso dei facilitatori.
+[V] Frasi brevi (10-15 parole), forma attiva, zero doppie negazioni, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N2 · Slide 7 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Warm-up, Master, 4 Casi-Guida e Chaining) (2/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>I 4 Prompt R.C.O.V. Pronti sui Casi-Guida &quot;Filo Rosso&quot;</h2>
+<h3>Caso 1 — &quot;Edo&quot; (Infanzia, 5 anni · Campi <em>Il sé e l&#x27;altro</em> &amp; <em>La conoscenza del mondo</em>)</h3>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come insegnante di Scuola dell&#x27;Infanzia esperto in spettro autistico (liv. 1) e modello ICF.
+[C] Bambino anonimo &quot;Edo&quot; (5 anni). Punti di forza: memoria visiva, passione per numeri, calendari e lettere.
+    Barriere: cambi improvvisi dal gioco libero al cerchio e rumore in salone. Facilitatori: countdown numerico 3-2-1, ruolo strutturato, Angolo della Calma.
+    Campi di esperienza: &quot;Il sé e l&#x27;altro&quot; e &quot;La conoscenza del mondo&quot;.
+[O] Scrivi 3 obiettivi PEI osservabili (con il ruolo di &quot;Capotreno dei Numeri&quot; e le lettere dei compagni), 3 micro-step ciascuno e 1 rubrica a 4 livelli.
+[V] Linguaggio concreto per bambini di 5 anni, frasi brevi in forma attiva, zero termini medici.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<h3>Caso 2 — &quot;Samira&quot; (Ponte 5–7 anni, Infanzia / 1ª Primaria · <em>I discorsi e le parole</em> / Italiano)</h3>
+<pre class="prompt-box" id="prompt_4">[R] Agisci come docente esperto di italiano L2 emergente, CAA e prerequisiti metafonologici (5-7 anni).
+[C] Bambina anonima &quot;Samira&quot; (6 anni). Punti di forza: espressività motoria, curiosità per gli animali.
+    Barriere: lessico italiano L2 ridotto, fatica su sillabe e suoni iniziali, spiegazioni solo orali veloci.
+    Facilitatori: pittogrammi CAA ARASAAC, lettura dialogica illustrata, flashcard di sillabe e giochi motori a tappe.
+[O] Proponi 3 obiettivi PEI/PDP osservabili su ascolto di storie e giochi sillabici, 3 micro-step operativi ciascuno e 1 rubrica a 4 livelli.
+[V] Frasi brevi di massimo 14 parole, forma attiva, parole chiave in grassetto, attività ludiche senza schermo.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<h3>Caso 3 — &quot;Giulia&quot; (Primaria, 4ª classe, 9 anni · Scienze e Matematica CPA per PDP)</h3>
+<pre class="prompt-box" id="prompt_5">[R] Agisci come docente di Scuola Primaria esperto in DSA misto (dislessia e discalculia) e didattica inclusiva.
+[C] Alunna anonima &quot;Giulia&quot; (4ª Primaria). Punti di forza: ragionamento visivo-spaziale, passione per dinosauri e giochi da tavolo.
+    Barriere: pagine fitte del sussidiario, problemi matematici verbosi, calcolo a tempo e ansia da voto.
+    Facilitatori: testi in font Lexend su 2 livelli, problemi CPA con modello a barre, tavola pitagorica, tempi distesi.
+[O] Scrivi 3 obiettivi PDP/inclusivi osservabili per l&#x27;UDA &quot;I fossili e le misure nel museo dei dinosauri&quot;, 3 micro-step ciascuno e 1 rubrica a 4 livelli.
+[V] Verbi osservabili, forma attiva, frasi brevi e collegamento diretto agli strumenti compensativi reali.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<h3>Caso 4 — &quot;Youssef / Sofia&quot; (Secondaria I grado, 2ª–3ª media · Storia UDL ed Esame)</h3>
+<pre class="prompt-box" id="prompt_6">[R] Agisci come docente di sostegno della Scuola Secondaria di I grado esperto in UDL e modello ICF.
+[C] Scegli il profilo: &quot;Youssef&quot; (3ª media, italiano L2 A2, prepara il colloquio d&#x27;Esame con Scaletta Semi-Muta) oppure &quot;Sofia&quot; (2ª media, spettro autistico liv. 1, lavora bene con passi numerati e tabelle chiare).
+    UDA della classe: Storia — [es. I Comuni medievali / Il Novecento per l&#x27;Esame di Stato].
+[O] Proponi 3 obiettivi PEI/PDP equipollenti e osservabili, 3 micro-step numerati per obiettivo e 1 rubrica osservativa a 4 livelli centrata sull&#x27;autonomia.
+[V] Linguaggio letterale e diretto, frasi brevi in forma attiva, zero doppie negazioni, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>Prompt 3 — Prompt Chaining (2° messaggio): Rifinitura Human-in-the-loop</h2>
+<pre class="prompt-box" id="prompt_7">[R] Mantieni il ruolo di docente esperto di progettazione inclusiva ICF.
+[C] Ho controllato la bozza per la mia sezione o classe reale. Applica queste correzioni: [es. sostituisci il verbo &quot;comprende&quot; con un&#x27;azione visibile, riduci il criterio a 3 volte su 5 e usa solo materiali cartacei plastificati].
+[O] Riscrivi gli obiettivi, i 3 micro-step e la rubrica a 4 livelli mantenendo piena coerenza interna.
+[V] Frasi corte di massimo 15 parole, forma attiva e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N2 · Slide 8 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
+    </div>
+    <h1 class="slide-title">Laboratorio Pratico a 3 Livelli (70 min) e Raccordo</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Salva il documento finale in <strong>Google Docs</strong> come <code>02_Obiettivi_PEI_e_Rubrica</code> nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code>:</p>
+      </div>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Livello</th><th>Percorso operativo nei 70 minuti</th></tr></thead><tbody><tr><td><strong>Livello Base</strong></td><td>Scegli uno dei 4 Casi-Guida (<strong>Edo, Samira, Giulia o Youssef/Sofia</strong>), lancia il prompt pronto in Gemini, controlla i verbi ed esporta in Google Docs con font <strong>Lexend</strong>.</td></tr><tr><td><strong>Livello Intermedio</strong></td><td>Usa la tua <code>01_Scheda_Caso_Studio_ICF</code> anonima su un Campo di Esperienza o UDA reale, lancia il <strong>Prompt 2</strong> e applica la griglia <strong>Tenere / Riscrivere / Scartare</strong>.</td></tr><tr><td><strong>Livello Avanzato</strong></td><td>Parti da 4–5 appunti reali della settimana (<strong>Prompt 1</strong>), genera piano e rubrica (<strong>Prompt 2</strong>) e rifinisci tutto col <strong>Prompt 3</strong> di <em>Prompt Chaining</em>.</td></tr></tbody></table>
+<ul><li><strong>Se termini in anticipo (Foglia ai tavoli → <code>N2a</code>):</strong> apri <strong>N2a — Co-docenza, Team di Sezione / Modulo e GLO</strong> per ricavare in 15 minuti la <strong>Scheda-Ponte di 1 pagina</strong> per i colleghi.</li><li><strong>Prossimo nodo della Spina Dorsale (<code>N3</code>):</strong> userai questi obiettivi nell&#x27;<strong>Officina Materiali Multimodali</strong> per creare storie visive (Infanzia) o testi in Lexend e mappe (Primaria/Secondaria).</li></ul>
+      </div>
+    </div>
+  </section>
+
   <section class="slide" data-index="8">
     <div class="slide-header">
-      <span class="badge">N2 · Slide 9 di 10</span>
-      <span class="meta">Casi-Guida di N1 (2/2) · Officina pratica 70 min</span>
+      <span class="badge">N2 · Slide 9 di 9</span>
+      <span class="meta">Laboratorio PEI / PDP su Base ICF, 5 Campi di Esperienza e Micro-step</span>
     </div>
-    <h1 class="slide-title">Caso C (Youssef) e Laboratorio a 3 livelli (70 min)</h1>
+    <h1 class="slide-title">Checklist di Verifica Finale del Nodo N2</h1>
     <div class="two-col">
       <div class="card">
-        <h2>🧭 Caso C — "Youssef" (3ª media · Esame di Stato)</h2>
-        <pre class="prompt-box" id="promptYoussefN2">[R] Agisci come docente di sostegno esperto di italiano L2 (A2) e ADHD alle medie.
-[C] Profilo anonimo: Studente Y. (3ª media). Forza: intuito logico, abilità digitale. Barriere: lessico L2 (A2), calo di attenzione su pagine dense. Facilitatori: parole-gancio, elenchi brevi, glossario visivo.
-    UDA: Storia — La Seconda Guerra Mondiale (colloquio Esame).
-[O] Proponi 3 obiettivi PEI/PDP per l'orale, 3 micro-step pratici ciascuno e rubrica a 4 livelli.
-[V] Italiano chiaro livello A2, verbi osservabili, frasi brevi in forma attiva.</pre>
-        <button class="copy-btn">Copia Prompt Youssef</button>
+<ul class="chk-list"><li><span class="chk">☐</span> Ho collegato le osservazioni alle <strong>4 dimensioni PEI / ICF</strong> e al <strong>Campo di Esperienza</strong> o alla <strong>Disciplina</strong>.</li><li><span class="chk">☐</span> Ogni obiettivo unisce <strong>verbo osservabile</strong>, <strong>facilitatore reale</strong> e <strong>criterio di successo</strong>.</li><li><span class="chk">☐</span> I <strong>3 micro-step</strong> valorizzano un interesse concreto del bambino o ragazzo.</li><li><span class="chk">☐</span> La <strong>rubrica a 4 livelli</strong> osserva l&#x27;autonomia e l&#x27;uso dei supporti senza giudicare la persona.</li><li><span class="chk">☐</span> Ho revisionato la bozza (<strong>Human-in-the-loop</strong>) e salvato <code>02_Obiettivi_PEI_e_Rubrica</code> con <strong>zero dati sensibili</strong>.</li></ul>
       </div>
       <div class="card accent-card">
-        <h2>🪜 Officina pratica in aula (70 min)</h2>
-        <ul>
-          <li><strong>Base:</strong> scegli Marco, Sofia o Youssef, genera gli obiettivi e salva <code>02_Obiettivi_PEI_e_Rubrica</code> in Google Docs.</li>
-          <li><strong>Intermedio:</strong> usa la tua <code>01_Scheda_Caso_Studio_ICF</code> su una UDA reale e applica la griglia <strong>Tenere / Riscrivere / Scartare</strong>.</li>
-          <li><strong>Avanzato:</strong> parti da appunti sparsi (<strong>Prompt 1</strong>), genera il piano (<strong>Prompt 2</strong>) e rifinisci con il <strong>Prompt 3</strong>.</li>
-        </ul>
-        <p class="small-note">Salva il file finale nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code>.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 10: RACCORDO N2A / N3 E CHECKLIST FINALE -->
-  <section class="slide" data-index="9">
-    <div class="slide-header">
-      <span class="badge">N2 · Operativo & Chiusura</span>
-      <span class="meta">Raccordo Incontro 2 e Verifica finale</span>
-    </div>
-    <h1 class="slide-title">Dopo N2 (N2a / N3) e Checklist di verifica finale</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>🧭 Come prosegue il percorso oggi</h2>
-        <ul>
-          <li><strong>Hai finito in anticipo? (Foglia ai tavoli → N2a):</strong> apri <a class="inline-link" href="N2a_Co_docenza_GLO_Consiglio_Classe/N2a_LIM.html">N2a — Co-docenza, GLO e Mediazione col Consiglio di Classe</a> per creare una <strong>Scheda Ponte di 1 pagina</strong>.</li>
-          <li><strong>Prossimo nodo obbligatorio (N3):</strong> nella seconda metà dell'Incontro 2 userai questi obiettivi dentro <a class="inline-link" href="../05_N3_Materiali_Multimodali/N3_LIM.html">N3 — Materiali Multimodali ad Alta Leggibilità</a>.</li>
-        </ul>
-        <p class="small-note">Mantieni sempre coerenti obiettivi PEI (<strong>N2</strong>) e testi adattati (<strong>N3</strong>).</p>
-      </div>
-      <div class="card accent-card">
-        <h2>✅ Checklist finale del nodo N2</h2>
-        <ul class="chk-list">
-          <li><span class="chk">☐</span> Ho tradotto appunti sparsi nelle <strong>4 dimensioni PEI / ICF</strong>.</li>
-          <li><span class="chk">☐</span> Ogni obiettivo usa un <strong>verbo osservabile</strong>, un facilitatore reale e un criterio.</li>
-          <li><span class="chk">☐</span> La <strong>rubrica a 4 livelli</strong> misura autonomia e uso dei supporti.</li>
-          <li><span class="chk">☐</span> Ho applicato il controllo <strong>Human-in-the-loop</strong> in Google Docs.</li>
-          <li><span class="chk">☐</span> Ho salvato <code>02_Obiettivi_PEI_e_Rubrica</code> con <strong>zero dati sensibili</strong>.</li>
-        </ul>
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 10</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 10</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 10</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">

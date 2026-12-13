@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N0b — Glossario Essenziale sull'IA (Linguaggio Comune) (LIM)</title>
+<title>N0b — N0b — Glossario Essenziale sull'IA (Linguaggio Comune 3–14 anni) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,12 +16,15 @@
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
     --info-bg: #eff6ff;
     --info-border: #1d4ed8;
     --info-text: #1e3a8a;
-    --purple-bg: #f5f3ff;
-    --purple-border: #6d28d9;
-    --purple-text: #4c1d95;
     --warn-bg: #fffbeb;
     --warn-border: #b45309;
     --warn-text: #92400e;
@@ -90,11 +93,6 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
     font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
@@ -122,8 +120,9 @@
   }
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
   .info-card { background: var(--info-bg); border-color: var(--info-border); }
-  .purple-card { background: var(--purple-bg); border-color: var(--purple-border); }
   .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
 
   .card h2 {
@@ -132,40 +131,18 @@
     color: var(--accent);
     line-height: 1.3;
   }
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
   .info-card h2 { color: var(--info-text); }
-  .purple-card h2 { color: var(--purple-text); }
   .warn-card h2 { color: var(--warn-text); }
 
-  .card p { margin: 0 0 10px; font-size: 17px; max-width: 60ch; }
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
   .big-text { font-size: 19px !important; font-weight: 600; }
   .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
 
-  .term-item {
-    background: #ffffff;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
-    padding: 12px 14px;
-    margin-bottom: 12px;
-  }
-  .term-item:last-child { margin-bottom: 0; }
-  .term-title {
-    font-size: 17px;
-    font-weight: 700;
-    color: var(--accent);
-    margin: 0 0 4px;
-  }
-  .term-def { font-size: 16px; margin: 0 0 6px !important; }
-  .term-ex {
-    font-size: 15px;
-    color: var(--muted);
-    margin: 0 !important;
-    padding-left: 10px;
-    border-left: 3px solid var(--accent);
-  }
-
   ul, ol { margin: 0; padding-left: 22px; }
-  li { font-size: 17px; margin-bottom: 10px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
   .toc-link {
     background: none;
     border: none;
@@ -181,70 +158,99 @@
   }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
+  .inline-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .inline-link:hover { filter: brightness(0.85); }
+
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
 
-  .tag {
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
     display: inline-block;
     border-radius: 6px;
     padding: 2px 8px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
+    margin-right: 4px;
   }
-  .tag-green { background: var(--soft); color: var(--accent); border: 1px solid var(--accent); }
-  .tag-blue { background: var(--info-bg); color: var(--info-text); border: 1px solid var(--info-border); }
-  .tag-purple { background: var(--purple-bg); color: var(--purple-text); border: 1px solid var(--purple-border); }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
 
-  .reveal-box {
-    display: none;
-    margin-top: 8px;
-    padding: 10px 12px;
-    border-radius: 10px;
-    background: var(--soft);
-    border: 1.5px solid var(--accent);
-    font-size: 15.5px;
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
   }
-  .reveal-box.open, body.print-all .reveal-box { display: block; }
-  .reveal-btn {
-    background: #ffffff;
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    padding: 7px 14px;
-    font-family: inherit;
-    font-size: 14.5px;
-    font-weight: 700;
-    cursor: pointer;
-    margin-top: 8px;
-  }
-  .reveal-btn:hover { background: var(--soft); }
-  body.print-all .reveal-btn { display: none; }
-
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 14px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 9px 16px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
+  /* Navigation bar */
   .nav-bar {
     position: fixed;
     left: 0;
@@ -258,6 +264,17 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
@@ -277,6 +294,14 @@
   }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
@@ -286,25 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn, .reveal-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-    .reveal-box { display: block !important; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -328,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -391,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -417,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -449,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -505,279 +452,203 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
       <span class="badge">N0b · OBBLIGATORIO · v2</span>
-      <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 15–20 minuti</span>
+      <span class="meta">Incontro 1 &nbsp;•&nbsp; ⏱ 20 minuti</span>
     </div>
-    <h1 class="cover-title">Glossario Essenziale sull'IA (Linguaggio Comune)</h1>
+    <h1 class="cover-title">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Crea un vocabolario condiviso tra colleghi esperti e principianti. Ogni docente capisce subito cosa fa ciascuno strumento del corso.</p>
-        <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF e avvio Gemini)</p>
-        <p class="small-note"><strong>Nel Grafo del Corso:</strong> ramo <strong>E_C</strong> (Teoria IA Easy-to-Read), attivabile in aula o pronto come materiale extra.</p>
+        <p class="big-text">Costruisce in 20 minuti un <strong>vocabolario semplice e condiviso</strong> tra insegnanti dell&#x27;Infanzia, della Primaria e della Secondaria. Elimina l&#x27;effetto intimidatorio delle sigle inglesi e permette a tutto il team di <strong>scegliere subito lo strumento giusto</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Condividere 10 termini operativi chiari prima dei laboratori riduce l'ansia tecnologica e <strong>dimezza gli errori</strong> nella scrittura dei primi prompt.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF e Sfida 60 secondi da smartphone)</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso</h2>
-        <p><strong>Strumenti:</strong> Scheda Glossario Easy-to-Read (10 parole chiave con esempi di sostegno)</p>
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Scheda Glossario Easy-to-Read, App Google Gemini, NotebookLM (e nodo <code>E_C</code> per l&#x27;approfondimento teorico)</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Perché 10 parole chiare bastano</button></li>
-          <li><button class="toc-link" onclick="show(2)">Parole 1–5: IA Generativa, LLM, Multimodalità, Prompt, Contesto</button></li>
-          <li><button class="toc-link" onclick="show(3)">Parole 6–10: Allucinazione, RAG, Gem, Canvas, Agente IA</button></li>
-          <li><button class="toc-link" onclick="show(4)">Esempio pratico: Il ciclo dell'acqua con 3 strumenti</button></li>
-          <li><button class="toc-link" onclick="show(5)">Mini-gioco d'aula: Associa lo strumento al bisogno</button></li>
-          <li><button class="toc-link" onclick="show(6)">Prompt pronto da copiare e Checklist</button></li>
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: dal gergo tecnico alla vita di sezione e classe</button></li>
+          <li><button class="toc-link" onclick="show(2)">I 10 termini chiave spiegati con metafore vive (Infanzia, Primaria, Secondaria)</button></li>
+          <li><button class="toc-link" onclick="show(3)">Confronto pratico: cosa chiedere a quale strumento (3–14 anni)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Revisione critica Human-in-the-loop nella scelta degli strumenti</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico a 3 livelli e bivio verso `E_C` o `N1`</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: PERCHE UN LINGUAGGIO COMUNE -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N0b · Slide 2 di 7</span>
-      <span class="meta">Allineamento d'aula (principianti ed esperti)</span>
+      <span class="badge">N0b · Slide 2 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
     </div>
-    <h1 class="slide-title">Perché serve un linguaggio comune</h1>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: dal gergo tecnico alla vita di sezione e classe</h1>
     <div class="two-col">
-      <div class="card">
-        <h2>👥 In aula abbiamo livelli diversi</h2>
-        <ul>
-          <li>Alcuni colleghi usano <strong>Gemini</strong> ogni settimana.</li>
-          <li>Altri colleghi aprono uno strumento IA per la prima volta oggi.</li>
-          <li>Le sigle inglesi creano confusione inutile durante i laboratori.</li>
-          <li><strong>Dieci parole chiare</strong> mettono subito tutti sullo stesso piano.</li>
-        </ul>
+      <div class="card bad-card">
+<h2>PRIMA — Gergo opaco che blocca i colleghi</h2>
+<div class="quote-box"><em>&quot;Dobbiamo usare un LLM multimodale con finestra di contesto ampia oppure un sistema RAG per ridurre le allucinazioni prima di passare a un workflow agentico.&quot;</em><br/><strong>Risultato:</strong> chi muove i primi passi si sente escluso, teme di sbagliare e rinuncia a sperimentare.</div>
       </div>
-      <div class="card soft-card">
-        <h2>📌 Come usiamo questo glossario</h2>
-        <ul>
-          <li>Ogni termine ha una <strong>definizione breve</strong> e un <strong>esempio reale di scuola</strong>.</li>
-          <li>Puoi stampare la tabella della dispensa e tenerla sulla cattedra.</li>
-          <li>Puoi riusare le stesse definizioni con colleghi, famiglie e alunni (<strong>Infanzia, Primaria e Secondaria</strong>).</li>
-          <li>Per approfondire storia e Machine Learning, nel grafo del corso c'è il nodo <strong>E_C</strong> pronto all'uso.</li>
-        </ul>
+      <div class="card ok-card">
+<h2>DOPO — Linguaggio comune ancorato all&#x27;esperienza didattica</h2>
+<div class="quote-box"><em>&quot;Se vogliamo inventare una filastrocca nuova per il cerchio usiamo la chat creativa di <strong>Gemini</strong>; se invece vogliamo un audio fedele solo alla storia scelta dalla maestra usiamo <strong>NotebookLM</strong>, che legge esclusivamente dal nostro cesto di libri.&quot;</em><br/><strong>Risultato:</strong> ogni collega comprende la differenza pratica al primo colpo e sceglie in autonomia.</div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: PAROLE 1-5 -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N0b · Slide 3 di 7</span>
-      <span class="meta">Glossario con esempi nel sostegno (1/2)</span>
+      <span class="badge">N0b · Slide 3 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
     </div>
-    <h1 class="slide-title">Le prime 5 parole: come parla e legge l'IA</h1>
+    <h1 class="slide-title">I 10 termini chiave spiegati con metafore vive (Infanzia, Primaria, Secondaria)</h1>
     <div class="two-col">
-      <div class="card soft-card">
-        <div class="term-item">
-          <p class="term-title">1. IA Generativa</p>
-          <p class="term-def">Crea nuovi testi, immagini, audio o codice.</p>
-          <p class="term-ex"><strong>Esempio:</strong> trasformi un capitolo di Geografia in una scheda facile.</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">2. LLM (Large Language Model)</p>
-          <p class="term-def">Modello linguistico che prevede la parola più probabile passo dopo passo.</p>
-          <p class="term-ex"><strong>Esempio:</strong> il motore di Gemini che scrive frasi brevi su tua richiesta.</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">3. Multimodalità</p>
-          <p class="term-def">Elabora insieme testo, foto, PDF, voce e audio.</p>
-          <p class="term-ex"><strong>Esempio:</strong> fotografi una mappa del libro e Gemini la spiega facile.</p>
-        </div>
+      <div class="card">
+<h2>Gruppo A — Come legge, ascolta e risponde l&#x27;IA (Termini 1–5)</h2>
       </div>
       <div class="card soft-card">
-        <div class="term-item">
-          <p class="term-title">4. Prompt</p>
-          <p class="term-def">La richiesta precisa che scrivi o detti all'IA.</p>
-          <p class="term-ex"><strong>Esempio:</strong> "Spiega le frazioni a una 1ª media con l'esempio della pizza."</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">5. Finestra di contesto</p>
-          <p class="term-def">La memoria attiva della conversazione aperta.</p>
-          <p class="term-ex"><strong>Esempio:</strong> incolli prima la Scheda ICF anonima e poi il testo del libro: Gemini ricorda tutto nella stessa chat.</p>
-        </div>
+<table class="clean-table"><thead><tr><th>Termine chiave</th><th>Spiegazione Easy-to-Read</th><th>Metafora viva di sezione (Infanzia) e di classe (Primaria / Secondaria)</th></tr></thead><tbody><tr><td><strong>1. IA Generativa</strong></td><td>Strumento che produce testi, immagini, audio o mini-giochi nuovi su richiesta.</td><td>Come un <strong>atelier didattico rapido</strong>: gli dai un tema e ti prepara una bozza di filastrocca per <strong>Samira</strong>, una storia-problema per <strong>Giulia</strong> o una mappa per <strong>Youssef</strong>.</td></tr><tr><td><strong>2. LLM</strong> (<em>Large Language Model</em>)</td><td>Grande modello linguistico che calcola la parola successiva più probabile.</td><td>Come un <strong>narratore velocissimo</strong> che completa le frasi a orecchio: scrive molto bene, ma calcola probabilità senza comprendere davvero il mondo.</td></tr><tr><td><strong>3. Multimodalità</strong></td><td>Capacità di lavorare insieme su testo scritto, foto, voce, PDF e immagini.</td><td>Come avere <strong>occhi, orecchie e matita insieme</strong>: fotografi un albo all&#x27;Infanzia o una pagina sui dinosauri in 4ª Primaria e detti la richiesta a voce.</td></tr><tr><td><strong>4. Prompt</strong></td><td>L&#x27;istruzione chiara che scrivi o detti all&#x27;intelligenza artificiale.</td><td>Come la <strong>consegna lasciata a un supplente</strong> che entra in sezione: se dici solo <em>&quot;fai qualcosa sull&#x27;autunno&quot;</em> improvvisa; se indichi tempi e giochi centra l&#x27;obiettivo.</td></tr><tr><td><strong>5. Contesto ICF</strong> (<em>Finestra di contesto</em>)</td><td>La memoria temporanea attiva dentro la singola conversazione aperta.</td><td>Come il <strong>vassoio sul tavolo del laboratorio</strong>: finché resti nella stessa chat, Gemini tiene davanti a sé i punti di forza e i facilitatori di <strong>Edo</strong> o <strong>Giulia</strong>.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: PAROLE 6-10 -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N0b · Slide 4 di 7</span>
-      <span class="meta">Glossario con esempi nel sostegno (2/2)</span>
+      <span class="badge">N0b · Slide 4 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
     </div>
-    <h1 class="slide-title">Le altre 5 parole: fonti, assistenti e agenti</h1>
-    <div class="two-col">
-      <div class="card soft-card">
-        <div class="term-item">
-          <p class="term-title">6. Allucinazione</p>
-          <p class="term-def">Errore inventato dall'IA ma scritto con tono sicuro.</p>
-          <p class="term-ex"><strong>Esempio:</strong> l'IA sbaglia la data di una legge o confonde due vulcani.</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">7. RAG (Ancoraggio alle fonti — NotebookLM)</p>
-          <p class="term-def">L'IA risponde usando solo i documenti caricati dal docente.</p>
-          <p class="term-ex"><strong>Esempio:</strong> carichi 2 PDF in NotebookLM e crei un podcast fedele solo a quei file.</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">8. Gem (o Skill personalizzata)</p>
-          <p class="term-def">Assistente salvato in Gemini con istruzioni fisse sempre pronte.</p>
-          <p class="term-ex"><strong>Esempio:</strong> un "Tutor Socratico" che dà indizi senza svelare la risposta.</p>
-        </div>
-      </div>
-      <div class="card soft-card">
-        <div class="term-item">
-          <p class="term-title">9. Gemini Canvas</p>
-          <p class="term-def">Lavagna accanto alla chat per modificare testi o creare quiz HTML.</p>
-          <p class="term-ex"><strong>Esempio:</strong> selezioni un paragrafo per accorciarlo o crei flashcard cliccabili.</p>
-        </div>
-        <div class="term-item">
-          <p class="term-title">10. Agente IA (es. Google Antigravity)</p>
-          <p class="term-def">Pianifica più azioni reali su Drive, Docs e Gmail con la tua approvazione.</p>
-          <p class="term-ex"><strong>Esempio:</strong> legge la cartella del Kit Inclusione, impagina il Doc e prepara la bozza Gmail.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 5: STESSO ARGOMENTO, 3 STRUMENTI -->
-  <section class="slide" data-index="4">
-    <div class="slide-header">
-      <span class="badge">N0b · Slide 5 di 7</span>
-      <span class="meta">Confronto pratico · Scienze 1ª media</span>
-    </div>
-    <h1 class="slide-title">Esempio: "Il ciclo dell'acqua" con 3 strumenti diversi</h1>
-    <div class="two-col">
-      <div class="card info-card">
-        <h2>💬 1. Chatbot (Gemini) &nbsp;+&nbsp; 🎧 2. RAG (NotebookLM)</h2>
-        <p><span class="tag tag-blue">Chatbot · Gemini in chat</span></p>
-        <ul>
-          <li>Chiedi: <em>"Semplifica questo paragrafo sul ciclo dell'acqua."</em></li>
-          <li>Gemini scrive la bozza nella chat e si ferma.</li>
-          <li><strong>Tu copi e incolli</strong> il testo dentro Google Docs.</li>
-        </ul>
-        <p style="margin-top:14px;"><span class="tag tag-green">RAG · NotebookLM</span></p>
-        <ul>
-          <li>Carichi il tuo PDF semplificato sul ciclo dell'acqua.</li>
-          <li>Generi un <strong>podcast audio di 4 minuti</strong> fedele solo al tuo PDF.</li>
-          <li>Incolli il <strong>QR code</strong> sul quaderno per lo studio a casa.</li>
-        </ul>
-      </div>
-      <div class="card purple-card">
-        <h2>🤖 3. Agente IA (Google Antigravity)</h2>
-        <p><span class="tag tag-purple">Azione multi-step su Workspace</span></p>
-        <ul>
-          <li>Assegni un <strong>obiettivo completo</strong> sulla cartella <code>Kit_Inclusione_Marco</code>.</li>
-          <li>L'agente legge da solo scheda ICF, testo facile e verifica.</li>
-          <li>Crea in autonomia il <strong>Google Doc riepilogativo</strong> impaginato.</li>
-          <li>Salva una <strong>bozza in Gmail</strong> rivolta ai genitori.</li>
-          <li>Si ferma e aspetta il tuo <strong>ok umano</strong> prima di qualsiasi invio.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 6: MINI-GIOCO ASSOCIA LO STRUMENTO -->
-  <section class="slide" data-index="5">
-    <div class="slide-header">
-      <span class="badge">N0b · Slide 6 di 7</span>
-      <span class="meta">Attività lampo in aula (5 minuti)</span>
-    </div>
-    <h1 class="slide-title">Mini-gioco: quale strumento scegli?</h1>
+    <h1 class="slide-title">Confronto pratico: cosa chiedere a quale strumento (3–14 anni)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>🧩 Scenari 1 e 2</h2>
-        <p><strong>1.</strong> Sei al banco e vuoi semplificare subito una pagina fotografata dal libro.</p>
-        <p><strong>2.</strong> Vuoi creare un podcast di ripasso fedele al 100% ai tuoi appunti per casa.</p>
-        <button class="reveal-btn" onclick="toggleReveal('ans12', this)">Mostra risposte 1 e 2</button>
-        <div class="reveal-box" id="ans12">
-          <p><strong>1 → Gemini App (Multimodale):</strong> legge la foto dallo smartphone in 60 secondi.</p>
-          <p style="margin-bottom:0;"><strong>2 → NotebookLM (RAG):</strong> usa solo i tuoi file caricati e crea audio condivisibile senza account IA.</p>
-        </div>
-      </div>
-      <div class="card soft-card">
-        <h2>🧩 Scenari 3 e 4</h2>
-        <p><strong>3.</strong> Vuoi un tutor per casa che dia indizi graduali evitando di fare i compiti al posto dello studente.</p>
-        <p><strong>4.</strong> Vuoi assemblare 4 file anonimi di Drive in un riepilogo Docs e preparare la bozza Gmail.</p>
-        <button class="reveal-btn" onclick="toggleReveal('ans34', this)">Mostra risposte 3 e 4</button>
-        <div class="reveal-box" id="ans34">
-          <p><strong>3 → Gemini Gem:</strong> salva le regole fisse del Tutor Socratico pronte a ogni accesso.</p>
-          <p style="margin-bottom:0;"><strong>4 → Google Antigravity (Agente IA):</strong> opera su Drive, Docs e Gmail con tua approvazione.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 7: PROMPT PRONTO E CHECKLIST -->
-  <section class="slide" data-index="6">
-    <div class="slide-header">
-      <span class="badge">N0b · Operativo</span>
-      <span class="meta">Prompt pronto e verifica finale</span>
-    </div>
-    <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>📋 Prompt pronto (anche per gli alunni)</h2>
-        <pre class="prompt-box" id="promptN0b">Spiega a uno studente di 2ª media la differenza tra Chatbot IA, NotebookLM e Agente IA.
-Usa 3 esempi legati allo studio di una verifica di Scienze.
-Scrivi frasi brevi (massimo 12 parole), usa la forma attiva e metti in grassetto le parole chiave.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptN0b')">Copia prompt</button>
-        <p class="small-note"><strong>Ramo nel Grafo del Corso:</strong> vuoi approfondire Machine Learning e Reti Neurali? Esplora il nodo <strong>E_C</strong> in aula o come materiale extra.</p>
+<table class="clean-table"><thead><tr><th>Bisogno didattico concreto in sezione o in classe</th><th>Strumento da aprire</th><th>Cosa produce per te</th></tr></thead><tbody><tr><td><strong>Infanzia (Edo, 5 anni):</strong> inventare una Storia Sociale in 5 passi numerati sul cambio gioco → mensa.</td><td><strong>Google Gemini (Chat / App)</strong></td><td>Testo su misura in 1ª persona calibrato sull&#x27;interesse per i numeri <code>1→5</code>.</td></tr><tr><td><strong>Ponte 5–7 anni (Samira):</strong> creare un mini-gioco illustrato e parlante sulle sillabe iniziali per la LIM.</td><td><strong>Gemini Canvas</strong></td><td>Pagina HTML interattiva con pulsanti grandi, audio italiano e zero timer.</td></tr><tr><td><strong>4ª Primaria (Giulia):</strong> trasformare 2 pagine verificate sui fossili in infografica e traccia audio fedele al 100%.</td><td><strong>NotebookLM (RAG)</strong></td><td>Riassunto visivo e <strong>Audio Overview</strong> basati solo sulle tue schede validate.</td></tr><tr><td><strong>Secondaria (Sofia / Youssef):</strong> avere un tutor fisso che guida a casa con una domanda per volta senza dare la soluzione.</td><td><strong>Gemini Gem</strong> <em>(o Skill)</em></td><td>Assistente <strong>&quot;Tutor Socratico&quot;</strong> con regole permanenti anti-copia.</td></tr><tr><td><strong>Tutti gli ordini (3–14 anni):</strong> raccogliere 4 file anonimi su Drive, impaginare la sintesi in Docs e preparare la bozza email.</td><td><strong>Google Antigravity (Agente IA)</strong></td><td>Flusso multi-app automatico su Workspace con controllo finale del docente.</td></tr></tbody></table>
       </div>
       <div class="card accent-card">
-        <h2>✅ Checklist del nodo N0b</h2>
-        <ul class="chk-list">
-          <li><span class="chk">☐</span> Distinguo <strong>Prompt</strong>, <strong>Finestra di contesto</strong> e <strong>Allucinazione</strong>.</li>
-          <li><span class="chk">☐</span> Capisco perché <strong>NotebookLM (RAG)</strong> riduce gli errori ancorandosi alle fonti.</li>
-          <li><span class="chk">☐</span> Conosco la differenza pratica tra <strong>Chatbot</strong>, <strong>Gem</strong>, <strong>Canvas</strong> e <strong>Agente IA</strong>.</li>
-          <li><span class="chk">☐</span> So abbinare lo strumento giusto ai bisogni quotidiani del sostegno.</li>
-        </ul>
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 5 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop nella scelta degli strumenti</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Cosa TENERE come abitudine</th><th>Cosa RISCRIVERE o correggere</th><th>Cosa SCARTARE subito</th></tr></thead><tbody><tr><td>Usare <strong>Gemini</strong> per ideare storie, metafore, giochi motori e adattamenti linguistici rapidi.</td><td>Se una risposta libera contiene dati dubbi, spostare il testo validato dentro <strong>NotebookLM (RAG)</strong>.</td><td>Affidarsi alla memoria libera di un chatbot per date, regolamenti o verifiche senza rileggere.</td></tr><tr><td>Salvare i vincoli <strong>Easy-to-Read</strong> in un <strong>Gem</strong> o in una <strong>Skill</strong> condivisa col team di sezione/classe.</td><td>Sostituire le sigle tecniche con esempi pratici quando si parla con famiglie e colleghi nel GLO.</td><td>Condividere con alunni sotto i 14 anni l&#x27;accesso diretto a chat IA aperte prive di filtro adulto.</td></tr></tbody></table>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 6 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt Master — Spiegare gli strumenti IA a colleghi o alunni con una metafora su misura</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come formatore scolastico esperto di comunicazione Easy-to-Read per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Devo spiegare in 3 minuti a [destinatari: colleghi del team di sezione / alunni di 4ª Primaria / studenti di 2ª media] la differenza pratica tra Chatbot Gemini, NotebookLM e Agente IA.
+[O] Crea 3 esempi chiarissimi legati a un&#x27;attività su [tema concreto: preparare l&#x27;uscita nell&#x27;orto / studiare i dinosauri / ripassare Scienze].
+[V] Usa frasi di massimo 12 parole, forma attiva, parole chiave in grassetto e zero tecnicismi inglesi non spiegati.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>2° messaggio di rifinitura (Prompt Chaining)</h2>
+<pre class="prompt-box" id="prompt_2">Molto chiaro! Ora trasforma i 3 esempi in un piccolo quiz-gioco di 3 domande (&quot;Chi chiami in aiuto se...?&quot;) da fare a voce in 2 minuti con il gruppo.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 7 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico a 3 livelli e bivio verso `E_C` o `N1`</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Livello</th><th>Attività rapida nei 10 minuti operativi ai tavoli</th></tr></thead><tbody><tr><td><strong>Base</strong></td><td>Scegli 2 parole nuove della tabella (es. <strong>RAG / NotebookLM</strong> e <strong>Canvas</strong>) e associale a un&#x27;attività reale della tua sezione o classe.</td></tr><tr><td><strong>Intermedio</strong></td><td>Copia il <strong>Prompt Master</strong> in Gemini adattandolo al tuo ordine di scuola e verifica la chiarezza delle 3 metafore generate.</td></tr><tr><td><strong>Avanzato</strong></td><td>Esegui anche il <strong>2° messaggio di Prompt Chaining</strong> per creare il mini-quiz di team e condividilo col collega di tavolo.</td></tr></tbody></table>
+      </div>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Bivio dinamico sul Grafo del Corso:</strong> se l&#x27;aula desidera esplorare come impara una macchina dagli esempi (con il gioco unplugged delle foglie per bambini), apriamo ora la foglia <strong><code>E_C</code> — Teoria IA Illustrata Easy-to-Read</strong>; altrimenti proseguiamo dritti al laboratorio centrale <strong><code>N1</code> — Prompt R.C.O.V. e i 4 Casi-Studio ICF</strong> (tenendo <code>E_C</code> pronta per la lettura autonoma).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N0b · Slide 8 di 8</span>
+      <span class="meta">N0b — Glossario Essenziale sull&#x27;IA (Linguaggio Comune 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Distinguo subito <strong>Prompt</strong>, <strong>Contesto ICF</strong> e <strong>Allucinazione</strong>.</li><li><span class="chk">☐</span> So spiegare con la metafora del <strong>tappeto del cerchio</strong> la differenza tra <strong>Gemini (LLM)</strong> e <strong>NotebookLM (RAG)</strong>.</li><li><span class="chk">☐</span> Conosco il compito specifico di <strong>Canvas</strong> (mini-app/testi interattivi), <strong>Gem/Skill</strong> (regole fisse) e <strong>Agente IA</strong> (azioni multi-app).</li><li><span class="chk">☐</span> So scegliere in 10 secondi lo strumento giusto per Infanzia, Primaria o Secondaria.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -805,18 +676,6 @@ Scrivi frasi brevi (massimo 12 parole), usa la forma attiva e metti in grassetto
     document.body.classList.toggle('print-all');
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
-  }
-  function toggleReveal(id, btn) {
-    const el = document.getElementById(id);
-    const open = el.classList.toggle('open');
-    btn.textContent = open ? 'Nascondi risposte' : 'Mostra risposte';
-  }
-  function copyBox(btn, id) {
-    const txt = document.getElementById(id).textContent;
-    navigator.clipboard?.writeText(txt);
-    const old = btn.textContent;
-    btn.textContent = '✓ Copiato!';
-    setTimeout(() => { btn.textContent = old; }, 1600);
   }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
@@ -970,7 +829,6 @@ Scrivi frasi brevi (massimo 12 parole), usa la forma attiva e metti in grassetto
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

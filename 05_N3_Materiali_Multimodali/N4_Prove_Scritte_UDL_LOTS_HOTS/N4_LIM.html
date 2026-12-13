@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N4 — Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS) (LIM)</title>
+<title>N4 — Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #b06000;
-    --soft: #fef7e0;
+    --accent: #b45309;
+    --soft: #fef3c7;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,167 +452,229 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N4 · BIVIO D'AULA</span>
-        <span class="meta">Incontro 3 · 17 Dicembre (Bivio 1A) &nbsp;•&nbsp; ⏱ 80 minuti</span>
+
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N4 · BIVIO 1B (3ª–5ª Primaria e Secondaria di I grado) · v2</span>
+      <span class="meta">Incontro 3 &nbsp;•&nbsp; ⏱ 80 minuti</span>
+    </div>
+    <h1 class="cover-title">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Impari a diagnosticare le barriere nascoste di una verifica scritta in 30 secondi e a trasformarla in una prova <strong>equipollente o differenziata</strong> che mantiene vivo il <strong>ragionamento (HOTS)</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Mantenere domande di ragionamento (HOTS) rimuovendo solo le barriere grafiche e linguistiche alza le aspettative di successo con <strong>Effect Size oltre d = 0,70</strong>.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N2 (Obiettivi PEI/PDP) + N3 (Testi ad Alta Leggibilità)</p>
       </div>
-      <h1 class="cover-title">Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Trasforma una verifica reale di classe in prova equipollente o differenziata: accessibile nella forma ma rigorosa nei processi cognitivi.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N2 (Obiettivi PEI) + N3 (Alta Leggibilità)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini (Thinking / Canvas), Google Docs</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>L&#x27;errore comune: banalizzare la verifica</li><li>Step 1 — La &#x27;Radiografia&#x27; della verifica reale</li><li>Step 2 — Verifica UDL a 3 Livelli (Prompt Chaining)</li><li>Laboratorio pratico (80 minuti)</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini (Thinking / Canvas), Google Docs (Font Lexend)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: Primaria (Giulia) e Secondaria (Sofia / Youssef)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Tenere / Riscrivere / Scartare)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (80 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N4 · Slide 2 di 6</span>
-        <span class="meta">Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 2 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: Primaria (Giulia) e Secondaria (Sofia / Youssef)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>2.1 Esempio A — 4ª Primaria (Caso &quot;Giulia&quot; · DSA misto Dislessia + Discalculia · Scienze e Matematica)</h2>
+<p><strong>PRIMA — Consegna originale della scheda cartacea (40 parole, barriere multiple):</strong></p>
+<div class="quote-box"><em>&quot;Non trascurare nessun passaggio del testo sui fossili senza aver prima sottolineato i termini tecnici, poi spiega dettagliatamente come avviene la fossilizzazione, indica quali esseri viventi difficilmente si conservano e calcola rapidamente quanti fossili restano in 4 teche da 12 pezzi se 9 vanno in restauro.&quot;</em></div>
+<p><strong>PASSO 1 — Radiografia diagnostica eseguita da Gemini:</strong></p>
+<table class="clean-table"><thead><tr><th>Elemento analizzato</th><th>Barriera rilevata per Giulia</th><th>Processo cognitivo reale</th></tr></thead><tbody><tr><td>Frase unica da <strong>40 parole</strong></td><td>Sovraccarica la <strong>memoria di lavoro</strong> durante la decodifica.</td><td>—</td></tr><tr><td>Doppia negazione (<em>&quot;Non trascurare... senza aver&quot;</em>)</td><td>Crea confusione logica immediata nella comprensione.</td><td>—</td></tr><tr><td><strong>3 richieste fuse</strong> insieme + <em>&quot;calcola rapidamente&quot;</em></td><td>Genera blocco da <strong>ansia a tempo</strong> e salto di consegne.</td><td><code>LOTS</code> (ricordare) + <code>HOTS</code> (applicare e dedurre).</td></tr></tbody></table>
+<p><strong>DOPO — Verifica UDL in Lexend con progressione <code>LOTS → Ponte CPA → HOTS</code> (stessi obiettivi!):</strong></p>
+<div class="quote-box"><strong>1. Metti in ordine la nascita di un fossile (Avvio rassicurante · LOTS)</strong><br/>Completa le 3 frasi scegliendo una parola dalla <strong>Banca Parole</strong>: <code>[ conchiglia · strati di fango · pietra ]</code><br/>- Passo 1: Un antico animale marino muore e la sua <strong>____________</strong> si posa sul fondale.<br/>- Passo 2: Con il tempo molti <strong>____________</strong> coprono e proteggono i resti.<br/>- Passo 3: Dopo milioni di anni i minerali trasformano i resti in <strong>____________</strong>.<br/><strong>2. Il problema del Museo dei Fossili (Ponte applicativo · Modello a Barre CPA)</strong><br/>- <strong>Dato A:</strong> Nel museo ci sono <strong>4 teche</strong>. Ogni teca contiene <strong>12 fossili</strong>.<br/>- <strong>Dato B:</strong> Il paleontologo sposta <strong>9 fossili</strong> in laboratorio per pulirli.<br/>- <strong>Domanda unica:</strong> Quanti fossili restano esposti nelle teche? <em>(Usa pure la tavola pitagorica e completa le due barre disegnate qui sotto prima di scrivere l&#x27;operazione).</em><br/><strong>3. Il Detective dell&#x27;Errore (Ragionamento · HOTS accessibile)</strong><br/>Un giovane visitatore esclama: <em>&quot;Questo lombrico tutto morbido diventerà di sicuro uno scheletro fossile!&quot;</em>.<br/>Aiuta il visitatore a capire l&#x27;errore completando le <strong>2 righe numerate</strong>:<br/>- <strong>1.</strong> La frase del visitatore contiene un errore scientifico perché il lombrico ha un corpo <strong>____________</strong>.<br/>- <strong>2.</strong> Si trasformano più facilmente in fossili gli animali che possiedono <strong>____________</strong> <em>(es. ossa, denti o gusci duri)</em>.</div>
       </div>
-      <h1 class="slide-title">L&#x27;errore comune: banalizzare la verifica</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa succede spesso</h2>
-          <ul><li>Per aiutare lo studente riduciamo la verifica solo a quiz mnemonici.</li><li>Così lo studente resta fermo sul livello base (<em>Ricordare</em>).</li><li>Le consegne restano però lunghe, ambigue o fitte di testo.</li><li>La barriera vera sta spesso nel <strong>formato</strong>, separato dal contenuto.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>La risposta UDL (da valutare-per-crescere-ia)</h2>
-          <ul><li>Separiamo la <strong>difficoltà linguistica</strong> dal <strong>processo cognitivo</strong>.</li><li>Usiamo la scala <strong>LOTS → HOTS</strong> (Anderson &amp; Krathwohl).</li><li>Partiamo sempre da una <strong>Radiografia</strong> della verifica reale della classe.</li><li>Creiamo versioni <strong>equipollenti</strong> o <strong>differenziate</strong> coerenti col PEI.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>2.2 Esempio B — Secondaria di I grado (Casi &quot;Sofia&quot; 2ª media e &quot;Youssef&quot; 3ª media · Storia)</h2>
+<ul><li><strong>PRIMA (Traccia aperta ambigua):</strong> <em>&quot;Rifletti criticamente sulle trasformazioni economico-sociali della Rivoluzione Industriale evitando considerazioni generiche.&quot;</em> → Blocca <strong>Sofia</strong> (ansia davanti a consegne vaghe) e <strong>Youssef</strong> (lessico astratto L2).</li><li><strong>DOPO (Verifica equipollente UDL strutturata):</strong></li></ul>
+<ol><li><strong>LOTS:</strong> abbina 4 invenzioni/parole chiave alla definizione breve con glossario quotidiano.</li><li><strong>Ponte:</strong> completa una tabella <code>Prima (Bottega artigiana) / Dopo (Fabbrica in città)</code> su 3 righe guidate.</li><li>**HOTS (<em>Il Detective Storico</em>):** <em>&quot;Leggi queste due testimonianze di operai del 1800: scegli quale descrive il lavoro minorile in fabbrica e spiega la tua scelta in 2 righe iniziando con: <code>Ho scelto il testo B perché...</code>&quot;</em>.</li></ol>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N4 · Slide 3 di 6</span>
-        <span class="meta">Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 3 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Separare la forma linguistica dal processo cognitivo</h2>
+<ul><li><strong>L&#x27;errore frequente:</strong> semplificare una verifica togliendo tutte le domande di ragionamento e lasciando solo crocette mnemoniche (<code>LOTS</code>).</li><li><strong>La regola UDL:</strong> abbassa a zero le <strong>barriere grafiche e linguistiche</strong> (frasi corte, righe numerate, <em>Word Bank</em>), ma mantieni almeno <strong>un quesito HOTS accessibile</strong> (<em>confrontare, trovare l&#x27;errore, motivare una scelta</em>).</li><li><strong>Validità normativa (PDP e PEI):</strong> una prova con gli stessi obiettivi cognitivi della classe e formato accessibile/compensato è <strong>pienamente equipollente</strong> (<strong>L. 170/2010</strong> e <strong>D.I. 182/2020</strong>).</li></ul>
       </div>
-      <h1 class="slide-title">Step 1 — La &#x27;Radiografia&#x27; della verifica reale</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa chiedi a Gemini</h2>
-          <ul><li>Carica il testo o la foto della verifica prevista per la classe.</li><li>Chiedi a Gemini di analizzare <strong>ogni esercizio</strong> su 3 assi:</li><li>1. Livello cognitivo richiesto (<strong>LOTS</strong> base vs <strong>HOTS</strong> ragionamento).</li><li>2. <strong>Barriere nascoste</strong> (doppie negazioni, frasi lunghe, consegne doppie).</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Risultato immediato</h2>
-          <ul><li>Gemini mostra una tabella chiara con i punti critici della prova.</li><li>Scopri in 30 secondi quali domande bloccano DSA, ADHD o NAI.</li><li>Decidi con consapevolezza quali obiettivi mantenere uguali (equipollente).</li><li>Decidi quali obiettivi calibrare sul PEI (differenziata).</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 I 3 Livelli di adattamento in Prompt Chaining</h2>
+<ol><li><strong>Livello A — Accessibile per tutta la classe / PDP lieve:</strong> stessi quesiti, layout arioso in <strong>Lexend 13 pt</strong>, una sola azione per riga numerata, parole chiave in grassetto.</li><li><strong>Livello B — Facilitato / Equipollente guidato (Giulia, Sofia, Youssef):</strong> scelta multipla a <strong>3 opzioni</strong> (invece di 4), <strong>Banca Parole</strong> (<em>Word Bank</em>), <strong>inizi frase guidati</strong> (<em>sentence starters</em>) e problemi scomposti in <strong>Dati + Domanda unica</strong>.</li><li><strong>Livello C — Essenziale / Differenziato PEI:</strong> 4–5 consegne brevi sui nuclei fondanti dell&#x27;UDA con immagini/icone di supporto e criterio di padronanza personalizzato.</li></ol>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N4 · Slide 4 di 6</span>
-        <span class="meta">Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 4 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Tenere / Riscrivere / Scartare)</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Cosa produce Gemini</th><th>Azione del docente</th><th>Correzione operativa</th></tr></thead><tbody><tr><td>Tabella diagnostica delle barriere e quesito <em>&quot;Il Detective dell&#x27;Errore&quot;</em> con <em>sentence starter</em>.</td><td><strong>✅ TENERE</strong></td><td>Ottimo equilibrio tra accessibilità formale e pensiero critico <code>HOTS</code>.</td></tr><tr><td>Scelta multipla con 4 opzioni lunghe e distrattori ingannevoli (<em>&quot;Tutte le precedenti tranne A&quot;</em>).</td><td><strong>✏️ RISCRIVERE</strong></td><td>Riduci a <strong>3 opzioni brevi e distinte</strong> in forma affermativa diretta.</td></tr><tr><td>Banca Parole con gli stessi termini esatti in numero identico senza minimo ragionamento, oppure lessico non spiegato in classe.</td><td><strong>✏️ RISCRIVERE</strong></td><td>Allinea esattamente la <em>Word Bank</em> alle parole usate sul quaderno o nella scheda di <code>N3</code>.</td></tr><tr><td>Adattamento che elimina ogni domanda di comprensione lasciando solo copia meccanica.</td><td><strong>❌ SCARTARE</strong></td><td>Rigenera chiedendo esplicitamente la progressione <code>LOTS → Ponte → HOTS</code>.</td></tr></tbody></table>
       </div>
-      <h1 class="slide-title">Step 2 — Verifica UDL a 3 Livelli (Prompt Chaining)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>I 3 livelli inclusivi</h2>
-          <ul><li><strong>Livello A (Accessibile / Equipollente)</strong>: stessi obiettivi della classe, layout pulito, consegne scomposte e 1 domanda alla volta.</li><li><strong>Livello B (Facilitato / Guidato)</strong>: scelta multipla a 3 opzioni, banca parole e inizio frase guidato per le domande aperte.</li><li><strong>Livello C (Essenziale / PEI)</strong>: 4–5 consegne brevi sui nuclei fondanti con supporto visivo.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Scala LOTS → HOTS anche nel facilitato</h2>
-          <ul><li><strong>LOTS (avvio rassicurante)</strong>: riconoscimento, abbinamento, vero/falso guidato.</li><li><strong>Ponte (applicare)</strong>: collega causa ed effetto in un caso concreto.</li><li><strong>HOTS accessibile</strong>: <em>&quot;Scegli quale soluzione funziona meglio e spiega il perché in 2 righe&quot;</em>.</li><li>Anche l&#x27;alunno fragile ragiona con successo!</li></ul>
-        </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N4 · Slide 5 di 6</span>
-        <span class="meta">Adattamento Prove Scritte UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 5 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt 1 — Master Multi-Ordine: Radiografia diagnostica della verifica reale</h2>
       </div>
-      <h1 class="slide-title">Laboratorio pratico (80 minuti)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Due passaggi a catena</h2>
-          <ul><li><strong>Fase A (25 min)</strong>: esegui la <strong>Radiografia</strong> sulla verifica portata in aula.</li><li><strong>Fase B (40 min)</strong>: genera la versione <strong>equipollente</strong> o <strong>differenziata</strong> sul tuo Caso-Studio.</li><li><strong>Fase C (15 min)</strong>: esporta su Google Docs (font <strong>Lexend 13 pt</strong>, ampio spazio per scrivere).</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Foglie collegate (ai tavoli)</h2>
-          <ul><li>Vuoi anche una griglia oggettiva? Esplora <strong><code>N4a</code> (Rubriche KSM)</strong>.</li><li>Vuoi renderla digitale con recuperi automatici? Esplora <strong><code>N4b</code> (Quiz Ramificati)</strong>.</li><li>Salva nel tuo Kit come <code>04_Verifica_UDL_[Argomento]</code>.</li></ul>
-        </div>
+      <div class="card soft-card">
+<pre class="prompt-box" id="prompt_1">[R] Agisci come esperto di valutazione inclusiva UDL e tassonomia LOTS -&gt; HOTS nella [ordine di scuola: Primaria / Secondaria di I grado].
+[C] Classe e disciplina: [es. 4ª Primaria Scienze / 2ª Media Storia].
+    Profilo anonimo ICF: [inserisci punti di forza, barriere e facilitatori senza nomi reali].
+    Ecco il testo della verifica prevista per la classe: [incolla qui la verifica originale].
+[O] Esegui SOLO la RADIOGRAFIA DIAGNOSTICA in una tabella a 4 colonne:
+    (N. Esercizio | Livello cognitivo LOTS o HOTS | Barriere linguistiche/visive trovate | Come rimuovere la barriera mantenendo l&#x27;obiettivo).
+[V] Segnala con precisione frasi oltre 15 parole, consegne multiple, lessico astratto e calcoli a mente non compensati.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N4 · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 6 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (2/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt 2 — Prompt Chaining (2° messaggio): Generazione Verifica UDL su misura (<code>LOTS → HOTS</code>)</h2>
+<pre class="prompt-box" id="prompt_2">[R] Mantieni il ruolo di progettista di prove inclusive UDL.
+[C] Ho letto la tua radiografia. Ora adatta la verifica per il profilo ICF indicato scegliendo il livello: [Livello B Equipollente Facilitato / Livello C Essenziale PEI].
+[O] Riscrivi la verifica completa pronta da stampare in 3 sezioni progressive:
+    1. Sezione 1 (LOTS rassicurante): completamento o abbinamento con Banca Parole in evidenza;
+    2. Sezione 2 (Ponte applicativo): problema o tabella guidata con dati su righe separate;
+    3. Sezione 3 (HOTS accessibile - &quot;Il Detective dell&#x27;Errore&quot;): 1 domanda di ragionamento con 2 inizi frase guidati (sentence starters).
+[V] Regole Easy-to-Read: massimo 14 parole per frase, forma attiva, una sola azione per riga numerata, parole chiave in grassetto, tempo massimo 30 minuti.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Agisci come docente di sostegno esperto di progettazione UDL e scala LOTS -&gt; HOTS nella [ordine di scuola: Primaria / Secondaria di I grado (o osservazione giocosa all'Infanzia)].
-Ecco la verifica della classe: [incolla verifica].
-Profilo anonimo: [incolla Scheda Caso-Studio ICF].
-PASSO 1 (Radiografia): elenca in tabella le barriere linguistiche e il livello cognitivo di ogni esercizio.
-PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / differenziata PEI] con:
-- una sola richiesta per esercizio, forma attiva e zero doppie negazioni;
-- progressione graduale (LOTS -&gt; applicazione -&gt; 1 domanda HOTS con inizio frase guidato);
-- tempo stimato 30 minuti e griglia di correzione finale.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ho rimosso doppie negazioni e consegne multiple nella stessa domanda.</li><li><span class='chk'>☐</span> La verifica parte con un esercizio rassicurante (LOTS) e include almeno un ragionamento guidato.</li><li><span class='chk'>☐</span> Il tempo previsto è coerente con i ritmi dello studente (max 30 min).</li><li><span class='chk'>☐</span> Ho salvato la verifica e la griglia nella cartella del Kit.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>Prompt 3 — Variante rapida per Problemi di Matematica (Caso Giulia · 3ª–5ª Primaria e 1ª Media)</h2>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come docente specializzato in discalculia evolutiva e metodo CPA (Concreto-Pittorico-Astratto).
+[C] Alunna di [es. 4ª Primaria] con dislessia e discalculia. Ecco 2 problemi del sussidiario: [incolla problemi].
+[O] Riscrivi i 2 problemi eliminando gli incisi inutili e strutturando ciascuno in:
+    - Situazione narrativa breve in 2 frasi corte;
+    - Elenco puntato dei DATI utili in grassetto;
+    - Traccia testuale del Modello a Barre da disegnare sul foglio + DOMANDA UNICA finale.
+[V] Zero domande nascoste intermedie, lessico quotidiano chiaro e promemoria d&#x27;uso della tavola pitagorica.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 7 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (80 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ul><li><strong>Fase 1 — Radiografia live (20 min):</strong> analisi guidata di una verifica reale portata in aula e caccia alle barriere nascoste.</li><li><strong>Fase 2 — Produzione e impaginazione (60 min):</strong> generazione della prova adattata ed esportazione su <strong>Google Docs</strong> (<code>Lexend 13 pt</code>, interlinea <code>1,5</code>, righe spaziose per scrivere).</li></ul>
+<table class="clean-table"><thead><tr><th>Livello</th><th>Attività pratica nei 60 minuti ai tavoli</th><th>Prodotto salvato nel Kit</th></tr></thead><tbody><tr><td><strong>Livello Base</strong></td><td>Prendi la verifica di esempio sui fossili (<strong>Giulia</strong>) o sulla Rivoluzione Industriale (<strong>Sofia</strong>), esegui <strong>Prompt 1 + Prompt 2</strong> e formatta in Google Docs.</td><td><code>04_Verifica_UDL_Equipollente</code></td></tr><tr><td><strong>Livello Intermedio</strong></td><td>Fotografa o incolla una <strong>tua verifica reale</strong> del mese, lancia la Radiografia, genera il <strong>Livello B Facilitato</strong> e controlla con la griglia <em>Human-in-the-loop</em>.</td><td><code>04_Radiografia_e_Verifica_LivB</code></td></tr><tr><td><strong>Livello Avanzato</strong></td><td>Genera a partire dalla stessa verifica <strong>due versioni coordinate</strong> (<strong>Livello A</strong> per tutta la classe + <strong>Livello B/C</strong> personalizzato) con quesito <em>Detective dell&#x27;Errore</em>.</td><td><code>04_Set_Verifiche_3Livelli_UDL</code></td></tr></tbody></table>
+      </div>
+      <div class="card soft-card">
+<h2>Raccordo con gli altri nodi dell&#x27;Incontro 3</h2>
+<ul><li>Vuoi abbinare subito una <strong>griglia di valutazione oggettiva 40/40/20</strong> e un feedback anti-ansia? Apri la foglia <strong><code>N4a</code></strong>.</li><li>Vuoi trasformare la verifica in un <strong>Modulo Google ramificato</strong> che aiuta chi sbaglia? Apri la foglia <strong><code>N4b</code></strong>.</li><li>A seguire, tutta l&#x27;aula si ritrova sul nodo obbligatorio <strong><code>N5</code> (Autonomia a Casa — Canale A)</strong>.</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N4 · Slide 8 di 8</span>
+      <span class="meta">Adattamento Prove Scritte e Problemi UDL (Radiografia + 3 Livelli LOTS→HOTS)</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Ho eseguito prima la <strong>Radiografia</strong> per distinguere le barriere di formato dagli obiettivi cognitivi.</li><li><span class="chk">☐</span> Ogni consegna contiene <strong>una sola azione</strong> scritta in forma attiva e affermativa diretta.</li><li><span class="chk">☐</span> La verifica parte con un esercizio rassicurante (<code>LOTS</code>) e include almeno <strong>un quesito <code>HOTS</code> guidato</strong> (<em>sentence starter</em>).</li><li><span class="chk">☐</span> L&#x27;impaginazione in Google Docs usa <strong>Lexend 13 pt</strong>, allineamento a sinistra e spazio comodo di scrittura.</li><li><span class="chk">☐</span> Ho salvato il file nella cartella <code>Kit_Inclusione_[Pseudonimo]</code> con <strong>zero dati identificativi</strong>.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 6</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -658,13 +703,9 @@ PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / di
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -814,7 +855,6 @@ PASSO 2 (Adattamento): trasforma la prova in versione [SCEGLI: equipollente / di
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N0 — Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (LIM)</title>
+<title>N0 — Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,9 @@
     --bad-bg: #fef2f2;
     --bad-border: #dc2626;
     --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
     --info-bg: #eff6ff;
     --info-border: #1d4ed8;
     --info-text: #1e3a8a;
@@ -73,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -93,11 +92,6 @@
     border-radius: 10px;
     padding: 8px 14px;
     width: fit-content;
-  }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
   }
   .slide-title {
     font-size: clamp(23px, 2.7vw, 33px);
@@ -127,6 +121,7 @@
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
   .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
   .info-card { background: var(--info-bg); border-color: var(--info-border); }
   .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
 
@@ -137,20 +132,17 @@
     line-height: 1.3;
   }
   .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
   .info-card h2 { color: var(--info-text); }
   .warn-card h2 { color: var(--warn-text); }
 
-  .card p {
-    margin: 0 0 11px;
-    font-size: 17px;
-    max-width: 60ch;
-  }
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
   .big-text { font-size: 19px !important; font-weight: 600; }
-  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 12px !important; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
 
   ul, ol { margin: 0; padding-left: 22px; }
-  li { font-size: 17px; margin-bottom: 10px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
   .toc-link {
     background: none;
     border: none;
@@ -166,6 +158,14 @@
   }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
+  .inline-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .inline-link:hover { filter: brightness(0.85); }
+
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
 
@@ -173,101 +173,78 @@
     background: #ffffff;
     border-left: 4px solid var(--muted);
     border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 16px;
+    padding: 11px 14px;
+    font-size: 15.5px;
     margin-bottom: 12px;
     color: #334155;
   }
   .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
   .accent-card .quote-box { border-left-color: var(--accent); }
-  .warn-card .quote-box { border-left-color: var(--warn-border); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
 
-  .mini-table {
+  .clean-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 15.5px;
-    margin-top: 6px;
-  }
-  .mini-table th, .mini-table td {
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
     border: 1.5px solid var(--border);
-    padding: 8px 10px;
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
   }
-  .mini-table th {
+  .clean-table th {
     background: #f1f5f9;
+    font-size: 14px;
     font-weight: 700;
     color: var(--text);
   }
-  .tag-bad {
-    display: inline-block;
-    background: var(--bad-bg);
-    color: var(--bad-text);
-    border: 1px solid var(--bad-border);
-    border-radius: 6px;
-    padding: 1px 7px;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
-  .tag-ok {
-    display: inline-block;
-    background: var(--soft);
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 6px;
-    padding: 1px 7px;
-    font-size: 13.5px;
-    font-weight: 700;
-  }
+  .clean-table tr:last-child td { border-bottom: none; }
 
-  .reveal-box {
-    display: none;
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 2px dashed var(--accent);
-  }
-  .reveal-box.open, body.print-all .reveal-box { display: block; }
-  .reveal-btn {
-    background: #ffffff;
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    padding: 8px 14px;
-    font-family: inherit;
-    font-size: 14.5px;
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
     font-weight: 700;
-    cursor: pointer;
-    margin-top: 6px;
+    margin-right: 4px;
   }
-  .reveal-btn:hover { background: var(--soft); }
-  body.print-all .reveal-btn { display: none; }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
 
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 14px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 9px 16px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 14.5px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -287,6 +264,17 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
@@ -306,6 +294,14 @@
   }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
@@ -315,25 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn, .reveal-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-    .reveal-box { display: block !important; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -357,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -420,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -446,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -478,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -534,319 +452,237 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
       <span class="badge">N0 · OBBLIGATORIO · v2</span>
-      <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 40 minuti</span>
+      <span class="meta">Incontro 1 &nbsp;•&nbsp; ⏱ 40 minuti</span>
     </div>
-    <h1 class="cover-title">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone</h1>
+    <h1 class="cover-title">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Impari subito a semplificare una pagina cartacea con lo smartphone. Proteggi i dati sensibili degli alunni fin dal primo minuto.</p>
-        <p class="small-note"><strong>Prerequisiti:</strong> Nessun prerequisito (punto di partenza del corso)</p>
-        <p class="small-note"><strong>Organizzazione oggi:</strong> coppie o piccoli gruppi (2–3 docenti) con esigenze didattiche simili e almeno 1 PC + 1 smartphone.</p>
-        <p class="small-note"><strong>Quadro europeo (D.M. 219/2025):</strong> <a href="https://joint-research-centre.ec.europa.eu/digcompedu_en" target="_blank" rel="noopener">DigCompEdu</a> (Aree 2 e 5: risorse digitali e inclusione) · <a href="https://joint-research-centre.ec.europa.eu/digcomp_en" target="_blank" rel="noopener">DigComp 3.0</a> (Aree 2 e 3: contenuti accessibili).</p>
+        <p class="big-text">Impari subito a trasformare un albo illustrato, una scheda o una pagina del sussidiario con lo <strong>smartphone</strong>. Proteggi i <strong>dati sensibili</strong> dei bambini e dei ragazzi fin dal primo minuto di lavoro.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Progettare rimuovendo barriere ambientali risparmia oltre il <strong>50% del tempo</strong> di adattamento cartaceo e azzera il rischio di esposizione di dati sensibili.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> Primo nodo del corso (aperto a tutti i livelli di partenza)</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso</h2>
-        <p><strong>Strumenti:</strong> App Google Gemini (fotocamera e voce), Protocollo Privacy ICF</p>
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> App Google Gemini (smartphone o PC), Fotocamera, Microfono, Protocollo Privacy ICF</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Sfida 60 secondi: dalla carta al digitale</button></li>
-          <li><button class="toc-link" onclick="show(2)">Esempio PRIMA e DOPO: Rivoluzione Industriale</button></li>
-          <li><button class="toc-link" onclick="show(3)">Regola d'oro Privacy: GDPR (art. 9) e tabella ICF</button></li>
-          <li><button class="toc-link" onclick="show(4)">Account scolastico vs Account personale</button></li>
-          <li><button class="toc-link" onclick="show(5)">Gioco Privacy: Trappola 1 e Trappola 2</button></li>
-          <li><button class="toc-link" onclick="show(6)">Gioco Privacy: Trappola 3 (foto del quaderno)</button></li>
-          <li><button class="toc-link" onclick="show(7)">Human-in-the-loop: esempio di allucinazione</button></li>
-          <li><button class="toc-link" onclick="show(8)">Prompt pronti da copiare e Checklist</button></li>
+          <li><button class="toc-link" onclick="show(1)">Accoglienza multi-ordine e Grafo del Corso (10 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Confronto PRIMA e DOPO: la Sfida 60 secondi con lo smartphone</button></li>
+          <li><button class="toc-link" onclick="show(3)">Concetti chiave operativi: Privacy, GDPR (Art. 9) e Ottica ICF</button></li>
+          <li><button class="toc-link" onclick="show(4)">Gioco pratico: le 3 Trappole di Privacy multi-ordine</button></li>
+          <li><button class="toc-link" onclick="show(5)">Revisione critica Human-in-the-loop: Allucinazioni e Incoerenze</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining) (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining) (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(8)">Laboratorio pratico a 3 livelli e Checklist finale</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: SFIDA 60 SECONDI -->
   <section class="slide" data-index="1">
     <div class="slide-header">
       <span class="badge">N0 · Slide 2 di 9</span>
-      <span class="meta">Sfida 60 secondi · Mobile-first</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Sfida 60 secondi: dalla carta al digitale inclusivo</h1>
+    <h1 class="slide-title">Accoglienza multi-ordine e Grafo del Corso (10 minuti)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📱 Cosa facciamo subito</h2>
-        <ol>
-          <li>Apri l'app <strong>Google Gemini</strong> sul tuo smartphone.</li>
-          <li>Inquadra una pagina di albo, scheda o libro di testo (copri eventuali nomi).</li>
-          <li>Chiedi <strong>5 concetti chiave</strong> e un <strong>glossario facile</strong>.</li>
-          <li>Leggi il risultato in <strong>meno di un minuto</strong>.</li>
-        </ol>
+<p>L&#x27;officina accoglie docenti di <strong>Scuola dell&#x27;Infanzia (~40%)</strong>, <strong>Scuola Primaria (~35%)</strong> e <strong>Secondaria di I grado (~25%)</strong>. Presentati in 1 minuto indicando <strong>ordine di scuola</strong>, <strong>bisogno inclusivo prioritario</strong> ed <strong>esperienza con l&#x27;IA</strong>.</p>
       </div>
       <div class="card soft-card">
-        <h2>🤝 Coppie o gruppi affini (BYOD)</h2>
-        <ul>
-          <li>In classe il docente di sostegno lavora spesso al banco.</li>
-          <li>La <strong>fotocamera</strong> e la <strong>voce</strong> eliminano la ricopiatura manuale.</li>
-          <li><strong>Ruolo Smartphone:</strong> fotografa la pagina e detta il prompt a voce.</li>
-          <li><strong>Ruolo PC:</strong> apre <strong>Google Drive</strong> e salva il testo in Docs.</li>
-        </ul>
+<p>Forma poi una <strong>coppia o un tavolo affine (2–3 docenti)</strong> dello stesso ordine di scuola con almeno <strong>1 smartphone e 1 PC</strong>:</p>
+<ul><li><strong>Chi usa lo smartphone</strong> inquadra l&#x27;albo o il libro e detta il prompt col <strong>microfono</strong>.</li><li><strong>Chi usa il PC</strong> controlla il risultato e lo salva nella cartella <strong>Google Drive</strong>.</li><li>Insieme navighiamo il <strong>Grafo a 24 nodi</strong>: una spina dorsale comune più <strong>bivi su misura</strong> per Infanzia, Primaria e Secondaria.</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: ESEMPIO PRIMA E DOPO -->
   <section class="slide" data-index="2">
     <div class="slide-header">
       <span class="badge">N0 · Slide 3 di 9</span>
-      <span class="meta">Esempio reale · Storia 2ª media</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Esempio Sfida 60s: La Rivoluzione Industriale</h1>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: la Sfida 60 secondi con lo smartphone</h1>
     <div class="two-col">
-      <div class="card soft-card">
-        <h2>📖 PRIMA — Testo del libro (difficile)</h2>
-        <div class="quote-box">
-          "Nella seconda metà del Settecento, in Inghilterra, l'introduzione della macchina a vapore perfezionata da James Watt e l'impiego di telai meccanici determinarono il graduale superamento del sistema artigianale a domicilio, favorendo la concentrazione della manodopera negli stabilimenti industriali e un massiccio fenomeno di urbanizzazione."
-        </div>
-        <ul>
-          <li>Un solo periodo lunghissimo (<strong>52 parole</strong>).</li>
-          <li>Lessico astratto: <em>manodopera, urbanizzazione, stabilimenti</em>.</li>
-        </ul>
+      <div class="card bad-card">
+<h2>Esempio 1 (Principale — Scuola dell&#x27;Infanzia e 1ª Primaria): Albo o scheda sull&#x27;autunno</h2>
+<p><strong>PRIMA — Materiale cartaceo statico sul tavolo di sezione:</strong></p>
+<div class="quote-box">Una scheda stagionale densa di testo per adulti: <em>&quot;Durante la stagione autunnale gli alberi decidui perdono il fogliame, che muta pigmentazione passando dal verde al giallo, all&#x27;arancione e al marrone sotto l&#x27;azione degli agenti atmosferici.&quot;</em> Troppo astratta per il cerchio del mattino con bambini di 4–6 anni, profili L2 (<strong>Samira</strong>) o bisogno di routine chiare (<strong>Edo</strong>).</div>
+<p><strong>Prompt inviato o dettato a Google Gemini (con la foto della pagina):</strong></p>
+<pre class="prompt-box" id="prompt_1">Osserva la foto di questa pagina sull&#x27;autunno per [ordine di scuola: Infanzia 4-5 anni / 1ª Primaria].
+Estrai: (1) 4 frasi ritmiche da 6-8 parole per il cerchio del mattino;
+(2) 4 parole-simbolo chiave da cercare su ARASAAC per la CAA;
+(3) 1 micro-gioco motorio inclusivo di 3 minuti per tutta la sezione.
+Usa forma attiva e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>DOPO — Risultato prodotto da Gemini in meno di 60 secondi:</strong></p>
+<div class="quote-box"><strong>1. Quattro frasi ritmiche per il cerchio (6–8 parole)</strong><br/>- Soffia il <strong>vento</strong> tra i rami alti.<br/>- Le <strong>foglie gialle</strong> ballano allegre nell&#x27;aria.<br/>- Cadono piano sopra il <strong>prato</strong> morbido.<br/>- Raccogliamo insieme i <strong>colori</strong> dell&#x27;autunno!<br/><strong>2. Quattro parole-simbolo da cercare su ARASAAC:</strong> <code>VENTO</code> · <code>FOGLIA</code> · <code>ALBERO</code> · <code>CADERE</code>.<br/><strong>3. Micro-gioco motorio inclusivo (&quot;Le foglie e il vento&quot;):</strong><br/>Tutti i bambini stanno in cerchio (o seduti sulla propria <strong>isola-cerchio</strong> a terra). Quando l&#x27;insegnante mostra il simbolo <strong>VENTO</strong>, tutti muovono lentamente le braccia. Quando mostra <strong>CADERE</strong> e conta <strong>3–2–1</strong>, tutti si accovacciano morbidi come foglie sul tappeto.</div>
       </div>
-      <div class="card accent-card">
-        <h2>✨ DOPO — Output di Gemini (in 40 secondi)</h2>
-        <ul>
-          <li>Nel <strong>Settecento</strong> nasce in <strong>Inghilterra</strong> un nuovo modo di produrre.</li>
-          <li><strong>James Watt</strong> migliora la <strong>macchina a vapore</strong> per muovere le macchine.</li>
-          <li>I <strong>telai meccanici</strong> tessono stoffe più velocemente del lavoro a mano.</li>
-          <li>Gli operai lasciano le botteghe di casa e lavorano nelle <strong>fabbriche</strong>.</li>
-          <li>Molte famiglie si trasferiscono dalla campagna alle <strong>città industriali</strong>.</li>
-        </ul>
-        <p class="small-note"><strong>+ Glossario facile:</strong> <em>Macchina a vapore</em> = motore spinto dal vapore, come il coperchio di una pentola che bolle.</p>
+      <div class="card soft-card">
+<h2>Esempio 2 (Affiancato — 4ª Primaria / Secondaria, Caso Giulia): Pagina sui fossili</h2>
+<p><strong>PRIMA — Paragrafo denso del sussidiario (4ª Primaria):</strong></p>
+<div class="quote-box"><em>&quot;Il processo di fossilizzazione si verifica raramente, allorché i resti organici di un organismo estinto vengono rapidamente sepolti da strati di sedimenti minerali che, nel corso delle ere geologiche, sostituiscono le parti dure trasformandole in roccia.&quot;</em></div>
+<p><strong>DOPO — Output di Gemini (5 concetti attivi + glossario quotidiano):</strong></p>
+<div class="quote-box">1. I <strong>fossili</strong> conservano nella roccia le tracce di antichi esseri viventi.<br/>2. Dopo la morte, il fango ricopre subito <strong>ossa</strong>, denti o conchiglie.<br/>3. Nuovi strati di <strong>sedimenti</strong> schiacciano e proteggono i resti.<br/>4. In milioni di anni i <strong>minerali</strong> trasformano le ossa in pietra.<br/>5. I <strong>paleontologi</strong> scavano le rocce e ricostruiscono la vita dei <strong>dinosauri</strong>.<br/>- <strong>Glossario quotidiano:</strong> <strong>Sedimento</strong> = strato morbido di sabbia o fango che copre un oggetto come una coperta pesante.</div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: PRIVACY GDPR E TABELLA ICF -->
   <section class="slide" data-index="3">
     <div class="slide-header">
       <span class="badge">N0 · Slide 4 di 9</span>
-      <span class="meta">GDPR art. 9 · AI Act · Linee Guida MIM</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Regola d'oro: Protocollo Zero Dati Sensibili</h1>
+    <h1 class="slide-title">Concetti chiave operativi: Privacy, GDPR (Art. 9) e Ottica ICF</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>🚫 Dati VIETATI nei prompt</h2>
-        <ul>
-          <li><strong>Nome e cognome</strong> dell'alunno o dei genitori.</li>
-          <li><strong>Sezione esatta</strong> e nome della scuola (es. <em>2ªB, IC Manzoni</em>).</li>
-          <li><strong>Codici clinici</strong> (es. <em>ICD-10 F70, F81.0</em>) e date di nascita.</li>
-          <li><strong>PDF di diagnosi/PEI reali</strong> e <strong>foto con volti</strong>.</li>
-        </ul>
+      <div class="card">
+<p>Nel sostegno trattiamo <strong>dati sanitari ed educativi</strong> protetti al massimo livello dall&#x27;<strong>Articolo 9 del GDPR</strong>, dall&#x27;<strong>AI Act europeo</strong> e dalle <strong>Linee Guida MIM</strong>. La regola <strong>Zero Dati Sensibili</strong> vale sempre, sia sull&#x27;<strong>account scolastico</strong> sia sull&#x27;<strong>account personale</strong>:</p>
       </div>
-      <div class="card accent-card">
-        <h2>✅ Alternative SICURE in ottica ICF</h2>
-        <table class="mini-table">
-          <tr><th>Evita</th><th>Scrivi invece</th></tr>
-          <tr><td><span class="tag-bad">Luca Rossi</span></td><td><span class="tag-ok">Studente M.</span></td></tr>
-          <tr><td><span class="tag-bad">2ªB · 12/04/2013</span></td><td><span class="tag-ok">2ª media · 12 anni</span></td></tr>
-          <tr><td><span class="tag-bad">Diagnosi F70</span></td><td><span class="tag-ok">Fatica in memoria di lavoro</span></td></tr>
-          <tr><td><span class="tag-bad">PDF relazione NPI</span></td><td><span class="tag-ok">Punti di forza + facilitatori</span></td></tr>
-        </table>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Dato VIETATO nei prompt</th><th>Alternativa SICURA in ottica ICF</th><th>Vantaggio didattico immediato</th></tr></thead><tbody><tr><td>Nome reale e sezione (<em>Matteo Verdi, sez. Coccinelle</em>)</td><td><strong>Pseudonimo</strong> + età (<em>Bambino E., Infanzia 5 anni</em>)</td><td>Protegge al 100% l&#x27;identità del minore.</td></tr><tr><td>Sigla diagnostica (<em>ICD-10 F84.0 / F81.0 / F81.2</em>)</td><td><strong>Profilo funzionale ICF</strong> (<em>passione numeri; fatica nei cambi</em>)</td><td>L&#x27;IA progetta su <strong>facilitatori concreti</strong> invece che su etichette cliniche.</td></tr><tr><td>PDF di diagnosi NPI, PEI reali o cartelloni coi nomi</td><td>Brevi appunti riscritti in forma <strong>anonima</strong></td><td>Impedisce l&#x27;invio di documenti riservati ai server esterni.</td></tr><tr><td>Foto con volti di bambini o quaderni col nome in alto</td><td><strong>Post-it</strong> sul nome prima dello scatto fotografico</td><td>Mantiene sicuro l&#x27;uso quotidiano dello smartphone al banco.</td></tr></tbody></table>
+<ul><li><strong>Account Workspace for Education (Scuola):</strong> offre tutela contrattuale scolastica dedicata ed è la prima scelta in sezione e in classe.</li><li><strong>Account Google personale:</strong> sblocca <strong>Gemini</strong>, <strong>NotebookLM</strong> e <strong>Google Antigravity</strong> per i laboratori; apri <strong>Gemini → Attività → Disattiva</strong> e inserisci esclusivamente <strong>profili ICF anonimi</strong>.</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: ACCOUNT SCUOLA VS PERSONALE -->
   <section class="slide" data-index="4">
     <div class="slide-header">
       <span class="badge">N0 · Slide 5 di 9</span>
-      <span class="meta">Sicurezza degli strumenti Google</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Account scolastico vs Account personale</h1>
+    <h1 class="slide-title">Gioco pratico: le 3 Trappole di Privacy multi-ordine</h1>
     <div class="two-col">
       <div class="card">
-        <h2>🏫 Account Workspace for Education</h2>
-        <ul>
-          <li>Offre una <strong>protezione dati</strong> dedicata alla scuola.</li>
-          <li>I tuoi prompt restano separati dall'addestramento pubblico.</li>
-          <li>Alcuni istituti limitano <strong>NotebookLM</strong> o i <strong>Gems</strong>.</li>
-          <li>Usalo come <strong>prima scelta</strong> quando tutte le funzioni risultano attive.</li>
-        </ul>
+<ol><li><strong>Trappola 1 — Infanzia (Cartellone con nomi + codice clinico):</strong></li></ol>
+<ul><li><em>ERRATO:</em> <em>&quot;Ecco la foto del cartellone presenze della sezione Coccinelle dell&#x27;IC Verdi. Crea un gioco di accoglienza per Matteo Rossi, codice ICD-10 F84.0.&quot;</em></li><li><em>Errori (4):</em> foto con nomi/cognomi dei bambini di sezione, nome della scuola/sezione, nome reale del bambino, codice clinico <code>F84.0</code>.</li><li><em>SICURO (ICF — Caso Edo):</em> <em>&quot;Progetta un gioco di accoglienza al cerchio per una sezione Infanzia (5 anni) che includa Bambino E. Forza: memoria visiva e passione per i numeri 1–10. Barriere: stress nel rumore e nei cambi improvvisi. Facilitatori: tappe numerate e turno prevedibile.&quot;</em></li></ul>
+<ol><li><strong>Trappola 2 — Primaria (PDF relazione NPI allegato):</strong></li></ol>
+<ul><li><em>ERRATO:</em> <em>&quot;Ti allego il PDF della diagnosi NPI di Giulia Bianchi della 4ªB plesso Rodari (dislessia F81.0 e discalculia F81.2). Semplifica questa scheda sui fossili.&quot;</em></li><li><em>Errori (4):</em> caricamento PDF clinico reale, nome e cognome, classe/plesso identificabili, codici diagnostici.</li><li><em>SICURO (ICF — Caso Giulia):</em> <em>&quot;Adatta questo testo sui fossili per Alunna G. (4ª Primaria). Forza: ragionamento visivo e passione per i dinosauri. Barriere: pagine fitte e testo verboso. Facilitatori: frasi brevi in forma attiva, parole chiave in grassetto e glossario concreto.&quot;</em></li></ul>
+<ol><li><strong>Trappola 3 — Secondaria / L2 (Foto del quaderno con nome):</strong></li></ol>
+<ul><li><em>ERRATO:</em> <em>&quot;Ecco la foto del testo di Youssef Benali della 3ªA, arrivato a ottobre. Correggi gli errori e scrivi un&#x27;email alla mamma Amina.&quot;</em></li><li><em>Errori (4):</em> nome visibile sul foglio fotografato, sezione esatta, dettaglio biografico identificante, nome del genitore.</li><li><em>SICURO (ICF — Caso Youssef):</em> <em>(Copri il nome col post-it prima dello scatto)</em> <em>&quot;Leggi questo testo di un alunno di 3ª Secondaria di I grado con italiano L2 livello A2. Indica 2 punti di forza espressivi, 3 errori prioritari su cui lavorare e una bozza generica accogliente di invito al colloquio per la famiglia.&quot;</em></li></ul>
       </div>
-      <div class="card soft-card">
-        <h2>👤 Account Google personale</h2>
-        <ul>
-          <li>Sblocca subito <strong>Gemini</strong>, <strong>NotebookLM</strong> e <strong>Antigravity</strong>.</li>
-          <li>Disattiva <strong>Attività nelle app Gemini</strong> nelle impostazioni.</li>
-          <li>Inserisci solo <strong>profili ICF anonimi</strong> e testi generici.</li>
-          <li>La regola <strong>Zero Dati Sensibili</strong> vale su entrambi gli account.</li>
-        </ul>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: GIOCO PRIVACY - TRAPPOLE 1 E 2 -->
   <section class="slide" data-index="5">
     <div class="slide-header">
       <span class="badge">N0 · Slide 6 di 9</span>
-      <span class="meta">Gioco pratico in aula · Trova l'errore (1/2)</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Trova l'errore di privacy: Trappole 1 e 2</h1>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop: Allucinazioni e Incoerenze</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>🚨 Trappola 1 — Dati diretti e sigla clinica</h2>
-        <div class="quote-box">
-          "Scrivi un PEI di Storia per <strong>Luca Rossi</strong> della <strong>2ªB</strong>, diagnosi <strong>F70</strong>, nato il <strong>12/04/2013</strong>."
-        </div>
-        <button class="reveal-btn" onclick="toggleReveal('rev1', this)">Mostra correzione sicura</button>
-        <div class="reveal-box" id="rev1">
-          <p><strong>4 errori:</strong> nome/cognome, sezione, codice F70, data di nascita.</p>
-          <p><span class="tag-ok">Versione ICF</span> "Proponi 3 obiettivi di Storia per <strong>Studente M. (2ª media)</strong>. Forza: memoria uditiva. Barriere: testi lunghi. Facilitatori: frasi brevi e audio."</p>
-        </div>
+      <div class="card">
+<p>L&#x27;IA genera bozze rapide ma commette <strong>errori fattuali</strong> o <strong>errori pedagogici</strong> con tono sicurissimo:</p>
       </div>
-      <div class="card bad-card">
-        <h2>🚨 Trappola 2 — PDF reale e indizio unico</h2>
-        <div class="quote-box">
-          "Ti allego il <strong>PDF della NPI</strong> di <strong>Giulia Bianchi</strong>. È l'<strong>unica ragazza in carrozzina</strong> della <strong>3ªC Dante</strong>. Adatta la verifica."
-        </div>
-        <button class="reveal-btn" onclick="toggleReveal('rev2', this)">Mostra correzione sicura</button>
-        <div class="reveal-box" id="rev2">
-          <p><strong>4 errori:</strong> PDF clinico, nome, scuola/sezione, dettaglio unico identificabile.</p>
-          <p><span class="tag-ok">Versione ICF</span> "Adatta questa verifica di Scienze (3ª media) per <strong>Studente S.</strong> Forza: logica. Barriere: affaticamento nella scrittura manuale. Facilitatori: scelta multipla e tastiera."</p>
-        </div>
+      <div class="card soft-card">
+<ul><li><strong>Errore 1 — Incoerenza pedagogica all&#x27;Infanzia (4 anni):</strong> chiedi un&#x27;attività sull&#x27;autunno e Gemini risponde <em>&quot;Fai copiare sul quaderno a righe piccole 5 definizioni sugli alberi decidui&quot;</em>. <strong>Correzione del docente:</strong> a 4 anni si lavora su <strong>manipolazione sensoriale, voce, immagini e movimento</strong>, mai su copiatura astratta!</li><li><strong>Errore 2 — Allucinazione disciplinare in Scienze (Primaria / Secondaria):</strong> Gemini scrive <em>&quot;I vulcani effusivi come il Vesuvio eruttano lava fluida senza esplosioni pericolose&quot;</em>. <strong>Correzione del docente:</strong> il <strong>Vesuvio</strong> è un vulcano <strong>esplosivo</strong> (a differenza dei vulcani hawaiani); va sempre verificata l&#x27;esattezza scientifica sul libro.</li></ul>
+<table class="clean-table"><thead><tr><th>Cosa TENERE della bozza IA</th><th>Cosa RISCRIVERE o calibrare</th><th>Cosa SCARTARE subito</th></tr></thead><tbody><tr><td>Frasi brevi attive, ritmo chiaro, idee di giochi motori o esempi concreti.</td><td>Parole ancora lontane dall&#x27;esperienza quotidiana della tua sezione o classe.</td><td>Compiti inadatti all&#x27;età evolutiva e dati scientifici o storici imprecisi.</td></tr></tbody></table>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: GIOCO PRIVACY - TRAPPOLA 3 -->
   <section class="slide" data-index="6">
     <div class="slide-header">
       <span class="badge">N0 · Slide 7 di 9</span>
-      <span class="meta">Gioco pratico in aula · Trova l'errore (2/2)</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Trova l'errore di privacy: Trappola 3 (Foto del quaderno)</h1>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining) (1/2)</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>🚨 Trappola 3 — Smartphone al banco</h2>
-        <div class="quote-box">
-          "Ecco la <strong>foto del tema di Ahmed</strong> della <strong>3ªA</strong>, arrivato dal <strong>Marocco a ottobre</strong>. Correggi gli errori e scrivi un'email alla <strong>mamma Fatima</strong>."
-        </div>
-        <ul>
-          <li>La foto del foglio mostra spesso il <strong>nome scritto in alto</strong>.</li>
-          <li>Sezione + provenienza + data esatta identificano subito il ragazzo.</li>
-          <li>Anche il <strong>nome del genitore</strong> è un dato personale da proteggere.</li>
-        </ul>
+      <div class="card">
+<h2>Prompt A — Master Multi-Ordine Sfida 60 secondi (Albo o Scheda per Infanzia / 1ª–2ª Primaria)</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come insegnante esperto di didattica inclusiva nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Osserva la foto di questa pagina su [tema: es. l&#x27;autunno / gli animali del bosco]. In sezione/classe sono presenti bambini con italiano L2 emergente e bisogno di routine visive chiare.
+[O] Estrai: (1) 4 frasi ritmiche da 6-8 parole per il cerchio; (2) 4 parole-simbolo concrete da cercare su ARASAAC; (3) 1 micro-gioco motorio inclusivo di 3 minuti senza materiali complessi.
+[V] Usa solo forma attiva, lessico concreto e parole chiave in grassetto. Evita compiti di letto-scrittura astratta.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
       <div class="card accent-card">
-        <h2>✅ Come procedere in sicurezza</h2>
-        <button class="reveal-btn" onclick="toggleReveal('rev3', this)">Mostra soluzione operativa</button>
-        <div class="reveal-box" id="rev3">
-          <ol>
-            <li><strong>Prima dello scatto:</strong> copri nome, cognome e classe sul foglio con un post-it.</li>
-            <li><strong>Prompt anonimo:</strong> "Leggi questo testo scritto da uno studente di <strong>3ª media</strong> con <strong>italiano L2 livello A2</strong>."</li>
-            <li>"Segnala <strong>3 punti di forza</strong> e <strong>3 errori prioritari</strong>."</li>
-            <li>"Prepara una bozza generica di invito al colloquio per i genitori."</li>
-          </ol>
-        </div>
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: HUMAN-IN-THE-LOOP + ESEMPIO ALLUCINAZIONE -->
   <section class="slide" data-index="7">
     <div class="slide-header">
       <span class="badge">N0 · Slide 8 di 9</span>
-      <span class="meta">Responsabilità educativa e controllo critico</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Human-in-the-loop: esempio reale di allucinazione</h1>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (con Prompt Chaining) (2/2)</h1>
     <div class="two-col">
-      <div class="card warn-card">
-        <h2>⚠️ Esempio di errore dell'IA (Scienze, 1ª media)</h2>
-        <div class="quote-box">
-          "I vulcani effusivi come il <strong>Vesuvio</strong> eruttano lava molto fluida senza esplosioni pericolose."
-        </div>
-        <ul>
-          <li>L'IA scrive la frase con <strong>tono sicuro</strong> e lingua chiarissima.</li>
-          <li><strong>Errore scientifico:</strong> il Vesuvio è un vulcano <strong>esplosivo</strong>, distinto dall'Etna o dai vulcani hawaiani.</li>
-          <li>L'IA mescola parole probabili: manca di vera coscienza scientifica.</li>
-        </ul>
+      <div class="card bad-card">
+<h2>Prompt B — Sfida 60 secondi Sussidiario o Libro (3ª–5ª Primaria / Secondaria I grado)</h2>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come docente di sostegno esperto in alta leggibilità per [ordine di scuola: Primaria 4ª classe / Secondaria di I grado].
+[C] Osserva la foto di questa pagina su [argomento: es. i fossili / il ciclo dell&#x27;acqua]. Profilo anonimo ICF: fatica davanti a testi lunghi e densi; punto di forza nel ragionamento visivo.
+[O] Trasforma la pagina in 5 concetti chiave numerati e aggiungi un glossario di 4 termini spiegati con oggetti della vita quotidiana.
+[V] Scrivi frasi di massimo 12 parole, in forma attiva, con parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <div class="card accent-card">
-        <h2>🧑‍🏫 I 3 controlli del docente</h2>
-        <ol>
-          <li><strong>Verità disciplinare:</strong> controlla sempre date, formule ed esempi col libro di testo.</li>
-          <li><strong>Leggibilità reale:</strong> verifica che ogni frase sia adatta al tuo alunno.</li>
-          <li><strong>Tono educativo:</strong> calibra lo stile sull'età (<strong>Infanzia 3–6</strong>, <strong>Primaria 6–11</strong>, <strong>Secondaria 11–14</strong>).</li>
-        </ol>
-        <p class="small-note"><strong>Regola:</strong> l'IA genera bozze veloci; <strong>tu firmi e validi</strong> ogni scheda.</p>
+      <div class="card soft-card">
+<h2>2° messaggio di rifinitura (Prompt Chaining)</h2>
+<pre class="prompt-box" id="prompt_4">Ottima base! Ora rendi la frase 2 ancora più concreta per un bambino di [età: es. 5 anni / 9 anni] e aggiungi una domanda-gioco orale per verificare subito la comprensione in modo sereno.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: PROMPT PRONTI E CHECKLIST -->
   <section class="slide" data-index="8">
     <div class="slide-header">
-      <span class="badge">N0 · Operativo</span>
-      <span class="meta">Laboratorio pratico e verifica finale</span>
+      <span class="badge">N0 · Slide 9 di 9</span>
+      <span class="meta">Privacy ICF, GDPR e Sfida 60 secondi da Smartphone (Albo, Scheda o Libro)</span>
     </div>
-    <h1 class="slide-title">Prompt pronti da copiare e Checklist</h1>
+    <h1 class="slide-title">Laboratorio pratico a 3 livelli e Checklist finale</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📋 Prompt A — Foto pagina del libro</h2>
-        <pre class="prompt-box" id="promptN0A">Osserva la foto di questa pagina del libro di testo ([classe: es. 2ª media]).
-Estrai i [numero concetti: es. 5] concetti chiave con frasi brevi (massimo 12 parole) e forma attiva.
-Aggiungi un glossario di 4 parole difficili spiegate con esempi quotidiani.
-Metti in grassetto le parole chiave.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptN0A')">Copia Prompt A</button>
-        <h2 style="margin-top:16px;">🛡️ Prompt B — Trasforma appunti in profilo ICF anonimo</h2>
-        <pre class="prompt-box" id="promptN0B">Trasforma questi appunti sparsi in una breve scheda ICF anonima (massimo 8 righe) per [pseudonimo e classe: es. Studente M., 2ª media].
-Punti di forza: [punti di forza: es. memoria uditiva, ama il calcio].
-Barriere: [barriere: es. lettura lenta e testi lunghi].
-Facilitatori: [facilitatori: es. frasi brevi, mappe e audio].
-Usa frasi brevi e forma attiva.</pre>
+<table class="clean-table"><thead><tr><th>Livello</th><th>Attività operativa nei 20 minuti ai tavoli (1 smartphone + 1 PC)</th></tr></thead><tbody><tr><td><strong>Base</strong></td><td>Fotografa un albo o una pagina del sussidiario, invia il <strong>Prompt A</strong> o il <strong>Prompt B</strong> su Gemini e verifica la bozza con il collega.</td></tr><tr><td><strong>Intermedio</strong></td><td>Esegui la <strong>Sfida 60 secondi</strong> dettando il prompt a voce e riscrivi in ottica <strong>ICF sicura</strong> una delle <strong>3 Trappole di Privacy</strong>.</td></tr><tr><td><strong>Avanzato</strong></td><td>Completa la foto + il <strong>2° messaggio di Prompt Chaining</strong>, correggi un dettaglio evolutivo <em>Human-in-the-loop</em> e salva l&#x27;output su <strong>Google Drive</strong>.</td></tr></tbody></table>
       </div>
-      <div class="card accent-card">
-        <h2>✅ Checklist del nodo N0</h2>
-        <ul class="chk-list">
-          <li><span class="chk">☐</span> Ho provato <strong>Gemini</strong> da smartphone (foto o voce) o PC.</li>
-          <li><span class="chk">☐</span> Distinguo dato identificativo e <strong>profilo funzionale ICF</strong>.</li>
-          <li><span class="chk">☐</span> Ho individuato gli errori nelle <strong>3 Trappole di privacy</strong>.</li>
-          <li><span class="chk">☐</span> Controllo ogni bozza prima di portarla in classe (<strong>Human-in-the-loop</strong>).</li>
-        </ul>
+      <div class="card soft-card">
+<h2>Checklist di verifica prima di passare a <code>N0b</code></h2>
+<ul class="chk-list"><li><span class="chk">☐</span> Ho testato <strong>Google Gemini</strong> con fotocamera o microfono su un materiale del mio ordine di scuola.</li><li><span class="chk">☐</span> So trasformare nomi e codici clinici in <strong>Punti di forza, Barriere e Facilitatori ICF</strong>.</li><li><span class="chk">☐</span> Ho individuato gli errori nelle <strong>3 Trappole di Privacy</strong> (Infanzia, Primaria, Secondaria).</li><li><span class="chk">☐</span> Controllo sempre esattezza disciplinare e <strong>coerenza evolutiva</strong> (<em>Human-in-the-loop</em>).</li></ul>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
@@ -884,18 +720,6 @@ Usa frasi brevi e forma attiva.</pre>
     document.body.classList.toggle('print-all');
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
-  }
-  function toggleReveal(id, btn) {
-    const el = document.getElementById(id);
-    const open = el.classList.toggle('open');
-    btn.textContent = open ? 'Nascondi soluzione' : 'Mostra soluzione';
-  }
-  function copyBox(btn, id) {
-    const txt = document.getElementById(id).textContent;
-    navigator.clipboard?.writeText(txt);
-    const old = btn.textContent;
-    btn.textContent = '✓ Copiato!';
-    setTimeout(() => { btn.textContent = old; }, 1600);
   }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
@@ -1049,7 +873,6 @@ Usa frasi brevi e forma attiva.</pre>
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N4b — Quiz Digitali Accessibili e Ramificati con Scaffolding (LIM)</title>
+<title>N4b — N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #37474f;
-    --soft: #eceff1;
+    --accent: #475569;
+    --soft: #f1f5f9;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,147 +452,225 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N4b · FOGLIA / EXTRA</span>
-        <span class="meta">Incontro 3 · Foglia ai Tavoli &nbsp;•&nbsp; ⏱ 45 minuti</span>
+
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N4b · FOGLIA AI TAVOLI (3–14 anni) · v2</span>
+      <span class="meta">Incontro 3 &nbsp;•&nbsp; ⏱ 45 minuti</span>
+    </div>
+    <h1 class="cover-title">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Trasformi l&#x27;errore digitale da croce rossa punitiva in un <strong>indizio gentile immediato</strong>: con un <strong>gioco visivo-vocale in Gemini Canvas</strong> per i più piccoli (3–8 anni) o con <strong>Moduli Google ramificati</strong> per i più grandi (9–14 anni).</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Un indizio visivo o vocale immediato dopo l'errore impedisce che l'errore si fissi in memoria e <strong>raddoppia la persistenza</strong> del bambino sul compito.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N4i (Compiti Autentici Ludici) oppure N4 (Prove Scritte UDL)</p>
       </div>
-      <h1 class="cover-title">Quiz Digitali Accessibili e Ramificati con Scaffolding</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Trasforma l&#x27;errore in un aiuto immediato: se lo studente sbaglia, il quiz apre un suggerimento guidato e gli permette di riprovare.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N4 (Prove Scritte UDL)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Moduli Google (sezioni ramificate), Google Gemini (Canvas)</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Dal quiz punitivo al quiz con Scaffolding</li><li>Costruirlo in 15 minuti su Moduli Google</li><li>Laboratorio ai tavoli (45 minuti)</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini (Canvas con voce Web Speech API), Moduli Google (sezioni ramificate)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: dal quiz punitivo allo scaffolding gentile</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Tenere / Riscrivere / Scartare)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (45 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N4b · Slide 2 di 5</span>
-        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 2 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: dal quiz punitivo allo scaffolding gentile</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>2.1 Binario A — Infanzia (5 anni) e 1ª–3ª Primaria (Casi &quot;Samira&quot; ed &quot;Edo&quot; · Gemini Canvas)</h2>
+<ul><li><strong>PRIMA (Quiz standard online inadatto ai 5–7 anni):</strong> schermata piena di testo scritto piccolo, timer da 20 secondi che scorre con musica frenetica, suono di errore e scritta rossa <code>&quot;0 punti — Sbagliato!&quot;</code>. <strong>Samira</strong> (italiano L2) non riesce a leggere le opzioni; <strong>Edo</strong> (ipersensibilità sensoriale) va in allarme per il suono improvviso.</li><li><strong>DOPO (Gioco Visivo-Vocale gentile generato in 60 secondi con Gemini Canvas):</strong></li><li>Sulla LIM o sul tablet compaiono <strong>3 grandi carte illustrate con emoji nitide</strong> (<code>🍎</code> · <code>☀️</code> · <code>🐟</code>), sfondo pastello riposante, zero timer e un grande pulsante <strong><code>🔊 Ascolta la missione</code></strong>.</li><li>La voce italiana legge: <em>&quot;Aiuta l&#x27;esploratrice! Tocca la figura che inizia con il suono MMM, come Mano!&quot;</em>.</li><li><strong>Se Samira tocca <code>☀️</code> (Sole):</strong> nessuna croce rossa! Compare un riquadro giallo morbido e la voce dice con calma: <em>&quot;Questo è SO-LE: inizia col serpente SSS! Ascolta bene: MMM... ME-LA! Vuoi riprovare?&quot;</em>.</li><li><strong>Se Samira tocca <code>🍎</code> (Mela):</strong> compare una stella dorata e la voce festeggia: <em>&quot;Bravissima! ME-LA inizia proprio con MMM!&quot;</em>.</li></ul>
       </div>
-      <h1 class="slide-title">Dal quiz punitivo al quiz con Scaffolding</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Il limite del quiz classico</h2>
-          <ul><li>Lo studente risponde, vede una croce rossa e accumula frustrazione.</li><li>Il voto finale chiude la prova e ferma l&#x27;apprendimento.</li><li>L&#x27;alunno con ADHD o ansia abbandona dopo due errori di fila.</li><li>Manca il ponte tra errore e spiegazione chiara.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Come funziona la ramificazione</h2>
-          <ul><li><strong>Risposta corretta</strong> → messaggio di conferma e passaggio alla domanda successiva.</li><li><strong>Risposta errata</strong> → salto automatico a una <strong>Sezione Aiuto</strong>.</li><li>La Sezione Aiuto mostra un indizio breve (o un&#x27;immagine/audio).</li><li>Poi il modulo riporta lo studente a <strong>riprovare con successo</strong>.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>2.2 Binario B — 4ª–5ª Primaria e Secondaria (Casi &quot;Giulia&quot;, &quot;Sofia&quot; e &quot;Youssef&quot; · Moduli Google)</h2>
+<ul><li><strong>PRIMA (Modulo Google lineare tradizionale):</strong> l&#x27;alunna risponde a 10 domande chiuse e scopre solo alla fine di averne sbagliate 4, senza capire il perché.</li><li>**DOPO (Modulo Google a sezioni ramificate con <em>Sezione Aiuto</em>):**</li></ul>
+<table class="clean-table"><thead><tr><th>Passo nel Modulo Google</th><th>Cosa vede Giulia (4ª Primaria · Scienze)</th><th>Dove salta il modulo</th></tr></thead><tbody><tr><td><strong>Sezione 1 — Domanda 1</strong></td><td><em>&quot;Quale parte di un animale diventa più facilmente un fossile?&quot;</em> (<code>A. Parti molli</code> · <code>B. Gusci e ossa dure</code> · <code>C. Piume leggere</code>)</td><td>Se sceglie <strong>B</strong> → salta a <strong>Sezione 3 (Domanda 2)</strong>. Se sceglie <strong>A</strong> o <strong>C</strong> → salta a <strong>Sezione 2 (Aiuto 1)</strong>.</td></tr><tr><td><strong>Sezione 2 — Aiuto Guidato 1</strong></td><td><em>&quot;💡 Indizio da Paleontologa: le parti morbide si sciolgono in fretta nel fango. Resistono per milioni di anni le parti solide come una conchiglia o un dente!&quot;</em></td><td>Pulsante unico <strong><code>Torna alla Domanda 1 e riprova</code></strong> → riporta a <strong>Sezione 1</strong>.</td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N4b · Slide 3 di 5</span>
-        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 3 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Le 4 regole d&#x27;oro dello Scaffolding Digitale Inclusivo (UDL)</h2>
+<ol><li><strong>Massimo 3 opzioni chiare per schermata:</strong> riduce il carico visivo e permette di concentrarsi sul ragionamento invece che sulla caccia al distrattore trabocchetto.</li><li><strong>Zero timer e zero classifiche pubbliche:</strong> ognuno procede al proprio ritmo cognitivo ed emotivo senza confronto ansiogeno coi compagni.</li><li><strong>Indizio graduato invece della soluzione servita:</strong> l&#x27;aiuto offre un <strong>esempio concreto</strong> o mette in risalto il dettaglio chiave, lasciando all&#x27;alunno la soddisfazione di scegliere da solo la risposta giusta.</li><li><strong>Doppio canale visivo + vocale (TTS):</strong> nei giochi Canvas la <strong>Web Speech API</strong> (<code>speechSynthesis</code> in lingua <code>it-IT</code>) legge consegne, opzioni e suggerimenti con un tocco, senza installare app esterne e <strong>senza account studente</strong>.</li></ol>
       </div>
-      <h1 class="slide-title">Costruirlo in 15 minuti su Moduli Google</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Struttura minima (3 domande pilota)</h2>
-          <ul><li><strong>Sezione 1</strong>: Domanda 1 a scelta multipla (3 opzioni chiare).</li><li><strong>Sezione 2 (Aiuto 1)</strong>: breve spiegazione + esempio concreto → rimanda a Sezione 1.</li><li><strong>Sezione 3</strong>: Domanda 2 → se corretta avanza, se errata va ad <strong>Aiuto 2</strong>.</li><li>Attiva nei 3 puntini della domanda: <em>&quot;Vai alla sezione in base alla risposta&quot;</em>.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Alternativa ultra-rapida: Gemini Canvas</h2>
-          <ul><li>Puoi chiedere a <strong>Gemini Canvas</strong> un file <strong>HTML interattivo</strong>.</li><li>Include pulsanti grandi, font <strong>Lexend</strong> e pulsante <strong>Leggi ad alta voce</strong>.</li><li>Funziona su smartphone, tablet e PC <strong>senza login</strong>.</li><li>Perfetto per l&#x27;allenamento a casa in autonomia.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 Quando scegliere Gemini Canvas e quando scegliere Moduli Google</h2>
+<table class="clean-table"><thead><tr><th>Criterio pratico</th><th>🎨 Gioco HTML in Gemini Canvas (3–10 anni)</th><th>📋 Modulo Google Ramificato (9–14 anni)</th></tr></thead><tbody><tr><td><strong>Ordine ideale</strong></td><td><strong>Infanzia (5 anni)</strong> e <strong>1ª–3ª Primaria</strong> (anche LIM di sezione).</td><td><strong>4ª–5ª Primaria</strong> e <strong>Secondaria di I grado</strong>.</td></tr><tr><td><strong>Lettura ad alta voce</strong></td><td><strong>Nativa automatica</strong> su ogni pulsante e su ogni indizio.</td><td>Tramite lettore vocale del browser / Chromebook.</td></tr><tr><td><strong>Registrazione risposte</strong></td><td>Allenamento libero senza login (perfetto anche a casa in <code>N5</code>).</td><td>Salva automaticamente i tentativi su <strong>Google Fogli / Classroom</strong>.</td></tr><tr><td><strong>Tempo di creazione</strong></td><td><strong>2 minuti</strong> (copi il prompt in Canvas e clicchi <em>Anteprima</em>).</td><td><strong>15 minuti</strong> (crei 3 domande + 3 sezioni Aiuto con i 3 puntini <code>⋮</code>).</td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N4b · Slide 4 di 5</span>
-        <span class="meta">Quiz Digitali Accessibili e Ramificati con Scaffolding</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 4 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Tenere / Riscrivere / Scartare)</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Cosa produce Gemini</th><th>Azione del docente</th><th>Correzione operativa</th></tr></thead><tbody><tr><td>Gioco Canvas con 3 bottoni grandi, font Lexend, voce italiana lenta (<code>rate: 0.9</code>) e indizio parlante.</td><td><strong>✅ TENERE</strong></td><td>Salva il file <code>.html</code> nel Kit per usarlo sulla LIM o inviarlo in <code>N5</code>.</td></tr><tr><td>App Canvas con suoni acuti di errore, conto alla rovescia o punteggio <code>-10</code>.</td><td><strong>✏️ RISCRIVERE</strong></td><td>Chiedi in chat a Canvas: <em>&quot;Rimuovi timer e penalità; usa solo messaggi gentili&quot;</em>.</td></tr><tr><td>Sezione Aiuto di Moduli Google che svela direttamente <em>&quot;La risposta giusta è la B&quot;</em>.</td><td><strong>✏️ RISCRIVERE</strong></td><td>Sostituisci con un <strong>esempio-ponte</strong> che fa ragionare lo studente prima di riprovare.</td></tr><tr><td>Domande per l&#x27;Infanzia che richiedono di leggere parole scritte senza icona né audio.</td><td><strong>❌ SCARTARE</strong></td><td>Rigenera imponendo <strong>grandi emoji/illustrazioni + lettura vocale automatica</strong>.</td></tr></tbody></table>
       </div>
-      <h1 class="slide-title">Laboratorio ai tavoli (45 minuti)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Passaggi pratici</h2>
-          <ul><li>1. Chiedi a Gemini 3 domande con <strong>indizio di recupero</strong> per ogni errore.</li><li>2. Crea il mini-modulo ramificato su <strong>Moduli Google</strong> (oppure HTML in Canvas).</li><li>3. Fai il <strong>collaudo in coppia</strong>: il collega sbaglia apposta per testare il salto.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Consigli di accessibilità</h2>
-          <ul><li>Usa massimo <strong>3 opzioni</strong> per ogni domanda chiusa.</li><li>Disattiva timer ansiogeni e limiti di tempo rigidi.</li><li>Inserisci il link del modulo nel tuo Kit Inclusione su Drive.</li></ul>
-        </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N4b · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 5 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>Prompt 1 — Binario A (Infanzia 5 anni e 1ª–3ª Primaria): Gioco Visivo-Vocale Gentile in Gemini Canvas</h2>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Parti dal testo semplificato di N3: [incolla testo].
-Progetta 3 domande a scelta multipla (3 opzioni ciascuna) per un Modulo Google ramificato.
-Per ogni domanda scrivi:
-(1) consegna breve in forma attiva,
-(2) messaggio breve di rinforzo per la risposta corretta,
-(3) una &#x27;Sezione Aiuto&#x27; di 3 righe con un esempio concreto per guidare lo studente se sbaglia.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ogni domanda ha massimo 3 opzioni chiare e brevi.</li><li><span class='chk'>☐</span> Ogni risposta errata porta a un aiuto concreto prima di riprovare.</li><li><span class='chk'>☐</span> Ho testato tutti i collegamenti in modalità Anteprima.</li></ul>
-        </div>
+      <div class="card soft-card">
+<pre class="prompt-box" id="prompt_1">[R] Agisci come sviluppatore di giochi didattici accessibili per bambini di [fascia d&#x27;età: Infanzia 5 anni / 1ª-3ª Primaria].
+[C] Argomento del gioco: [es. Caccia al suono iniziale M e S per Samira / Contare i biglietti del treno da 1 a 5 per Edo].
+    Profilo ICF: bambini con bisogno di alta prevedibilità visiva, italiano L2 o fragilità metafonologica.
+[O] Attiva Gemini Canvas e crea una singola pagina HTML5 interattiva autosufficiente con 4 tappe-gioco:
+    - Font Lexend grande, sfondo chiaro ad alto contrasto, ZERO timer e ZERO punteggi punitivi o croci rosse;
+    - Ogni tappa mostra 3 grandi carte-pulsante con EMOJI gigante + parola breve in stampato maiuscolo;
+    - Usa la Web Speech API italiana (lang &#x27;it-IT&#x27;, rate 0.88) per leggere la consegna e parlare quando il bambino tocca una carta;
+    - Se il bambino sbaglia, mostra un box giallo gentile e fai pronunciare alla voce un INDIZIO concreto per riprovare subito.
+[V] Codice HTML/CSS/JS completo in un unico file funzionante offline su LIM, tablet e smartphone.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 6 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (2/2)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>Prompt 2 — Binario B (4ª–5ª Primaria e Secondaria): Traccia completa per Modulo Google Ramificato</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come progettista UDL esperto di Moduli Google ramificati nella [ordine di scuola: 4ª-5ª Primaria / Secondaria di I grado].
+[C] Argomento o testo semplificato di partenza: [incolla il testo di N3 o l&#x27;argomento della verifica di N4].
+    Profilo anonimo ICF: [es. Giulia 4ª Primaria DSA / Sofia 2ª Media / Youssef 3ª Media L2].
+[O] Progetta un Modulo Google ramificato di 4 domande progressive (LOTS -&gt; HOTS). Per ogni domanda scrivi esattamente:
+    1. Titolo Sezione Domanda + testo breve della domanda + 3 opzioni (A, B, C) indicando dove punta ciascuna opzione;
+    2. Messaggio breve di conferma positiva per chi risponde giusto;
+    3. Testo completo della relativa &quot;Sezione Aiuto Guidato&quot; (massimo 3 righe con esempio concreto o analogia visiva, senza svelare la lettera corretta) che rimanda alla domanda per riprovare.
+[V] Frasi di massimo 14 parole, forma attiva, zero doppie negazioni e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>Prompt 3 — Prompt Chaining (2° messaggio per Canvas): Personalizzazione sensoriale e livello di aiuto</h2>
+<pre class="prompt-box" id="prompt_3">[R] Mantieni il ruolo di sviluppatore accessibile in Gemini Canvas.
+[C] Ho provato l&#x27;anteprima del gioco con gli occhi del mio alunno.
+[O] Aggiorna il file HTML aggiungendo:
+    1. Un interruttore in alto &quot;Voce lenta / Voce normale&quot; e un tasto grande &quot;🔊 Ripeti indizio&quot;;
+    2. Una schermata finale di festa calma (senza lampeggi forti) con mini-autovalutazione a 3 faccine cliccabili.
+[V] Mantieni tutto in un singolo file HTML pulito, testato e privo di librerie esterne bloccate a scuola.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 7 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (45 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<table class="clean-table"><thead><tr><th>Livello</th><th>Attività pratica nei 45 minuti ai tavoli</th><th>Prodotto salvato nel Kit</th></tr></thead><tbody><tr><td><strong>Livello Base</strong></td><td><strong>Infanzia / 1ª–3ª Primaria:</strong> lancia il <strong>Prompt 1</strong> in <strong>Gemini Canvas</strong>, testa l&#x27;audio in <em>Anteprima</em> cliccando anche le risposte errate e scarica il file <code>.html</code>.</td><td><code>04b_Gioco_Vocale_Gentile.html</code></td></tr><tr><td><strong>Livello Intermedio</strong></td><td><strong>4ª–5ª Primaria / Secondaria:</strong> genera le 3–4 domande con <strong>Prompt 2</strong>, apri <strong>Moduli Google</strong>, attiva <code>⋮ → Vai alla sezione in base alla risposta</code> e collauda col collega.</td><td><code>04b_Quiz_Ramificato_Forms</code></td></tr><tr><td><strong>Livello Avanzato</strong></td><td>Personalizza il gioco Canvas con il <strong>Prompt 3</strong> (controllo velocità voce + schermata finale a 3 faccine) oppure inserisci immagini schematiche nelle <em>Sezioni Aiuto</em> di Forms.</td><td><code>04b_Kit_Scaffolding_Digitale</code></td></tr></tbody></table>
+      </div>
+      <div class="card soft-card">
+<h2>Raccordo con gli altri nodi dell&#x27;Incontro 3</h2>
+<ul><li>Il file <code>.html</code> creato oggi in <strong>Gemini Canvas</strong> diventerà protagonista anche nel nodo obbligatorio <strong><code>N5</code> (Autonomia a Casa — Canale A)</strong>: potrai condividerlo con la famiglia tramite link o QR code senza alcun account!</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N4b · Slide 8 di 8</span>
+      <span class="meta">N4b — Quiz e Giochi Digitali Accessibili e Ramificati con Scaffolding Visivo e Testuale</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Ogni quesito presenta al massimo <strong>3 opzioni</strong> chiare, distinte e prive di trabocchetti linguistici.</li><li><span class="chk">☐</span> Sono assenti timer ansiogeni, suoni d&#x27;allarme, croci rosse e penalità di punteggio.</li><li><span class="chk">☐</span> Ogni risposta errata attiva un <strong>indizio concreto</strong> (vocale in Canvas o <em>Sezione Aiuto</em> in Forms) e consente di <strong>riprovare subito</strong>.</li><li><span class="chk">☐</span> Ho fatto il <strong>collaudo dell&#x27;errore</strong> insieme al collega di banco verificando tutti i salti o la voce italiana.</li><li><span class="chk">☐</span> Ho salvato il file <code>.html</code> o il Modulo Google nella cartella <code>Kit_Inclusione_[Pseudonimo]</code>.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 5</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -638,13 +699,9 @@ Per ogni domanda scrivi:
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -794,7 +851,6 @@ Per ogni domanda scrivi:
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

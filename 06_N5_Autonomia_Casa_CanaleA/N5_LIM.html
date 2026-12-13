@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N5 — Autonomia a Casa — Canale A (Senza Account IA per lo Studente) (LIM)</title>
+<title>N5 — Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,11 +16,23 @@
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,194 +452,231 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N5 · OBBLIGATORIO</span>
-        <span class="meta">Incontro 3 · 17 Dicembre (Modulo Obbligatorio 2h+) &nbsp;•&nbsp; ⏱ 2 ore</span>
-      </div>
-      <h1 class="cover-title">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Soddisfa il modulo obbligatorio del corso: fornisce audio-fiabe, podcast, infografiche e flashcard che famiglie e alunni (Infanzia, Primaria e Secondaria, 3–14 anni) usano a casa senza account IA.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N3 (Materiali Multimodali ad Alta Leggibilità)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google NotebookLM, Gemini Canvas, Chrome Modalità Lettura, Google Docs Digitazione Vocale, QR Code</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Il nodo chiave per i minori (Infanzia, Primaria e Secondaria)</li><li>Google NotebookLM: zero divagazioni</li><li>Infografiche compensative con NotebookLM</li><li>Accessibilità gratuita già dentro Chrome e Docs</li><li>Laboratorio: Il Kit Audio, Infografica &amp; Studio (85 minuti)</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N5 · Slide 2 di 7</span>
-        <span class="meta">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</span>
-      </div>
-      <h1 class="slide-title">Il nodo chiave per i minori (Infanzia, Primaria e Secondaria)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Perché serve il Canale A</h2>
-          <ul><li>In Italia il consenso digitale autonomo scatta a <strong>14 anni</strong>.</li><li>All'Infanzia e Primaria il genitore avvia audio-fiabe e carte visive via QR; alle medie lo studente ripassa in autonomia.</li><li>Aprire un chatbot libero senza guida porta a distrazione o copia passiva.</li><li>Nel <strong>Canale A</strong> il docente usa l&#x27;IA <strong>a monte</strong> per creare risorse chiuse e sicure.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Cosa riceve lo studente a casa</h2>
-          <ul><li><strong>1. Podcast Audio di ripasso</strong> in italiano (da NotebookLM).</li><li><strong>2. Infografica visiva ad alta leggibilità</strong> (da NotebookLM Studio, stampabile o via QR Code).</li><li><strong>3. Flashcard, Guida studio e Mappa mentale</strong> ancorate solo ai testi del docente.</li><li><strong>4. Accesso in 1 click</strong> tramite <strong>QR Code</strong> incollato sul quaderno.</li></ul>
-        </div>
-      </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N5 · Slide 3 di 7</span>
-        <span class="meta">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</span>
-      </div>
-      <h1 class="slide-title">Google NotebookLM: zero divagazioni</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Perché è perfetto per il sostegno</h2>
-          <ul><li>Carichi i tuoi testi adattati (<code>N3</code>), slide o link YouTube sicuri.</li><li>NotebookLM risponde <strong>solo</strong> usando le fonti che hai caricato.</li><li>Mostra le <strong>citazioni numerate</strong> del punto esatto del testo.</li><li>Riduce al minimo le allucinazioni e resta fedele al programma della classe.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Cosa generi in 3 click</h2>
-          <ul><li><strong>Audio Overview (Podcast)</strong>: due voci italiane spiegano l&#x27;argomento in modo coinvolgente.</li><li><strong>Infografica compensativa</strong>: sintesi visiva di 1 pagina ancorata solo alle tue fonti (DSA, BES, NAI).</li><li><strong>Guida allo studio, FAQ e Mappa mentale</strong>: domande chiave e collegamenti visivi.</li><li>Scarichi l&#x27;audio MP3/WAV e lo condividi su Drive o via QR Code.</li></ul>
-        </div>
-      </div>
-    </section>
-        
-        <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N5 · Slide 4 di 7</span>
-        <span class="meta">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</span>
-      </div>
-      <h1 class="slide-title">Infografiche compensative con NotebookLM</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>🎨 Perché funzionano per DSA, BES e NAI</h2>
-          <ul>
-            <li>Trasformano un capitolo in <strong>1 pagina visiva ordinata</strong> con icone e blocchi numerati.</li>
-            <li>Restano ancorate al 100% alle <strong>fonti caricate dal docente</strong>.</li>
-            <li>Chiedi <strong>massimo 4–5 blocchi</strong>, frasi brevi in italiano e layout verticale.</li>
-            <li>Lo studente la stampa per il quaderno o la apre da smartphone tramite <strong>QR Code</strong>.</li>
-          </ul>
-        </div>
-        <div class="card soft-card">
-          <h2>📋 Prompt — Personalizza Infografica (Studio)</h2>
-          <pre class="prompt-box" id="promptN5Infog">Crea un'infografica didattica in italiano ad alta leggibilità per uno studente di [classe: es. 2ª media] con BES/DSA.
-Argomento: [argomento: es. La Rivoluzione Industriale].
-Organizza il contenuto in massimo 5 blocchi numerati e ben distanziati, con frasi brevi, parole chiave evidenti e alto contrasto.
-Stile calibrato sull'età ([ordine di scuola: Infanzia 3–6 / Primaria / Secondaria 11–14]) e leggibile da smartphone o stampa A4.</pre>
-        </div>
-      </div>
-    </section>
 
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N5 · Slide 5 di 7</span>
-        <span class="meta">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</span>
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N5 · OBBLIGATORIO (Modulo 2h+) · v2</span>
+      <span class="meta">Incontro 3 &nbsp;•&nbsp; ⏱ 120 minuti</span>
+    </div>
+    <h1 class="cover-title">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Costruisci un ponte sicuro tra la scuola e la casa per tutti gli ordini (<strong>3–14 anni</strong>). Prepari audio-storie, infografiche visive e giochi parlanti fruibili dalle famiglie <strong>senza account IA</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Condividere con le famiglie materiali brevi e guidati via QR code (senza account IA) produce <strong>+5 mesi di progresso</strong> all'Infanzia e <strong>+4 mesi</strong> nel primo ciclo.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N3 (Officina Materiali Multimodali)</p>
       </div>
-      <h1 class="slide-title">Accessibilità gratuita già dentro Chrome e Docs</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Leggere senza fatica (Chrome)</h2>
-          <ul><li>Apri la <strong>Modalità lettura</strong> nel pannello laterale di Google Chrome.</li><li>Attiva la <strong>sintesi vocale</strong> ad alta voce con evidenziazione del testo.</li><li>Regola velocità, font (<strong>Lexend</strong>), interlinea e colore di sfondo.</li><li>Funziona gratis su qualsiasi PC scolastico o di casa.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Scrivere con la voce (Google Docs)</h2>
-          <ul><li>In Google Docs apri <strong>Strumenti → Digitazione vocale</strong>.</li><li>Lo studente detta i suoi pensieri parlando al microfono.</li><li>Elimina il blocco della scrittura per disgrafia e disortografia.</li><li>Usa anche le <strong>Flashcard HTML di Gemini Canvas</strong> con pulsante <em>Leggi ad alta voce</em>.</li></ul>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google NotebookLM, Gemini Canvas, Google Docs Digitazione Vocale, Chrome Modalità Lettura, QR Code</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO (Infanzia, Primaria e Secondaria)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Cosa tenere, riscrivere o scartare)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (85 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N5 · Slide 6 di 7</span>
-        <span class="meta">Autonomia a Casa — Canale A (Senza Account IA per lo Studente)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 2 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO (Infanzia, Primaria e Secondaria)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>PRIMA — Consegne per casa dispersive o inaccessibili</h2>
+<ul><li><strong>Infanzia (5 anni):</strong> avviso scritto fitto sul diario per l&#x27;uscita didattica; il bambino vive ansia per l&#x27;imprevisto e i genitori L2 faticano a leggere il foglio.</li><li><strong>Primaria (4ª classe):</strong> tre pagine dense del sussidiario sui fossili da rileggere da soli; la bambina con dislessia si blocca dopo cinque righe.</li><li><strong>Secondaria (2ª–3ª media):</strong> richiesta di <em>&quot;cercare informazioni online&quot;</em> o aprire un chatbot libero; il ragazzo copia passivamente testi fuori programma.</li></ul>
       </div>
-      <h1 class="slide-title">Laboratorio: Il Kit Audio, Infografica &amp; Studio (85 minuti)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Sequenza anti-attesa</h2>
-          <ul><li><strong>1.</strong> Apri <strong>notebooklm.google.com</strong> e crea un nuovo blocco note.</li><li><strong>2.</strong> Carica il testo adattato di <code>N3</code> (Google Doc o PDF anonimo).</li><li><strong>3.</strong> Avvia subito la generazione di <strong>Audio Overview</strong> e <strong>Infografica</strong> in italiano.</li><li><strong>4.</strong> Intanto genera la <strong>Guida allo studio</strong>, la <strong>Mappa mentale</strong> e testa la <strong>Digitazione vocale</strong> in Docs.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Consegna pronta per casa</h2>
-          <ul><li>Scarica l&#x27;audio generato e caricalo nella tua cartella Drive.</li><li>Crea un <strong>QR Code</strong> che punta all&#x27;audio (o alle flashcard HTML).</li><li>Incolla il QR Code in cima alla scheda cartacea dello studente.</li><li>In plenaria ascoltiamo 2 brevi estratti audio realizzati dai colleghi!</li></ul>
-        </div>
+      <div class="card ok-card">
+<h2>DOPO — Risorse chiuse Canale A consegnate via QR Code</h2>
+<ul><li><strong>Infanzia (Edo e Samira, 5–6 anni):</strong> un <strong>QR Code</strong> nello zainetto apre un&#x27;<strong>Audio-Routine serale</strong> di 2 minuti per preparare l&#x27;ingresso del lunedì, accompagnata da una scheda illustrata con <strong>3 giochi di suoni e numeri</strong> da fare sul tappeto in <strong>10 minuti</strong> coi genitori.</li><li><strong>Primaria (Giulia, 4ª Primaria):</strong> il quaderno porta un&#x27;<strong>Infografica compensativa NotebookLM</strong> in <strong>4 blocchi visivi</strong> sui fossili, un <strong>Gioco HTML parlante</strong> creato in <strong>Gemini Canvas</strong> e la pista per raccontare a voce con <strong>Digitazione vocale</strong> in Google Docs.</li><li><strong>Secondaria (Youssef e Sofia, 2ª–3ª media):</strong> il docente condivide via <strong>QR Code</strong> il <strong>Podcast Audio Overview</strong> in italiano, la <strong>Mappa mentale</strong> e le <strong>FAQ</strong> generate da <strong>NotebookLM</strong> solo sulle dispense di classe, più la <strong>Modalità Lettura</strong> di Chrome.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="6">
-      <div class="slide-header">
-        <span class="badge">N5 · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 3 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Consenso digitale a 14 anni e architettura a risorse chiuse</h2>
+<ul><li>In Italia il consenso digitale autonomo scatta al compimento dei <strong>14 anni</strong> (<strong>D.Lgs. 101/2018, art. 2-quinquies</strong>).</li><li>Bambini e ragazzi sotto i 14 anni accedono solo a materiali validati a monte dall&#x27;adulto.</li><li>Nel <strong>Canale A</strong> il docente usa l&#x27;IA <strong>a scuola</strong> come fabbrica di materiali compensativi chiusi.</li><li>La famiglia inquadra un semplice <strong>QR Code</strong> su carta e ascolta o gioca <strong>senza registrazione</strong> e <strong>senza login IA</strong>.</li></ul>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Attiva Canvas e crea una pagina web interattiva (singolo file HTML) per aiutare uno studente di [classe: es. 2ª media]
-a ripassare a casa questo argomento: [incolla il testo semplificato di N3].
-Includi 2 schede: (1) 8 Flashcard cliccabili fronte/retro e (2) Mini-Quiz da 6 domande senza ansia.
-Vincoli: font Lexend grande, alto contrasto, pulsanti grandi per smartphone, zero timer,
-pulsante &#x27;Leggi ad alta voce&#x27; con sintesi vocale italiana del browser (Web Speech API).</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-          <h2 style="margin-top:16px;">🎧 Prompt B — Personalizza Audio Overview (NotebookLM)</h2>
-          <pre class="prompt-box" id="promptN5B">Crea un dialogo audio chiaro e accogliente in italiano per uno studente di [classe: es. 2ª media].
-Argomento: [argomento: es. La cellula vegetale].
-Parla con ritmo calmo, usa esempi quotidiani e ripeti in modo semplice queste parole chiave: [parole chiave: es. membrana, clorofilla, fotosintesi].</pre>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ho generato e scaricato un <strong>Audio Overview</strong> in italiano con NotebookLM.</li><li><span class='chk'>☐</span> Ho generato e verificato una <strong>Infografica compensativa</strong> (più Guida allo studio o Mappa mentale) ancorata alle mie fonti.</li><li><span class='chk'>☐</span> Ho testato <strong>Digitazione vocale</strong> in Google Docs o <strong>Modalità lettura</strong> in Chrome.</li><li><span class='chk'>☐</span> Lo studente può usare tutti questi materiali a casa <strong>senza bisogno di account IA</strong>.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 La matrice del Canale A nei tre ordini di scuola</h2>
+<table class="clean-table"><thead><tr><th>Ordine e Casi-Guida</th><th>Risorsa Audio / Voce</th><th>Risorsa Visiva / Interattiva</th><th>Fruizione a Casa (10–20 min)</th></tr></thead><tbody><tr><td><strong>Infanzia (3–6 anni)</strong>&lt;br&gt;<em>Edo e Samira</em></td><td><strong>Audio-Fiaba</strong> o <strong>Audio-Routine serale</strong> (2–3 min) registrata o generata su testo della sezione.</td><td>Scheda A4 visiva per i genitori: <strong>3 micro-giochi suoni-numeri</strong> da 10 minuti sul tappeto.</td><td>Ascolto condiviso genitore-bambino da smartphone via <strong>QR Code</strong> prima di dormire.</td></tr><tr><td><strong>Primaria (6–11 anni)</strong>&lt;br&gt;<em>Giulia (4ª classe)</em></td><td>Pulsante <strong>Leggi ad alta voce</strong> nelle card HTML + <strong>Digitazione vocale</strong> su Google Docs.</td><td><strong>Infografica NotebookLM</strong> (max 4–5 blocchi) + <strong>Flashcard/Gioco HTML</strong> in Gemini Canvas.</td><td>Tablet condiviso per 20 minuti: ascolto attivo, gioco senza timer e racconto a voce.</td></tr><tr><td><strong>Secondaria (11–14 anni)</strong>&lt;br&gt;<em>Youssef e Sofia</em></td><td><strong>Podcast Audio Overview</strong> in italiano (NotebookLM) + <strong>Chrome Modalità Lettura</strong>.</td><td><strong>Mappa mentale</strong> e <strong>FAQ di ripasso</strong> ancorate al 100% ai materiali del docente.</td><td>Ripasso autonomo guidato con cuffie, font <strong>Lexend</strong> e zero allucinazioni esterne.</td></tr></tbody></table>
+<h2>3.4 Gemini Canvas, Chrome Modalità Lettura e Digitazione Vocale</h2>
+<ul><li><strong>Gemini Canvas</strong> trasforma il tuo testo adattato (<code>N3</code>) in un singolo file <code>.html</code> interattivo con pulsanti grandi e voce italiana integrata (<strong>Web Speech API</strong>).</li><li><strong>Google Chrome</strong> include gratis nel pannello laterale la <strong>Modalità Lettura</strong>: rimuove pubblicità e menu, imposta il font <strong>Lexend</strong> e legge il testo evidenziando le parole.</li><li><strong>Google Docs</strong> offre <strong>Strumenti → Digitazione vocale</strong>: permette a <strong>Giulia</strong> o <strong>Youssef</strong> di dettare idee ricche superando il blocco grafo-motorio e ortografico.</li></ul>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 4 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Cosa tenere, riscrivere o scartare)</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Prima di stampare l&#x27;infografica o generare il <strong>QR Code</strong>, controlla sempre i materiali prodotti dall&#x27;IA con questa griglia rapida:</p>
+      </div>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Elemento generato dall&#x27;IA</th><th>Azione del Docente</th><th>Esempio concreto di controllo</th></tr></thead><tbody><tr><td><strong>Audio Overview / Audio-Fiaba</strong></td><td><strong>TENERE</strong> se il ritmo è calmo e il lessico corrisponde all&#x27;età.</td><td>Per <strong>Edo (5 anni)</strong> tieni una voce lenta che elenca le <strong>4 tappe numerate</strong> dell&#x27;uscita al parco.</td></tr><tr><td><strong>Infografica NotebookLM</strong></td><td><strong>RISCRIVERE / RIGENERARE</strong> se contiene oltre 5 blocchi o scritte minuscole.</td><td>Per <strong>Giulia (4ª Primaria)</strong> riduci una tavola da 9 box fitti a <strong>4 blocchi grandi</strong> sui fossili.</td></tr><tr><td><strong>Scheda giochi per la famiglia</strong></td><td><strong>SCARTARE</strong> richieste scolastiche lunghe o giudicanti verso i genitori.</td><td>Per la famiglia L2 di <strong>Samira</strong> scarta spiegazioni grammaticali; lascia <strong>3 giochi orali con figure</strong>.</td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 5 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.1 Prompt Master Multi-Ordine — Pacchetto Casa Canale A</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come docente esperto di didattica inclusiva e continuità scuola-famiglia.
+[C] Ordine di scuola: [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+Profilo funzionale ICF anonimo: [profilo ICF: punti di forza, barriere, facilitatori].
+Argomento o routine della settimana: [argomento o esperienza: es. l&#x27;autunno / i fossili / i Comuni].
+[O] Progetta un Kit Casa &quot;Canale A&quot; (fruibile senza account IA in massimo 15 minuti) composto da:
+1. Testo pronto per un audio di 2 minuti da ascoltare via QR Code;
+2. Traccia visiva in 4 blocchi numerati per infografica o scheda stampabile;
+3. Due attività pratiche o domande-gioco adatte alla fascia d&#x27;età.
+[V] Stile Easy-to-Read: frasi di massimo 12 parole, forma attiva, parole chiave in grassetto, tono caldo e rassicurante, zero richieste ansiogene.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 6 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (2/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.2 Varianti pronte sui 4 Casi-Guida Filo Rosso</h2>
+<p><strong>Variante Infanzia (Edo e Samira, 5–6 anni — Audio-Routine + Scheda 10 minuti sul tappeto):</strong></p>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come insegnante della Scuola dell&#x27;Infanzia esperta in inclusione e CAA.
+[C] Sezione 5 anni con un bambino appassionato di numeri che fatica nei cambi di routine e una bambina con italiano L2 emergente. Lunedì visiteremo l&#x27;orto botanico.
+[O] Scrivi: (1) il copione di un&#x27;Audio-Storia serale di 90 secondi strutturata in 4 tappe numerate (1 Zainetto, 2 Pullman, 3 Foglie, 4 Ritorno); (2) una scheda visiva per i genitori con 3 giochi suoni-numeri da 10 minuti sul tappeto (contare 5 foglie e battere le sillabe FO-GLIA, FI-O-RE).
+[V] Frasi di 6-8 parole, forma attiva, lessico concreto comprensibile anche a genitori con italiano L2, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Variante Primaria (Giulia, 4ª Primaria — Gioco Flashcard HTML parlante in Gemini Canvas):</strong></p>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come sviluppatore di giochi didattici accessibili per la Scuola Primaria.
+[C] Bambina di 4ª Primaria con dislessia, discalculia e grande passione per i dinosauri. Argomento: come si formano i fossili (4 tappe).
+[O] Attiva Canvas e crea un singolo file HTML con: (1) 6 Flashcard illustrate con emoji grandi sul fronte e spiegazione breve sul retro; (2) un gioco &quot;Metti in ordine le 4 tappe del fossile&quot; senza cronometro; (3) bottone &quot;🔊 Leggi ad alta voce&quot; su ogni scheda tramite Web Speech API in italiano.
+[V] Font Lexend 18px, sfondo crema ad alto contrasto, pulsanti grandi per tablet, feedback gentile &quot;2 Stelle + 1 Indizio&quot;, zero timer e zero punteggi rossi.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Variante Secondaria (Youssef e Sofia, 2ª–3ª media — Istruzioni Podcast e Infografica NotebookLM):</strong></p>
+<pre class="prompt-box" id="prompt_4">Conduci questo Audio Overview in italiano per alunni di 2ª-3ª media (profilo L2 A2 e spettro autistico liv. 1).
+Usa un tono calmo, letterale e incoraggiante, evitando metafore ambigue.
+Spiega solo i 4 concetti principali presenti nelle fonti caricate, numerandoli chiaramente da 1 a 4.
+Concludi con 3 domande brevi di autoverifica con la risposta spiegata passo dopo passo.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>5.3 Secondo messaggio di Prompt Chaining (Biglietto QR Code per il quaderno/zainetto)</h2>
+<pre class="prompt-box" id="prompt_5">Perfetto. Ora trasforma questo materiale in un tagliando stampabile A4 (4 tagliandi per pagina) da incollare sul diario o mettere nello zainetto.
+Inserisci: un titolo accogliente, un riquadro vuoto &quot;[INCOLLA QUI IL QR CODE]&quot;, 3 istruzioni illustrate di 8 parole per il genitore o l&#x27;alunno e un messaggio positivo finale.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 7 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (85 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ol><li><strong>Livello Base (QR Code Audio + Scheda Visiva):</strong> apri <strong>NotebookLM</strong>, carica il testo anonimo creato in <code>N3</code>, genera un&#x27;<strong>Infografica compensativa</strong> a 4–5 blocchi e un <strong>Audio Overview</strong> (o registra un vocale di 90 secondi per l&#x27;Infanzia). Salva il file su <strong>Google Drive</strong> (accesso <em>&quot;Chiunque abbia il link → Visualizzatore&quot;</em>) e genera il <strong>QR Code</strong>.</li><li><strong>Livello Intermedio (Gioco HTML Parlante + Voce):</strong> apri <strong>Gemini</strong>, attiva <strong>Canvas</strong>, incolla la variante per <strong>Giulia</strong> (o per la tua sezione/classe) e testa il bottone <strong>Leggi ad alta voce</strong>. Prova poi in coppia <strong>Digitazione vocale</strong> su Google Docs e <strong>Modalità Lettura</strong> su Chrome.</li><li><strong>Livello Avanzato (Pacchetto Completo Multi-Canale):</strong> assembla una pagina A4 pronta per lunedì che unisce l&#x27;<strong>Infografica stampata</strong>, il <strong>QR Code dell&#x27;audio</strong>, il <strong>QR Code del gioco HTML</strong> (pubblicato su Drive/Sites) e il tagliando guida per la famiglia.</li></ol>
+      </div>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Raccordo con i nodi successivi:</strong> se cerchi strumenti compensativi puri ammessi anche alle verifiche ufficiali esplora la foglia <strong><code>N5a</code></strong>. Nell&#x27;Incontro 4 passeremo al <strong>Canale B</strong> con i Gem per docenti e famiglie (<strong><code>N6</code></strong>) o con i compiti AI-Resilient (<strong><code>E_A</code></strong>).</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N5 · Slide 8 di 8</span>
+      <span class="meta">Continuità e Autonomia a Casa — Canale A (Senza Account IA · 3–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Ho progettato una risorsa <strong>Canale A</strong> fruibile a casa <strong>senza account IA</strong> e conforme alla soglia dei <strong>14 anni</strong>.</li><li><span class="chk">☐</span> Ho generato e controllato in <strong>NotebookLM</strong> un file audio e un&#x27;<strong>Infografica compensativa</strong> da massimo 5 blocchi.</li><li><span class="chk">☐</span> Ho testato un <strong>Gioco/Flashcard HTML parlante</strong> in <strong>Gemini Canvas</strong> oppure la <strong>Digitazione vocale</strong> in Docs.</li><li><span class="chk">☐</span> Ho verificato che il link condiviso tramite <strong>QR Code</strong> sia in sola lettura e privo di dati personali degli alunni.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -685,13 +705,9 @@ Parla con ritmo calmo, usa esempi quotidiani e ripeti in modo semplice queste pa
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -841,7 +857,6 @@ Parla con ritmo calmo, usa esempi quotidiani e ripeti in modo semplice queste pa
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

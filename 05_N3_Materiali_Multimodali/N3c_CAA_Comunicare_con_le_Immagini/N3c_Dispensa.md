@@ -1,126 +1,131 @@
-# N3c — CAA: Comunicare con le Immagini (Pittogrammi, Tabelle e In-Book)
+# N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book
 
 > **Autore:** Prof. Marco R. Cristaldi · **Realizzato con:** Intelligenza Artificiale Google Gemini  
-> **Ruolo nel corso:** OPZIONALE / FOGLIA · **Incontro:** Incontro 2 · Nodo Opzionale · **Durata:** 45–60 minuti  
-> **Prerequisiti:** N3 (Materiali Multimodali ad Alta Leggibilità)  
-> **Strumenti:** ARASAAC (arasaac.org), Cboard (cboard.io), AsTeRICS Grid, Google Slides, Google Gemini
+> **Ruolo nel corso:** FOGLIA AI TAVOLI (INFANZIA & PRIMARIA) · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 50 minuti  
+> **Prerequisiti:** N3 (Officina Multimodale)  
+> **Strumenti:** ARASAAC (`arasaac.org`), Google Slides, Cboard (`cboard.io`), AsTeRICS Grid, Google Gemini  
+> **Versione:** v2 — Materiale completo multi-ordine con lettura dialogica, In-Book e fonti KSM
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Fornisce un ponte comunicativo immediato per studenti con disabilità complessa, autismo non verbale, disturbi del linguaggio o alunni NAI appena arrivati.
+Offre un ponte comunicativo visivo immediato per bambini con **bisogni comunicativi complessi**, **autismo non verbale o ipoverbale**, **ritardo del linguaggio** e alunni **NAI / italiano L2 emergente** (3–14 anni). Trasforma anche l'angolo lettura della sezione in uno spazio realmente accessibile a tutti grazie agli **In-Book** e alla **lettura dialogica**.
 
-Questa dispensa segue i criteri **Easy-to-Read**: frasi brevi, forma attiva e parole chiave in grassetto. Per la stampa consigliamo il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
-
----
-
-## 2. Concetti chiave
-
-### 2.1 Cos'è la CAA (Comunicazione Aumentativa Alternativa)
-
-**Due parole chiave molto chiare**
-
-- **Aumentativa**: potenzia e sostiene la comunicazione che la persona già possiede (voce, gesti, sguardo).
-- **Alternativa**: offre un canale visivo (pittogrammi, foto, simboli) quando la parola parlata fatica.
-- **Mito da sfatare**: la CAA **favorisce** lo sviluppo del linguaggio orale e abbassa la frustrazione.
-
-**A chi serve (dall'Infanzia 3–6 anni a Primaria e Secondaria)**
-
-- Studenti con **autismo minimamente verbale** o disabilità intellettiva media/grave.
-- Studenti con **disturbi complessi del linguaggio** o motori.
-- Alunni **NAI neo-arrivati**: le immagini creano comprensione immediata dal primo giorno.
-- Studenti con forte **ansia scolastica** o mutismo selettivo.
-
-### 2.2 Le regole visive della CAA (calibrate su Infanzia, Primaria e Secondaria)
-
-**Codice colori (Chiave Fitzgerald)**
-
-- 🟦 **Giallo**: Persone e pronomi (*io, docente, compagno*).
-- 🟩 **Verde**: Verbi e azioni (*leggere, chiedere pausa, ascoltare*).
-- 🟧 **Arancione**: Nomi e oggetti (*quaderno, computer, bagno*).
-- 🟦 **Blu**: Aggettivi ed emozioni (*calmo, stanco, difficile*).
-
-**Adattare la CAA ai preadolescenti**
-
-- Calibra i simboli **ARASAAC** sull'età: **pittogrammi grandi, chiari e familiari per l'Infanzia (3–6 anni) e la Primaria**; **simboli sobri o foto reali per gli 11–14 anni**.
-- Usa **fotografie reali** dei luoghi della scuola (laboratorio, palestra, mensa).
-- Scrivi la parola in **carattere stampato minuscolo leggibile** (font **Lexend**) sopra o sotto il simbolo.
-- Mantieni sempre la **stessa posizione** dei simboli chiave (es. *Aiuto*, *Pausa*, *Sì*, *No*).
-
-### 2.3 Strumenti gratuiti e pronti per costruire materiali CAA
-
-**Librerie e comunicatore digitale**
-
-- **ARASAAC (`arasaac.org`)**: migliaia di pittogrammi gratuiti in italiano; personalizzi sfondo, cornice e colore pelle.
-- **Cboard (`cboard.io`)**: comunicatore web gratuito con pittogrammi e **sintesi vocale in italiano** (funziona su tablet, PC e LIM).
-- **AsTeRICS Grid**: tabelle comunicative interattive gratuite, anche offline.
-
-**3 materiali CAA da portare subito in classe**
-
-- **1. Tabella a tema** (1 pagina A4 plastificata): 12–16 simboli per una situazione (es. *Laboratorio di Scienze*, *Intervallo*, *Verifica*).
-- **2. Passaporto Comunicativo**: 1 pagina che spiega ai colleghi come l'alunno dice *Sì, No, Pausa, Ho capito*.
-- **3. Mini-testo in simboli (stile In-Book)**: frasi da 4–6 parole accompagnate da pittogrammi.
-
-### 2.4 Come usare Gemini come ponte verso la CAA
-
-**Cosa fa bene Gemini per la CAA**
-
-- Scompone un testo di studio in **micro-frasi da 4–6 parole** (Soggetto + Verbo + Oggetto).
-- Estrae per ogni frase l'elenco esatto delle **parole chiave da cercare su ARASAAC**.
-- Organizza una **Tabella a tema 4×4** già divisa per colori Fitzgerald.
-- Genera in **Canvas** una tavola HTML cliccabile con emoji/immagini e sintesi vocale!
-
-**Laboratorio pratico (35 minuti)**
-
-- **1.** Personalizza il **Prompt A** (Tabella a tema 4×4) oppure il **Prompt B** (testo in micro-frasi + lista simboli ARASAAC).
-- **2.** Scarica 6–8 pittogrammi da **arasaac.org** e montali in una griglia pulita su **Google Slides** (o testa **Cboard**).
-- **3.** Salva nel tuo Kit come `03c_Tavola_CAA`.
+Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero doppie negazioni e parole chiave in grassetto. Per la stampa usa il font **Lexend** (12–13 pt), allineamento a sinistra e interlinea 1,5.
 
 ---
 
-## 3. Laboratorio passo dopo passo
+## 2. Confronto PRIMA e DOPO: dal racconto solo orale al mini In-Book per "Samira" (5–7 anni)
 
-Segui questi passaggi in ordine durante l'officina pratica:
+### PRIMA — Lettura ad alta voce senza agganci visivi
+> *"La maestra legge velocemente una fiaba dal libro senza fermarsi sulle parole nuove. Samira (6 anni, italiano L2 emergente) guarda le figure ma fatica a capire i verbi e resta in silenzio quando i compagni commentano."*
 
-1. Scegli una situazione scolastica concreta (es. *lezione in laboratorio*, *verifica* o *accoglienza NAI*).
-2. Personalizza il **Prompt A** o il **Prompt B** nella slide e incollalo in Gemini.
-3. Apri **arasaac.org** e scarica i pittogrammi suggeriti (o prova a creare una mini-tavola vocale su **cboard.io**).
-4. Impagina la tabella 4×4 in **Google Slides** con font **Lexend** e bordi colorati secondo il codice Fitzgerald.
+### DOPO — Mini In-Book con simboli ARASAAC e 3 domande di Lettura Dialogica
+Gemini trasforma la scena in **frasi cortissime** abbinate alla lista esatta dei **pittogrammi ARASAAC** e al colore di bordo **Fitzgerald**, pronte da montare in 10 minuti su Google Slides:
+
+| Frase della pagina | Mappatura Simboli ARASAAC + Colore Fitzgerald | Domanda di lettura dialogica (adulto indica i simboli) |
+| :--- | :--- | :--- |
+| **"LA VOLPE CERCA UNA MELA."** | `volpe` (Arancione) + `cercare` (Verde) + `mela` (Arancione) | *"Chi c'è nel bosco? Indicalo!"* |
+| **"LA MELA È ROSSA E DOLCE."** | `mela` (Arancione) + `rosso` (Blu) + `dolce` (Blu) | *"Com'è la mela? Ti piace?"* |
+| **"LA VOLPE DICE: GRAZIE!"** | `volpe` (Arancione) + `dire` (Verde) + `grazie` (Rosa) | *"Cosa dice la volpe all'amico?"* |
 
 ---
 
-## 4. Prompt pronti da personalizzare
+## 3. Concetti chiave: sfatare il falso mito, Modellamento e Codice Fitzgerald
 
-### 📋 Prompt A — Tabella CAA a tema (16 caselle con codice colori Fitzgerald)
+### 3.1 Sfatare il falso mito: "Se usa i simboli smetterà di parlare?"
+Molti adulti temono che i pittogrammi frenino la parola orale. La ricerca clinica dimostra l'esatto contrario: **la CAA sostiene e stimola il linguaggio verbale** perché abbassa la frustrazione e rende visibile la struttura della frase.
+
+### 3.2 La regola d'oro: Aided Language Stimulation (Modellamento)
+- Non basta appoggiare una tabella sul banco e aspettare che il bambino la usi da solo.
+- L'adulto **indica i simboli con il dito mentre parla** durante la merenda, il cerchio, il gioco e la lettura.
+- Il bambino impara la CAA nello stesso modo in cui impara a parlare: **vedendo gli adulti usarla in contesti reali e sereni**.
+
+### 3.3 La Chiave Colore Fitzgerald (per trovare i simboli a colpo d'occhio)
+
+| Colore bordo | Categoria grammaticale | Esempi utili in sezione e in classe |
+| :--- | :--- | :--- |
+| **🟨 Giallo** | Persone e pronomi | *Io, tu, maestra, mamma, amico, Edo, Samira* |
+| **🟩 Verde** | Verbi e azioni | *Voglio, giocare, leggere, mangiare, aspettare, finire* |
+| **🟧 Arancione** | Nomi e oggetti | *Acqua, libro, treno, bagno, foglio, pennarello* |
+| **🟦 Blu** | Aggettivi, emozioni, stati | *Calmo, felice, arrabbiato, rumoroso, grande, piccolo* |
+| **🩷 Rosa / Bianco** | Parole sociali e domande | *Ciao, grazie, aiuto, basta, ancora, dove?, chi?* |
+
+### 📊 Perché questo metodo funziona (Evidenze scientifiche di efficacia)
+
+- **Incremento della parola spontanea:** la meta-analisi di riferimento di [Millar, Light & Schlosser (2006, PubMed/JSLHR)](https://pubmed.ncbi.nlm.nih.gov/16671842/) ha esaminato gli effetti della CAA sulla produzione vocale: nello **0% dei casi** si è verificato un calo del linguaggio parlato, mentre nell'**89% dei casi** i bambini hanno registrato **guadagni misurabili nella parola spontanea**.
+- **Lettura dialogica all'Infanzia:** secondo l'[Education Endowment Foundation (EEF Early Years Toolkit)](https://educationendowmentfoundation.org.uk/early-years/toolkit/communication-and-language-approaches), coinvolgere i bambini piccoli con immagini, storie e domande aperte accelera lo sviluppo linguistico fino a **+7 mesi di progresso annuo**.
+- **Modello In-Book e Autismo:** gli In-Book sviluppati dal [Centro Sovrazonale di Comunicazione Aumentativa (CSCA)](https://www.sovrazonalecaa.org) rendono la lettura condivisa un diritto di tutti i bambini, mentre la revisione [NCAEP (Steinbrenner et al., 2020)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8510990/) classifica la CAA tra le **28 pratiche Evidence-Based** per lo spettro autistico.
+
+---
+
+## 4. Revisione critica: Human-in-the-loop
+
+| Azione | Cosa controlli prima di stampare la tabella o l'In-Book |
+| :--- | :--- |
+| **✅ Tenere** | Parole ad alta frequenza di uso reale (*voglio, ancora, aiuto, basta*), frasi brevi e riquadri ben spaziati. |
+| **✏️ Riscrivere** | Simboli troppo astratti o parole lunghe non presenti nel vocabolario quotidiano del bambino. |
+| **🗑️ Scartare** | Tabelle sovraffollate (all'Infanzia parti da **3×3** o **4×4** celle grandi, mai 40 simboli piccoli su un foglio!). |
+
+---
+
+## 5. Prompt R.C.O.V. pronti da copiare
+
+### Prompt 1 — Tabella Comunicativa a Tema (4×4 con Chiave Colore Fitzgerald)
 
 ```text
-Agisci come esperto di Comunicazione Aumentativa Alternativa (CAA) per [ordine di scuola: Infanzia 3–6 anni / Primaria / Secondaria I grado].
-Contesto scolastico: [contesto: es. Laboratorio di Scienze / Lezione di Arte / Intervallo].
-Progetta una Tabella Comunicativa di 16 caselle (4×4) in formato tabella Markdown con 4 colonne:
-(1) Parola scritta breve, (2) Categoria e Colore Fitzgerald (Giallo=Persona, Verde=Verbo, Arancione=Oggetto, Blu=Stato/Emozione),
-(3) Parola esatta da cercare su ARASAAC, (4) Frase di esempio d'uso. Includi sempre 'Aiuto', 'Pausa', 'Finito', 'Ripeti'.
+[R] Agisci come esperto di CAA (Comunicazione Aumentativa Alternativa) nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Profilo anonimo: [incolla Caso-Studio, es. Samira 6 anni L2 / Edo 5 anni autismo].
+    Momento della giornata: [es. cerchio del mattino / merenda / gioco delle costruzioni / laboratorio Scienze].
+[O] Progetta una tabella CAA 4x4 (16 celle) divisa per colonne secondo la chiave colore Fitzgerald:
+    4 Persone (Giallo), 4 Azioni (Verde), 4 Oggetti/Luoghi (Arancione), 4 Parole sociali/Emozioni (Rosa/Blu).
+    Per ogni cella indica l'etichetta breve in MAIUSCOLO stampato e la parola esatta da cercare su ARASAAC.
+[V] Parole concrete di uso quotidiano, zero frasi lunghe, subito pronta da montare in Google Slides.
 ```
 
-### 📋 Prompt B — Traduci un testo di studio in frasi CAA + lista pittogrammi ARASAAC
+### Prompt 2 — Mini In-Book di 5 pagine per Lettura Dialogica (Caso Samira / Edo)
 
 ```text
-Agisci come esperto di storie/testi accessibili e CAA per [ordine di scuola: Infanzia 3–6 anni / Primaria / Secondaria I grado].
-Testo di partenza: [incolla 5–8 righe del capitolo di studio].
-Trasforma il testo in 6 micro-frasi CAA (massimo 5–6 parole ciascuna, struttura Soggetto-Verbo-Oggetto, forma attiva).
-Sotto ogni frase elenca i 3–4 termini chiave esatti da cercare su ARASAAC per costruire la striscia illustrata su Google Slides.
+[R] Agisci come esperto di In-Book e lettura dialogica inclusiva (3–8 anni).
+[C] Tema della storia: [es. La volpe e la mela nel bosco / Il treno dei numeri al parco].
+    Destinatario anonimo: [es. Samira 6 anni L2 / Edo 5 anni appassionato di numeri].
+[O] Scrivi un mini In-Book di 5 pagine. Per ogni pagina fornisci:
+    (1) una sola frase di massimo 6 parole in forma attiva;
+    (2) l'elenco delle 3-4 parole chiave da abbinare ai pittogrammi ARASAAC con il colore Fitzgerald;
+    (3) 1 domanda aperta semplice di lettura dialogica da porre al gruppo.
+[V] Lessico concreto, sintassi lineare Soggetto-Verbo-Complemento, zero metafore ambigue.
 ```
 
 ---
 
-## 5. Checklist di verifica finale
+## 6. Laboratorio passo dopo passo (50 minuti)
 
-Controlla questi punti prima di chiudere il modulo:
+1. **Livello Base:** scegli il momento della merenda o del cerchio, lancia il **Prompt 1** in Gemini, scarica 8–12 pittogrammi gratuiti da [`arasaac.org`](https://arasaac.org) e montali in una griglia pulita su Google Slides con bordi colorati Fitzgerald.
+2. **Livello Intermedio:** usa il **Prompt 2** per creare un **mini In-Book di 5 pagine** (1 slide = 1 pagina) pronto da stampare, rilegare e leggere in cerchio col modellamento del dito.
+3. **Livello Avanzato:** carica la tua tabella comunicativa su **Cboard** (`cboard.io`, gratuito) per renderla subito **parlante con sintesi vocale italiana** su tablet o LIM.
 
-- [ ] Ho scelto pittogrammi o foto reali calibrati sull'età dell'alunno (Infanzia, Primaria o Secondaria).
-- [ ] La tabella include sempre i simboli essenziali di autoregolazione (*Aiuto, Pausa, Sì, No*).
-- [ ] I colori seguono in modo coerente la chiave Fitzgerald (Giallo, Verde, Arancione, Blu).
-- [ ] Ho salvato la tabella CAA (o il Passaporto Comunicativo) nella cartella del Kit.
+Salva il file nella cartella Drive `Kit_Inclusione_[Pseudonimo]` come `03c_Tabella_CAA_e_InBook`.
 
 ---
-*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3c*
+
+## 7. Checklist di verifica finale
+
+- [ ] Ho rispettato i colori della **Chiave Fitzgerald** e lasciato bordi e spazi puliti tra le celle.
+- [ ] Ho incluso parole sociali fondamentali (*aiuto, basta, ancora, pausa*).
+- [ ] Ho abbinato almeno 3 domande semplici di **lettura dialogica** al mini In-Book.
+- [ ] Ho ricordato ai colleghi di sezione la regola del **modellamento** (indicare i simboli mentre si parla).
+
+---
+
+## 8. Valutazione delle Fonti secondo il Criterio KSM
+
+| Fonte / Riferimento Esterno | K — Knowledge (35%) | S — Skills & Methodology (40%) | M — Mindset & Motivation (25%) | Grado KSM |
+| :--- | :--- | :--- | :--- | :---: |
+| **[Millar, Light & Schlosser (2006) — PubMed / JSLHR](https://pubmed.ncbi.nlm.nih.gov/16671842/)** | Studio meta-analitico peer-reviewed pubblicato sul *Journal of Speech, Language, and Hearing Research* (ASHA). | Analisi quantitativa replicabile su 27 casi: **0% calo verbale** e **89% incremento della parola spontanea** con interventi CAA. | Massima indipendenza scientifica; smonta con dati empirici il pregiudizio sull'inibizione della voce. | **Grado A** |
+| **[Centro Sovrazonale di Comunicazione Aumentativa (CSCA Milano/Verdello)](https://www.sovrazonalecaa.org)** | Centro clinico-educativo pubblico di riferimento in Italia, ideatore del modello **In-Book**. | Protocolli chiari e verificati su lettura condivisa in simboli, modellamento e partecipazione scolastica 0–14 anni. | Servizio pubblico sanitario/educativo privo di interessi commerciali. | **Grado A** |
+| **[Education Endowment Foundation (EEF) — Early Years Communication & Language](https://educationendowmentfoundation.org.uk/early-years/toolkit/communication-and-language-approaches)** | Ente di ricerca indipendente leader sulle evidenze educative nella fascia 2–6 anni. | Meta-analisi che documenta fino a **+7 mesi di progresso linguistico** con approcci di lettura interattiva e immagini. | Fondazione non-profit indipendente da editori e vendor. | **Grado A** |
+| **[ARASAAC (Governo d'Aragona)](https://arasaac.org) & [Cboard](https://www.cboard.io)** | Portale istituzionale europeo di pittogrammi CAA (licenza Creative Commons) e webapp open-source sostenuta da UNICEF. | Catalogo gratuito ricercabile per lingua italiana e strumento digitale gratuito con sintesi vocale integrata. | Risorse aperte non commerciali, triangolate con le linee guida cliniche CSCA e NCAEP. | **Grado B** |
+
+---
+*Autore: Prof. Marco R. Cristaldi · Realizzato con il supporto dell'intelligenza artificiale Google Gemini · Corso C2110831 — L'IA per l'inclusione: officina didattica · Nodo N3c (v2 Completo con In-Book e fonti KSM)*

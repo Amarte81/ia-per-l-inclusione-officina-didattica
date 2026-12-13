@@ -3,19 +3,31 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N5a — Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi) (LIM)</title>
+<title>N5a — N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #37474f;
-    --soft: #eceff1;
+    --accent: #0284c7;
+    --soft: #e0f2fe;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
@@ -66,13 +78,13 @@
   }
   .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
-    font-size: clamp(26px, 3.2vw, 40px);
+    font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
     margin: 8px 0 10px;
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -84,7 +96,7 @@
   .slide-title {
     font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -92,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -103,103 +115,226 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
-  .card h2 { margin: 0 0 14px; font-size: 19px; color: var(--accent); line-height: 1.3; }
-  .card p { margin: 0 0 12px; font-size: 17.5px; }
-  .big-text { font-size: 19.5px !important; font-weight: 600; }
-  .small-note { font-size: 15.5px !important; color: var(--muted); margin-top: 14px !important; }
-  ul, ol { margin: 0; padding-left: 24px; }
-  li { font-size: 17.5px; margin-bottom: 11px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 7px; }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
+  .card h2 {
+    margin: 0 0 12px;
+    font-size: 19px;
+    color: var(--accent);
+    line-height: 1.3;
+  }
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
   .toc-link {
-    background: none; border: none; padding: 0; font-family: inherit; font-size: inherit;
-    color: var(--text); text-align: left; cursor: pointer;
-    text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .inline-link:hover { filter: brightness(0.85); }
+
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
-  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.92em; }
 
-  /* Widget Prompt Personalizzabile */
-  .prompt-customizer {
-    background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px;
-    padding: 12px; margin: 0 0 12px;
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
   }
-  .prompt-customizer-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; margin-bottom: 8px;
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
   }
-  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
-  .prompt-reset-btn {
-    background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1; border-radius: 8px;
-    padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
   }
-  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
-  .prompt-fields {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
   }
-  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
-  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
-  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .prompt-field input {
-    font-family: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px;
-    border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text);
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
   }
-  .prompt-field input:focus, .prompt-editor:focus {
-    outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(55, 71, 79, 0.14);
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
+  code {
+    background: #eef2f6;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 0.9em;
   }
-  .prompt-editor {
-    width: 100%; min-height: 110px; background: #ffffff; border: 1.5px solid #cbd5e1;
-    border-radius: 9px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px; line-height: 1.5; color: #0f172a; resize: vertical;
+  .prompt-box {
+    background: #f1f5f9;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 12px 14px;
+    white-space: pre-wrap;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13.5px;
+    line-height: 1.48;
+    color: #0f172a;
+    margin: 0 0 10px;
   }
-  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
   .copy-btn {
-    background: var(--accent); color: #fff; border: none; border-radius: 10px;
-    padding: 9px 16px; font-family: inherit; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 15px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Barra di navigazione a scomparsa (Desktop + Mobile) */
+  /* Navigation bar */
   .nav-bar {
-    position: fixed; left: 0; right: 0; bottom: 0;
-    background: rgba(255,255,255,0.96); border-top: 2px solid var(--border);
-    padding: 12px 24px; display: flex; flex-wrap: wrap; align-items: center;
-    justify-content: space-between; gap: 12px; z-index: 20;
-    transform: translateY(115%); opacity: 0; pointer-events: none;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255,255,255,0.96);
+    border-top: 2px solid var(--border);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
     transition: transform 0.22s ease, opacity 0.18s ease;
     box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
   .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
-    font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px;
-    border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--text);
-    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 9px 16px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
   .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
+  .progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 5px;
+    background: var(--accent);
+    transition: width 0.2s ease;
+    z-index: 30;
+  }
   .menu-fab {
-    position: fixed; right: 20px; bottom: 16px; z-index: 35;
-    display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px;
-    border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: #fff;
-    font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); transition: transform 0.14s ease, opacity 0.18s ease;
+    position: fixed;
+    right: 20px;
+    bottom: 16px;
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 2px solid var(--accent);
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
+    transition: transform 0.14s ease, opacity 0.18s ease;
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  .progress {
-    position: fixed; top: 0; left: 0; height: 5px; background: var(--accent);
-    transition: width 0.2s ease; z-index: 30;
-  }
+
   @media (max-width: 780px) {
     .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
     .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
@@ -208,10 +343,75 @@
     .counter { font-size: 13px; min-width: 48px; }
     .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
-  @media print {
-    .nav-bar, .menu-fab, .progress, .copy-btn, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
+
+  /* Widget Prompt Personalizzabile nelle slide */
+  .prompt-customizer {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 12px;
+    margin: 0 0 12px;
   }
+  .prompt-customizer-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .prompt-reset-btn {
+    background: #fff;
+    color: var(--muted);
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
+  .prompt-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  @media (max-width: 700px) {
+    .prompt-fields { grid-template-columns: 1fr; }
+  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .prompt-field input {
+    font-family: inherit;
+    font-size: 13px;
+    padding: 6px 9px;
+    border-radius: 8px;
+    border: 1.5px solid #cbd5e1;
+    background: #ffffff;
+    color: var(--text);
+  }
+  .prompt-field input:focus, .prompt-editor:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
+  }
+  .prompt-editor {
+    width: 100%;
+    min-height: 110px;
+    background: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 9px;
+    padding: 11px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.48;
+    color: #0f172a;
+    resize: vertical;
+  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -252,186 +452,225 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N5a · OPZIONALE / FOGLIA</span>
-        <span class="meta">Incontro 3 · Nodo Opzionale &nbsp;•&nbsp; ⏱ 45–60 minuti</span>
+
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N5a · FOGLIA OPERATIVA · v2</span>
+      <span class="meta">Incontro 3 &nbsp;•&nbsp; ⏱ 50 minuti</span>
+    </div>
+    <h1 class="cover-title">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Conosci e padroneggi gli <strong>strumenti compensativi gratuiti senza IA</strong> per la fascia <strong>3–14 anni</strong>. Garantisce autonomia reale agli alunni anche durante le <strong>verifiche ufficiali</strong> e gli <strong>Esami di Stato</strong>, dove i chatbot generativi restano vietati.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Padroneggiare sintesi vocale, dettatura, timer visivi e manipolativi indipendenti dall'IA consente agli alunni con DSA e BES di esprimere il proprio reale potenziale anche alle prove ufficiali.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N5 (Continuità e Autonomia a Casa — Canale A)</p>
       </div>
-      <h1 class="cover-title">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Costruisci una cassetta degli attrezzi 100% gratuita e indipendente dall&#x27;IA. Funziona subito in classe, alle verifiche (come misura compensativa PDP/PEI) e a casa senza account.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N5 (Autonomia a Casa — Canale A)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Chrome Modalità lettura, LeggiXme, Read Aloud, Google Docs Digitazione vocale, Gboard, LibroAID, GeoGebra, Polypad, Time Timer</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li><button class="toc-link" onclick="show(1)">Perché conoscere strumenti inclusivi indipendenti dall&#x27;IA</button></li><li><button class="toc-link" onclick="show(2)">Text-to-Speech (TTS): dal testo alla voce</button></li><li><button class="toc-link" onclick="show(3)">Speech-to-Text (STT): dalla voce al testo scritto</button></li><li><button class="toc-link" onclick="show(4)">Altri strumenti gratuiti suggeriti (Mappe, Matematica, Focus)</button></li><li><button class="toc-link" onclick="show(5)">Laboratorio pratico: Mappa degli strumenti del tuo alunno</button></li>
-            <li><button class="toc-link" onclick="show(6)">Prompt personalizzabili e Checklist</button></li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Time Timer / Classroomscreen, Cboard CAA, Mathigon Polypad, Chrome Modalità Lettura, LeggiXme, LibroAID, Google Docs Digitazione Vocale, GeoGebra</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO (Infanzia e Primaria)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Cosa tenere, adattare o evitare)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (L&#x27;IA come consulente per il Kit NO-IA) (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (L&#x27;IA come consulente per il Kit NO-IA) (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (35 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N5a · Slide 2 di 7</span>
-        <span class="meta">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 2 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO (Infanzia e Primaria)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>PRIMA — Richieste verbali astratte o dipendenza dall&#x27;adulto lettore</h2>
+<ul><li><strong>Infanzia (Edo, 5 anni):</strong> l&#x27;insegnante annuncia a voce <em>&quot;Tra cinque minuti si riordina!&quot;</em>; per il bambino il tempo è invisibile e il cambio improvviso scatena il blocco emotivo.</li><li><strong>Primaria (Giulia, 4ª classe):</strong> durante la prova di matematica e scienze la bambina aspetta che l&#x27;insegnante legga ogni riga ad alta voce e conta sulle dita sotto il banco con forte ansia.</li></ul>
       </div>
-      <h1 class="slide-title">Perché conoscere strumenti inclusivi indipendenti dall&#x27;IA</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Quando l&#x27;IA resta spenta</h2>
-          <ul><li>Durante le <strong>verifiche ufficiali</strong> e all&#x27;<strong>Esame di 3ª media</strong> gli studenti usano solo strumenti compensativi ammessi dal PDP o dal PEI.</li><li>A casa molti alunni di 11–13 anni lavorano <strong>senza account IA</strong>.</li><li>La tecnologia assistiva classica resta <strong>stabile, gratuita e offline</strong>.</li><li>Conoscere questi strumenti rende lo studente autonomo tutto l&#x27;anno.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Le 4 aree della cassetta degli attrezzi</h2>
-          <ul><li><strong>1. Text-to-Speech (TTS)</strong>: il dispositivo legge il testo ad alta voce.</li><li><strong>2. Speech-to-Text (STT)</strong>: la voce dello studente diventa testo scritto.</li><li><strong>3. Libri digitali, mappe e calcolo</strong>: supporti visivi per studio e matematica.</li><li><strong>4. Focus e accessibilità di sistema</strong>: timer visivi, righelli e sottotitoli.</li></ul>
-        </div>
+      <div class="card ok-card">
+<h2>DOPO — Autonomia visiva, vocale e manipolativa con strumenti NO-IA</h2>
+<ul><li><strong>Infanzia (Edo e Samira, 5–6 anni):</strong> sulla LIM di sezione scorre il disco colorato di <strong>Classroomscreen / Time Timer</strong> che mostra visivamente quanto tempo resta, affiancato dalla tavola vocale <strong>Cboard</strong> per chiedere <em>&quot;ancora&quot;</em> o <em>&quot;aiuto&quot;</em> e dai blocchi giganti di <strong>Polypad</strong>.</li><li><strong>Primaria e Secondaria (Giulia, Youssef e Sofia):</strong> sul PC scolastico con <strong>PDP/PEI</strong> l&#x27;alunna ascolta la consegna in cuffia con <strong>Chrome Modalità Lettura</strong> o <strong>LeggiXme</strong>, sposta le barre delle frazioni su <strong>Polypad</strong> e detta la risposta aperta con <strong>Google Docs Digitazione vocale</strong>.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N5a · Slide 3 di 7</span>
-        <span class="meta">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 3 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>3.1 Quando scegliere uno strumento NO-IA invece dell&#x27;IA generativa</h2>
+<ul><li>L&#x27;<strong>IA generativa</strong> serve al docente <strong>prima della lezione</strong> per adattare testi, storie e immagini.</li><li>Lo <strong>strumento compensativo NO-IA</strong> lavora <strong>nelle mani dell&#x27;alunno</strong> in modo deterministico: legge esattamente ciò che è scritto, mostra il tempo o sposta blocchi matematici senza inventare contenuti.</li><li>Per questa ragione i software <strong>NO-IA</strong> sono pienamente ammessi nei <strong>PDP (Legge 170/2010)</strong>, nei <strong>PEI</strong> e nelle prove d&#x27;esame del primo ciclo.</li></ul>
       </div>
-      <h1 class="slide-title">Text-to-Speech (TTS): dal testo alla voce</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Strumenti gratuiti su PC e Chrome</h2>
-          <ul><li><strong>Chrome — Modalità lettura</strong>: nativa nel browser, legge ad alta voce, cambia font (<strong>Lexend</strong>) e regola la velocità.</li><li><strong>LeggiXme / LeggiXme_SP</strong>: software italiano gratuito (di Giuliano Serena), legge PDF, Word e pagine web con evidenziazione karaoke.</li><li><strong>Read Aloud</strong> (estensione Chrome) e <strong>Immersive Reader</strong> (su Microsoft Edge): gratuiti e immediati.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Come renderlo davvero efficace</h2>
-          <ul><li>Imposta una <strong>velocità comoda</strong> (es. 0,9x per iniziare, poi 1,0x).</li><li>Attiva sempre l&#x27;<strong>evidenziazione sincronizzata</strong> delle parole lette (aiuta l&#x27;occhio a seguire).</li><li>Usa auricolari leggeri durante le verifiche in classe.</li><li>Abbinalo ai testi digitali accessibili di <strong>LibroAID</strong> (gratuito per studenti con DSA).</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 Fascia Infanzia e 1ª–2ª Primaria (3–8 anni): Tempo visibile, CAA e Manipolativi LIM</h2>
+<table class="clean-table"><thead><tr><th>Strumento gratuito NO-IA</th><th>Funzione inclusiva concreta</th><th>Applicazione sui Casi-Guida (Edo e Samira)</th></tr></thead><tbody><tr><td><strong>Classroomscreen / Time Timer web</strong></td><td>Trasforma i minuti in uno <strong>spicchio colorato</strong> che si riduce in silenzio + semaforo del volume.</td><td>Rende prevedibile la transizione dal gioco libero al cerchio per <strong>Edo (5 anni)</strong>.</td></tr><tr><td><strong>Cboard (Web App CAA gratuita)</strong></td><td>Comunicatore vocale open-source con pittogrammi <strong>ARASAAC</strong> e sintesi vocale in italiano.</td><td>Permette a <strong>Samira (5–7 anni)</strong> di toccare 6 simboli base sulla LIM e sentire la parola corretta.</td></tr><tr><td><strong>Mathigon Polypad (LIM)</strong></td><td>Lavagna interattiva con <strong>Ten-Frames</strong>, bilance dei numeri, regoli colorati e monete giganti.</td><td>Trasforma il conteggio entro il 10 in un gioco visivo e motorio condiviso da tutta la sezione.</td></tr></tbody></table>
+<h2>3.3 Fascia 3ª–5ª Primaria e Secondaria I Grado (8–14 anni): Lettura, Voce e STEM per PDP/PEI</h2>
+<table class="clean-table"><thead><tr><th>Strumento gratuito NO-IA</th><th>Funzione compensativa (ammessa a verifiche/esami)</th><th>Applicazione sui Casi-Guida (Giulia, Youssef, Sofia)</th></tr></thead><tbody><tr><td><strong>Chrome Modalità Lettura</strong></td><td>Pulisce la pagina web, applica font ad alta leggibilità e legge ad alta voce evidenziando ogni parola.</td><td>Consente a <strong>Giulia</strong> e <strong>Youssef</strong> di leggere testi lunghi senza affaticamento visivo.</td></tr><tr><td><strong>LeggiXme / AlfaReader + LibroAID</strong></td><td>Sintesi vocale gratuita per leggere i <strong>PDF digitali dei libri scolastici</strong> (<em>LibroAID</em>) con karaoke sincronizzato.</td><td>Garantisce autonomia totale nello studio pomeridiano dei libri adottati dalla classe.</td></tr><tr><td><strong>Google Docs Digitazione Vocale</strong></td><td>Trascrive in tempo reale la voce dell&#x27;alunno in un documento pulito (<em>Strumenti → Digitazione vocale</em>).</td><td>Libera l&#x27;espressione scritta nei casi di disgrafia, disortografia o lentezza esecutiva.</td></tr><tr><td><strong>Polypad &amp; GeoGebra</strong></td><td>Barre delle frazioni, linea dei numeri dinamica, tasselli algebrici e geometria manipolabile.</td><td>Sostiene l&#x27;approccio <strong>CPA</strong> di <strong>Giulia (discalculia)</strong> e la geometria visiva di <strong>Sofia</strong>.</td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N5a · Slide 4 di 7</span>
-        <span class="meta">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 4 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Cosa tenere, adattare o evitare)</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Anche gli strumenti compensativi richiedono una regia pedagogica attenta da parte del team docente:</p>
       </div>
-      <h1 class="slide-title">Speech-to-Text (STT): dalla voce al testo scritto</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Scrivere parlando (zero fatica grafica)</h2>
-          <ul><li><strong>Google Docs → Strumenti → Digitazione vocale</strong>: gratis su Chrome, riconosce anche la punteggiatura (<em>&quot;punto&quot;, &quot;a capo&quot;</em>).</li><li><strong>Windows (<code>Win + H</code>)</strong> e <strong>macOS / iPadOS (Dettatura)</strong>: funzionano in qualsiasi programma, anche offline.</li><li><strong>Gboard su smartphone</strong>: il microfono della tastiera trascrive appunti e temi in pochi secondi.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Allenare lo studente in 3 passi</h2>
-          <ul><li><strong>Passo 1 — Pensa prima di parlare</strong>: lo studente prepara una scaletta di 3 parole chiave.</li><li><strong>Passo 2 — Detta frasi corte</strong>: si ferma a ogni punto per rileggere.</li><li><strong>Passo 3 — Riascolta con TTS</strong>: usa la sintesi vocale per scovare errori o ripetizioni.</li><li>L&#x27;unione <strong>STT + TTS</strong> abbatte il blocco di disgrafia e disortografia.</li></ul>
-        </div>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Scelta operativa</th><th>Regola del Docente</th><th>Perché fa la differenza in classe</th></tr></thead><tbody><tr><td><strong>Consegnare le cuffie per la sintesi vocale</strong></td><td><strong>TENERE E NORMALIZZARE</strong> fin dall&#x27;inizio dell&#x27;anno per tutta la classe.</td><td>Se tutti usano cuffie o Polypad nei laboratori, lo strumento compensativo perde ogni stigma sociale.</td></tr><tr><td><strong>Impostare il timer sulla LIM</strong></td><td><strong>ADATTARE</strong> scegliendo un timer silenzioso a scomparsa cromatica.</td><td>Un cronometro con ticchettio o sirena acuta aumenta l&#x27;ansia di <strong>Edo</strong> e <strong>Giulia</strong>; il colore silenzioso rassicura.</td></tr><tr><td><strong>Inserire uno strumento nuovo il giorno della prova</strong></td><td><strong>EVITARE SEMPRE</strong>: ogni software va allenato almeno 3 settimane prima.</td><td>Agli esami sono ammessi solo gli strumenti già sperimentati e documentati nel <strong>PDP</strong> o nel <strong>PEI</strong>.</td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N5a · Slide 5 di 7</span>
-        <span class="meta">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 5 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (L&#x27;IA come consulente per il Kit NO-IA) (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Usiamo <strong>Google Gemini</strong> a monte per progettare il piano personalizzato di addestramento agli strumenti compensativi <strong>NO-IA</strong>:</p>
       </div>
-      <h1 class="slide-title">Altri strumenti gratuiti suggeriti (Mappe, Matematica, Focus)</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Studio, Libri e Matematica visiva</h2>
-          <ul><li><strong>LibroAID</strong>: scarica i libri di testo scolastici in PDF leggibile dalla sintesi vocale.</li><li><strong>Mappe concettuali</strong>: <strong>CmapTools</strong> (offline gratis), <strong>MindMup</strong> (su Drive), <strong>Draw.io</strong> e <strong>SuperMappe</strong>.</li><li><strong>Matematica visiva</strong>: <strong>Mathigon Polypad</strong> (frazioni e algebra a blocchi colorati), <strong>GeoGebra</strong> e <strong>MateXme</strong> (calcolatrice parlante).</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Attenzione, Tempo e Accessibilità di sistema</h2>
-          <ul><li><strong>Tempo visivo (ADHD/Autismo)</strong>: <strong>Classroomscreen</strong> e <strong>Time Timer</strong> mostrano lo scorrere del tempo senza ansia.</li><li><strong>Righello di lettura</strong>: <strong>Helperbird</strong> (free) o <strong>OpenDyslexic</strong> mascherano le righe intorno al testo.</li><li><strong>Accessibilità nativa (Windows, Chromebook, iPad, Android)</strong>: ingranditore, alto contrasto, filtri daltonismo e <strong>Sottotitoli in tempo reale</strong>.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>5.1 Prompt Master Multi-Ordine — Selezione Strumenti NO-IA per PDP/PEI</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come referente per l&#x27;inclusione esperto in tecnologie assistive gratuite e normativa PDP/PEI.
+[C] Ordine di scuola: [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+Profilo funzionale ICF anonimo: [profilo ICF: punti di forza, barriere esecutive/sensoriali, facilitatori].
+Attività didattica target: [attività: es. cambio routine al cerchio / studio scienze e problemi / verifica scritta].
+[O] Suggerisci 3 strumenti digitali gratuiti RIGOROSAMENTE SENZA IA generativa e spiega per ciascuno:
+1. Come introdurlo a tutta la sezione/classe senza stigma;
+2. Un micro-esercizio di 10 minuti per insegnarne l&#x27;uso autonomo;
+3. La dicitura precisa da inserire nella sezione strumenti compensativi del PEI o del PDP.
+[V] Stile Easy-to-Read: frasi di massimo 12 parole, forma attiva, parole chiave in grassetto, tabella chiara pronta per il team docenti.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N5a · Slide 6 di 7</span>
-        <span class="meta">Strumenti Digitali per l&#x27;Inclusione NO-IA (Text-to-Speech, Speech-to-Text e Assistivi)</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 6 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (L&#x27;IA come consulente per il Kit NO-IA) (2/2)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>5.2 Varianti pronte sui Casi-Guida Filo Rosso</h2>
+<p><strong>Variante Infanzia e 1ª Primaria (Edo e Samira — LIM di sezione con Timer, Cboard e Polypad):</strong></p>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come insegnante di sostegno della Scuola dell&#x27;Infanzia esperta in ambienti digitali inclusivi.
+[C] Sezione 5 anni con LIM. Edo ha bisogno di prevedibilità visiva nei cambi di attività; Samira (italiano L2) comunica meglio con simboli CAA parlanti.
+[O] Progetta una routine mattutina di 15 minuti sulla LIM usando solo strumenti gratuiti NO-IA (Classroomscreen per il timer visivo, Cboard per le scelte del cerchio, Polypad Ten-Frame per contare i presenti).
+[V] Scandisci l&#x27;attività in 4 passi numerati semplicissimi, forma attiva, parole chiave in grassetto, zero sovraccarico sensoriale.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Variante Primaria e Secondaria (Giulia e Sofia — Kit Verifica Ufficiale Senza IA):</strong></p>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come tutor dell&#x27;apprendimento DSA/BES per Primaria e Secondaria di I grado.
+[C] Alunna di [classe: 4ª Primaria / 2ª Media] con dislessia, lentezza grafo-motoria e blocco nei calcoli astratti. Deve affrontare una prova ufficiale senza accesso a chatbot IA.
+[O] Crea una &quot;Scheda Passaporto dei Miei Strumenti&quot; in prima persona per l&#x27;alunna che spieghi in 4 passi come usare durante la prova: (1) Chrome Modalità Lettura o LeggiXme con cuffie; (2) Polypad per rappresentare i dati con le barre; (3) Google Docs Digitazione Vocale per dettare e rileggere.
+[V] Linguaggio amichevole e incoraggiante per ragazzi, frasi brevi di massimo 12 parole, forma attiva, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <h1 class="slide-title">Laboratorio pratico: Mappa degli strumenti del tuo alunno</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Prova dal vivo (30 minuti)</h2>
-          <ul><li><strong>1.</strong> Apri un articolo web in Chrome, attiva <strong>Modalità lettura</strong> e prova voce + font <strong>Lexend</strong>.</li><li><strong>2.</strong> Apri un Google Doc vuoto e detta un paragrafo di 4 righe con <strong>Digitazione vocale</strong>.</li><li><strong>3.</strong> Esplora <strong>Mathigon Polypad</strong> (polypad.amplify.com) o <strong>Classroomscreen</strong>.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Consegna nel Kit Inclusione</h2>
-          <ul><li>Scegli <strong>3 strumenti NO-IA</strong> perfetti per il tuo Caso-Studio anonimo.</li><li>Usa il prompt pronto nella prossima slide per generare una <strong>Scheda Guida Rapida</strong> da dare a famiglia e Consiglio di Classe.</li><li>Salva in Drive come <code>05a_Kit_Strumenti_No_IA</code>.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>5.3 Secondo messaggio di Prompt Chaining (Nota informativa per il Consiglio di Classe / Team)</h2>
+<pre class="prompt-box" id="prompt_4">Ora scrivi un riquadro di 8 righe per i colleghi curricolari del team.
+Spiega con chiarezza normativa perché questi 3 strumenti NO-IA rispettano pienamente la validità della verifica ufficiale e quali 2 accorgimenti pratici adottare in aula (presa corrente/cuffie e file PDF selezionabile, mai fotocopia storta non leggibile dal TTS).</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </section>
-        
-    <section class="slide" data-index="6">
-      <div class="slide-header">
-        <span class="badge">N5a · Operativo</span>
-        <span class="meta">Prompt personalizzabili e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 7 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (35 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ol><li><strong>Livello Base (Tempo Visibile e Lettura Vocale):</strong> apri <strong>Classroomscreen.com</strong> e imposta un timer visivo silenzioso da 3 minuti insieme al semaforo della voce. Poi apri un articolo qualsiasi su <strong>Google Chrome</strong>, clicca sull&#x27;icona del pannello laterale → <strong>Modalità lettura</strong> e ascolta la sintesi vocale italiana.</li><li><strong>Livello Intermedio (Voce e Manipolativi CPA):</strong> apri un nuovo <strong>Google Doc</strong>, attiva <strong>Strumenti → Digitazione vocale</strong> e detta 4 frasi parlando lentamente (pronuncia <em>&quot;punto&quot;</em> e <em>&quot;a capo&quot;</em>). Poi apri <strong>polypad.amplify.com</strong>, trascina un <strong>Ten-Frame</strong> o le <strong>Barre delle frazioni</strong> e costruisci l&#x27;esempio visivo per <strong>Edo</strong> o <strong>Giulia</strong>.</li><li><strong>Livello Avanzato (Tavola CAA Parlante + Passaporto PDP/PEI):</strong> esplora <strong>app.cboard.io</strong> in lingua italiana testando una tavola comunicativa di base per <strong>Samira</strong>, poi genera con Gemini la <em>&quot;Scheda Passaporto degli Strumenti NO-IA&quot;</em> pronta da allegare al fascicolo inclusione della tua classe.</li></ol>
       </div>
-      <h1 class="slide-title">Prompt personalizzabili e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          
-          <h2>📋 Prompt A — Scheda Guida Rapida strumenti NO-IA per alunno e famiglia</h2>
-          <pre class="prompt-box" id="promptN5aA">Agisci come docente di sostegno esperto di tecnologie assistive per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-Profilo anonimo: [pseudonimo e classe: es. Studente M., 2ª media] con difficoltà in [area di fatica: es. lettura lenta e disgrafia].
-Strumenti NO-IA scelti: [strumenti: es. Chrome Modalità lettura, Google Docs Digitazione vocale, Mathigon Polypad].
-Crea una scheda pratica di 1 pagina (Easy-to-Read, frasi brevi e forma attiva) che spiega allo studente e ai genitori:
-(1) a cosa serve ogni strumento, (2) in 3 passi come aprirlo, (3) quando usarlo a scuola e a casa.</pre>
-          <h2 style="margin-top:16px;">📋 Prompt B — Paragrafo pronto per PDP / PEI (Misure Compensative Digitali)</h2>
-          <pre class="prompt-box" id="promptN5aB">Scrivi un breve paragrafo formale ma chiaro da inserire nel PDP o nel PEI (sezione Misure Compensative)
-per uno studente di [classe: es. 2ª media] che utilizza: [strumenti compensativi: es. sintesi vocale LeggiXme, libri digitali LibroAID, mappe concettuali e calcolatrice vocale].
-Specifica in modo operativo come lo studente usa questi strumenti durante le lezioni, le verifiche scritte e le prove d&#x27;esame.</pre>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo N5a</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Ho provato almeno uno strumento <strong>Text-to-Speech</strong> (lettura vocale).</li><li><span class='chk'>☐</span> Ho provato almeno uno strumento <strong>Speech-to-Text</strong> (dettatura vocale).</li><li><span class='chk'>☐</span> Ho selezionato 2–3 strumenti <strong>NO-IA</strong> adatti a verifiche, Esame e studio autonomo.</li><li><span class='chk'>☐</span> Ho salvato la scheda guida per famiglia e docenti nella cartella del Kit.</li></ul>
-        </div>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Raccordo con i nodi successivi:</strong> questa cassetta NO-IA completa il <strong>Canale A (<code>N5</code>)</strong>. Nell&#x27;Incontro 4 scopriremo come configurare assistenti <strong>Gem</strong> su misura per i docenti e per il co-uso guidato in famiglia (<strong><code>N6</code></strong>).</div>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N5a · Slide 8 di 8</span>
+      <span class="meta">N5a — Strumenti Digitali Inclusivi NO-IA (Voce, Lettura, Timer Visivi e Matematica Manipolativa)</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Distinguo con sicurezza gli strumenti <strong>IA generativa</strong> (progettazione docente) dagli strumenti <strong>NO-IA</strong> (compensazione ammessa alle prove ufficiali).</li><li><span class="chk">☐</span> Ho provato almeno un <strong>timer visivo</strong> o una <strong>tavola CAA/Polypad</strong> per Infanzia e primo ciclo Primaria.</li><li><span class="chk">☐</span> Ho testato in prima persona <strong>Chrome Modalità Lettura</strong> e <strong>Google Docs Digitazione vocale</strong>.</li><li><span class="chk">☐</span> So verificare che un file PDF consegnato all&#x27;alunno sia <strong>testo selezionabile</strong> (leggibile da <em>LeggiXme</em>) e mai una scansione fotografica muta.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 7</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -443,65 +682,89 @@ Specifica in modo operativo come lo studente usa questi strumenti durante le lez
 
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
-  const navBarEl = document.querySelector('.nav-bar');
-  const fabBtnEl = document.getElementById('btnShowNav');
-  const fabCounterEl = document.getElementById('fabCounter');
   let cur = 0;
 
   function show(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
-    const txt = (cur + 1) + ' / ' + slides.length;
-    document.getElementById('counter').textContent = txt;
-    if (fabCounterEl) fabCounterEl.textContent = txt;
+    document.getElementById('counter').textContent = (cur + 1) + ' / ' + slides.length;
     document.getElementById('btnPrev').disabled = (cur === 0);
     document.getElementById('btnNext').disabled = (cur === slides.length - 1);
     document.getElementById('progress').style.width = (((cur + 1) / slides.length) * 100) + '%';
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function go(delta) { show(cur + delta); }
-  function setNavOpen(open) {
-    navBarEl.classList.toggle('open', open);
-    fabBtnEl.classList.toggle('hidden', open);
-  }
   function toggleAll() {
     document.body.classList.toggle('print-all');
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-
   document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-      if (e.key === 'Escape') document.activeElement.blur();
-      return;
-    }
-    if (e.key === 'Escape') { setNavOpen(false); return; }
-    if (e.key === 'm' || e.key === 'M') { setNavOpen(!navBarEl.classList.contains('open')); return; }
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
     if (e.key === 'End') show(slides.length - 1);
   });
+  show(0);
 
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
+  const navBarEl = document.querySelector('.nav-bar');
+  const fabBtnEl = document.getElementById('btnShowNav');
+  const fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) {
+    if (!navBarEl || !fabBtnEl) return;
+    navBarEl.classList.toggle('open', open);
+    fabBtnEl.classList.toggle('hidden', open);
   }
+  const _origShow = show;
+  show = function(i) {
+    _origShow(i);
+    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  };
+  if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setNavOpen(false);
+    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
+  });
+
+  // Protezione tastiera mentre si scrive nei campi prompt
+  document.addEventListener('keydown', (e) => {
+    const tag = document.activeElement?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
+      if (e.key === 'Escape') {
+        document.activeElement.blur();
+      } else {
+        e.stopImmediatePropagation();
+      }
+    }
+  }, true);
+
   function copyTextRobust(text, btn) {
     const done = () => {
+      if (!btn) return;
       const old = btn.dataset.origLabel || btn.textContent;
       btn.dataset.origLabel = old;
       btn.textContent = '✓ Prompt copiato!';
       setTimeout(() => { btn.textContent = old; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
-    } else { fallbackCopy(text); done(); }
+      navigator.clipboard.writeText(text).then(done).catch(() => {
+        fallbackCopy(text); done();
+      });
+    } else {
+      fallbackCopy(text); done();
+    }
+  }
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
   }
 
   function initInteractivePrompts() {
@@ -509,17 +772,25 @@ Specifica in modo operativo come lo studente usa questi strumenti durante le lez
     document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
       const template = pre.textContent.trim();
       const origId = pre.id || ('promptEd_' + idx);
+
+      // Trova segnaposto unici [...] escludendo tag strutturali RCOV/RCNAF
       const rawMatches = template.match(/\[[^\]]+\]/g) || [];
       const placeholders = [];
-      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+      rawMatches.forEach(tok => {
+        if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok);
+      });
 
       const wrap = document.createElement('div');
       wrap.className = 'prompt-customizer';
+
       const bar = document.createElement('div');
       bar.className = 'prompt-customizer-bar';
       bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
+
       const resetBtn = document.createElement('button');
-      resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      resetBtn.type = 'button';
+      resetBtn.className = 'prompt-reset-btn';
+      resetBtn.textContent = '↺ Ripristina';
       bar.appendChild(resetBtn);
       wrap.appendChild(bar);
 
@@ -532,40 +803,68 @@ Specifica in modo operativo come lo studente usa questi strumenti durante le lez
           const parts = clean.split(':');
           const labelTxt = parts[0].trim();
           const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+
           const fWrap = document.createElement('div');
           fWrap.className = 'prompt-field';
           const lbl = document.createElement('label');
           const inpId = origId + '_f_' + fIdx;
           lbl.setAttribute('for', inpId);
           lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+
           const inp = document.createElement('input');
-          inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
-          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap);
+          inp.type = 'text';
+          inp.id = inpId;
+          inp.placeholder = phTxt;
+          inp.dataset.token = tok;
+
+          fWrap.appendChild(lbl);
+          fWrap.appendChild(inp);
+          fieldsDiv.appendChild(fWrap);
           inputs.push(inp);
         });
         wrap.appendChild(fieldsDiv);
       }
 
       const ta = document.createElement('textarea');
-      ta.className = 'prompt-editor'; ta.id = origId; ta.value = template;
+      ta.className = 'prompt-editor';
+      ta.id = origId;
+      ta.value = template;
       ta.setAttribute('aria-label', 'Prompt modificabile');
-      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2));
+      const lineCount = template.split('\n').length;
+      ta.rows = Math.max(4, Math.min(12, lineCount + 2));
       wrap.appendChild(ta);
 
       const rebuildFromInputs = () => {
         let out = template;
         inputs.forEach(inp => {
           const val = inp.value.trim();
-          if (val) out = out.split(inp.dataset.token).join(val);
+          if (val) {
+            out = out.split(inp.dataset.token).join(val);
+          }
         });
         ta.value = out;
       };
       inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
-      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
 
-      const copyBtn = document.createElement('button');
-      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.textContent = '📋 Copia prompt modificato';
+      resetBtn.addEventListener('click', () => {
+        inputs.forEach(inp => inp.value = '');
+        ta.value = template;
+      });
+
+      const nextEl = pre.nextElementSibling;
+      let copyBtn = null;
+      if (nextEl && nextEl.classList.contains('copy-btn')) {
+        copyBtn = nextEl;
+        copyBtn.removeAttribute('onclick');
+        copyBtn.textContent = '📋 Copia prompt modificato';
+      } else {
+        copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'copy-btn';
+        copyBtn.textContent = '📋 Copia prompt modificato';
+      }
       copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
+
       const actDiv = document.createElement('div');
       actDiv.className = 'prompt-actions';
       actDiv.appendChild(copyBtn);
@@ -575,7 +874,6 @@ Specifica in modo operativo come lo studente usa questi strumenti durante le lez
     });
   }
   initInteractivePrompts();
-  show(0);
 
   // Sincronizza i tasti di navigazione in fondo alle slide
   (function initSlideFooterNav() {

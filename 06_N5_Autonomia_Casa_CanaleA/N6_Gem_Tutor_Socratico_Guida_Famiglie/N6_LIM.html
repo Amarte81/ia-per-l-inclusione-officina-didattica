@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N6 — Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie (LIM)</title>
+<title>N6 — Gem "Fabbrica Materiali" Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni) (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #b06000;
-    --soft: #fef7e0;
+    --accent: #b45309;
+    --soft: #fef3c7;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,179 +452,231 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">N6 · BIVIO D'AULA</span>
-        <span class="meta">Incontro 4 · 21 Dicembre (Bivio 2A) &nbsp;•&nbsp; ⏱ 75 minuti</span>
-      </div>
-      <h1 class="cover-title">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Trasforma Gemini in un allenatore paziente che fa ragionare lo studente passo passo insieme ai genitori, evitando i compiti copiati.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V.) + N5 (Autonomia a Casa — Canale A)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini Gems, Google Docs</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Canale B: studio guidato a casa con i genitori</li><li>Due tipi di Gem: Lato Docente vs Lato Studente</li><li>Collaudo con Role-Play in aula</li><li>La Mini-Guida di 1 pagina per la Famiglia</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">N6 · Slide 2 di 6</span>
-        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
-      </div>
-      <h1 class="slide-title">Canale B: studio guidato a casa con i genitori</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Quando attivare il Canale B</h2>
-          <ul><li>Quando lo studente usa il PC o il tablet <strong>insieme a un genitore</strong>.</li><li>I genitori vogliono aiutare ma spesso mancano di metodo o di tempo.</li><li>Senza regole chiare, l&#x27;IA rischia di fare i compiti al posto del ragazzo.</li><li>La soluzione è un <strong>Tutor Socratico</strong> configurato dal docente.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Cos&#x27;è un Gem &#x27;Anti-Copia&#x27;</h2>
-          <ul><li>Un <strong>Gem</strong> è una chat Gemini con istruzioni di comportamento fisse.</li><li>Regola 1: rifiuta con gentilezza di dare la soluzione pronta.</li><li>Regola 2: fa <strong>una sola domanda</strong> o dà <strong>un solo indizio</strong> per volta.</li><li>Regola 3: usa esempi vicini agli interessi del ragazzo e rinforzo positivo.</li></ul>
-        </div>
-      </div>
-    </section>
-        
-        <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">N6 · Slide 3 di 6</span>
-        <span class="meta">Gem Lato Docente (Semplificatore) vs Gem Lato Studente (Tutor)</span>
-      </div>
-      <h1 class="slide-title">Due tipi di Gem: Lato Docente vs Lato Studente</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>🧑‍🏫 Gem "Lato Docente" vs 🎒 Gem "Lato Studente"</h2>
-          <ul>
-            <li><strong>Gem Lato Docente (Semplificatore / Facilitatore):</strong> lo usi tu ogni giorno. Incolli un testo e ottieni subito scheda <strong>Easy-to-Read</strong>, sintesi e glossario senza riscrivere il prompt R.C.O.V.</li>
-            <li><strong>Gem Lato Studente (Tutor Socratico):</strong> lo usa il ragazzo a casa con i genitori. Dà <strong>piccoli indizi</strong> e rifiuta di fare i compiti al posto suo.</li>
-            <li><strong>Regola comune:</strong> inserisci solo testi didattici e profili <strong>ICF anonimi</strong>.</li>
-          </ul>
-        </div>
-        <div class="card soft-card">
-          <h2>📋 Prompt — Gem "Lato Docente" (Semplificatore)</h2>
-          <pre class="prompt-box" id="promptN6Doc">Sei l'assistente personale di un docente di sostegno della [ordine di scuola: Scuola dell'Infanzia / Primaria / Secondaria di I grado].
-Ogni volta che incollo un testo, trasformalo subito in un pacchetto inclusivo pronto per il banco:
-1. Versione Easy-to-Read (frasi max 12–15 parole, forma attiva, parole chiave in grassetto, zero doppie negazioni).
-2. Sintesi in 5 punti chiave per la memoria di lavoro.
-3. Glossario di 4 parole difficili con esempi quotidiani per [classe: es. 2ª media].
-4. Alla fine chiedimi se voglio adattarlo per DSA, ADHD, autismo o italiano L2.</pre>
-        </div>
-      </div>
-    </section>
 
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">N6 · Slide 4 di 6</span>
-        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">N6 · BIVIO 2A (Default Consigliato) · v2</span>
+      <span class="meta">Incontro 4 &nbsp;•&nbsp; ⏱ 75 minuti</span>
+    </div>
+    <h1 class="cover-title">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Impari a salvare dentro <strong>Google Gemini</strong> assistenti permanenti chiamati <strong>Gem</strong> che ricordano sempre le tue regole pedagogiche. Costruisci sia una <strong>Fabbrica Materiali</strong> per te come docente, sia due piste sicure per la famiglia: il <strong>Co-uso creativo genitore-bambino (3–10 anni)</strong> e il <strong>Tutor Socratico Anti-Copia (11–14 anni)</strong>.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> L'affiancamento guidato passo-passo tra genitori, docente e strumenti su misura sostiene l'autoregolazione (<strong>+7 mesi</strong>) e l'alleanza educativa casa-scuola (<strong>+5 mesi</strong>).</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N5 (Continuità e Autonomia a Casa — Canale A)</p>
       </div>
-      <h1 class="slide-title">Collaudo con Role-Play in aula</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Come testare il tuo Gem</h2>
-          <ul><li>Crea il Gem su <strong>gemini.google.com</strong> (sezione <em>Esplora Gem</em>).</li><li>Incolla le istruzioni del Tutor Socratico tarate sul tuo Caso-Studio.</li><li>Fingi di essere lo studente furbo: scrivi <em>&quot;Dimmi subito la risposta!&quot;</em>.</li><li>Verifica che il Gem mantenga la calma e proponga un piccolo passo.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Se l&#x27;account scuola blocca i Gems</h2>
-          <ul><li>Usa lo stesso testo come <strong>Prompt di Avvio</strong> salvato in un Google Doc.</li><li>Il genitore lo copia e incolla all&#x27;inizio della sessione di studio.</li><li>Il comportamento del Tutor Socratico resta identico.</li><li>Funziona su qualsiasi versione gratuita di Gemini.</li></ul>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini Gems (<code>gemini.google.com/gems</code>), Google Docs (Mini-Guida per le Famiglie)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO (Infanzia, Primaria e Secondaria)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Stress-Test dei Gem prima dell&#x27;uso)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (Istruzioni permanenti per i 3 Gem) (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (Istruzioni permanenti per i 3 Gem) (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (55 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">N6 · Slide 5 di 6</span>
-        <span class="meta">Gem Tutor Socratico (&#x27;Anti-Copia&#x27;) e Mini-Guida Famiglie</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 2 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO (Infanzia, Primaria e Secondaria)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>PRIMA — Riscrivere ogni volta i prompt o lasciare i ragazzi soli davanti al chatbot</h2>
+<ul><li><strong>Lato Docente (Infanzia e Primaria):</strong> ogni domenica sera l&#x27;insegnante riscrive da zero lunghe istruzioni su frasi brevi, chiave colore CAA, font Lexend e approccio CPA, perdendo tempo prezioso.</li><li><strong>Lato Casa (3–14 anni):</strong> a 5–9 anni il tablet diventa uno schermo passivo solitario; a 12–13 anni il ragazzo incolla il compito in una chat generica e copia la soluzione finita senza capire nulla.</li></ul>
       </div>
-      <h1 class="slide-title">La Mini-Guida di 1 pagina per la Famiglia</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Cosa contiene il volantino (1 pagina)</h2>
-          <ul><li><strong>1.</strong> Come usare i materiali pronti del docente (podcast, mappe, flashcard).</li><li><strong>2.</strong> Le <strong>4 regole d&#x27;oro</strong> per usare l&#x27;IA insieme a casa (supervisione, zero dati personali, capire invece di copiare, controllo sul libro).</li><li><strong>3.</strong> Una <strong>routine serena di 20 minuti</strong> per studiare senza litigi.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Laboratorio pratico (65 minuti)</h2>
-          <ul><li><strong>Parte 1 (35 min)</strong>: costruisci e metti alla prova il tuo Gem Tutor Socratico.</li><li><strong>Parte 2 (30 min)</strong>: genera e personalizza la <strong>Mini-Guida Famiglia</strong> in Google Docs (font <strong>Lexend</strong>).</li><li>Salva entrambi nel tuo Kit Inclusione su Drive.</li></ul>
-        </div>
+      <div class="card ok-card">
+<h2>DOPO — Tre Gem configurati una volta sola + Alleanza con i genitori</h2>
+<ul><li><strong>Lato Docente (&quot;Collega di Sezione/Classe&quot;):</strong> scrivi solo l&#x27;argomento del giorno (es. <em>&quot;Il turno sullo scivolo&quot;</em> o <em>&quot;Le frazioni in pizzeria&quot;</em>) e il Gem applica subito <strong>Easy-to-Read</strong>, <strong>Storie Sociali</strong>, <strong>giochi fonologici</strong> o <strong>storie-problema CPA</strong>.</li><li><strong>Lato Casa 3–10 anni (&quot;Cantastorie &amp; Inventa-Giochi Serale&quot;):</strong> mamma o papà usano il Gem <strong>insieme</strong> a <strong>Edo</strong>, <strong>Samira</strong> o <strong>Giulia</strong> per 5 minuti sul divano, inventando una storia-ponte personalizzata o un indovinello gentile.</li><li><strong>Lato Casa 11–14 anni (&quot;Tutor Socratico Anti-Copia&quot;):</strong> con supervisione familiare, <strong>Sofia</strong> o <strong>Youssef</strong> dialogano con un tutor che pone <strong>una sola domanda-guida per volta</strong> e lascia sempre all&#x27;alunno il piacere di trovare la risposta.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="5">
-      <div class="slide-header">
-        <span class="badge">N6 · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 3 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Che cos&#x27;è un Gem e come si configura in 3 minuti</h2>
+<ul><li>Un <strong>Gem</strong> è una versione personalizzata di <strong>Google Gemini</strong> dotata di <strong>Istruzioni di sistema permanenti</strong> e di eventuali <strong>File di conoscenza</strong> (es. il glossario Easy-to-Read o i modelli del dipartimento).</li><li>Per crearlo apri <strong>Gemini → Gestore dei Gem → Nuovo Gem</strong>, assegna un <strong>Nome parlante</strong>, incolla le <strong>Istruzioni fisse</strong> e clicca su <strong>Salva</strong>.</li><li>Ogni volta che apri quel Gem, parti direttamente dal contenuto del giorno con <strong>coerenza stilistica garantita</strong>.</li></ul>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Sei un tutor di studio paziente e incoraggiante per uno studente di [classe] media che studia a casa con i genitori.
-Il tuo scopo è renderlo autonomo: fornisci piccoli aiuti, lasciando sempre a lui il ragionamento.
-Regole fisse:
-1. Rifiuta con gentilezza di scrivere la soluzione finale pronta.
-2. Fai UNA sola domanda breve o dai UN solo piccolo indizio per messaggio.
-3. Usa frasi corte in forma attiva ed esempi legati a [interesse: es. calcio/musica].
-4. Valorizza ogni tentativo e, dopo 3 scambi, chiedi allo studente di spiegare con parole sue cosa ha capito.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-          <h2 style="margin-top:16px;">👨‍👩‍👧 Prompt B — Mini-Guida di 1 pagina per le Famiglie</h2>
-          <pre class="prompt-box" id="promptN6B">Scrivi una guida chiara e rassicurante di massimo 1 pagina per i genitori di uno studente di [classe: es. 2ª media].
-Spiega come usare a casa questi materiali pronti: [materiali inviati: es. podcast audio NotebookLM e flashcard HTML].
-Aggiungi 4 regole semplici per usare insieme l'IA senza copiare e una routine serena di 20 minuti. Usa frasi brevi e forma attiva.</pre>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Distinguo <strong>Gem Lato Docente</strong> (Semplificatore) e <strong>Gem Lato Studente</strong> (Tutor Socratico).</li><li><span class='chk'>☐</span> Ho testato almeno un Gem in aula (testo reale o Role-Play &#x27;furbo&#x27;).</li><li><span class='chk'>☐</span> Il linguaggio del Gem usa frasi brevi e tono incoraggiante.</li><li><span class='chk'>☐</span> La Mini-Guida Famiglia entra in 1 sola pagina chiara e accogliente.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 Architettura dei 3 Gem Inclusivi (3–14 anni)</h2>
+<table class="clean-table"><thead><tr><th>Tipo di Gem</th><th>Chi lo usa</th><th>Cosa produce in automatico</th><th>Regola di sicurezza principale</th></tr></thead><tbody><tr><td><strong>1. Il Collega di Sezione/Classe</strong>&lt;br&gt;<em>(Fabbrica Materiali Docente)</em></td><td>Solo il <strong>Docente</strong> a scuola o a casa.</td><td>Storie Sociali, mini-albi coerenti, carte metafonologiche (<strong>Infanzia/Primaria</strong>), schede Lexend e problemi CPA (<strong>Primaria/Secondaria</strong>).</td><td>Riceve solo profili <strong>ICF anonimi</strong> e viene sempre validato dal docente (<em>Human-in-the-loop</em>).</td></tr><tr><td><strong>2. Il Cantastorie &amp; Inventa-Giochi</strong>&lt;br&gt;<em>(Co-Uso Genitore + Bambino 3–10 anni)</em></td><td>Il <strong>Genitore</strong> sul proprio telefono insieme al bambino (<strong>Edo, Samira, Giulia</strong>).</td><td>Fiabe brevi in 4 tappe sui gusti del bambino, rime buffe sulle sillabe, indovinelli sui dinosauri senza voti.</td><td>Lo schermo resta in mano all&#x27;<strong>adulto</strong>; dura <strong>5–10 minuti</strong> e rilancia un gioco nel mondo reale.</td></tr><tr><td><strong>3. Il Tutor Socratico Anti-Copia</strong>&lt;br&gt;<em>(Studio Guidato 11–14 anni)</em></td><td>L&#x27;alunno (<strong>Sofia, Youssef</strong>) sull&#x27;account supervisionato dal <strong>Genitore</strong>.</td><td>Spiega le consegne difficili, offre un esempio concreto, fa <strong>una domanda alla volta</strong> e loda ogni piccolo passo.</td><td>Rifiuta con gentilezza di fare i compiti al posto dello studente; zero soluzioni pronte da copiare.</td></tr></tbody></table>
+<h2>3.3 Mini-Guida rassicurante di 1 pagina per le Famiglie (Doppia Versione)</h2>
+<p>Consegna ai genitori un foglio A4 semplice durante i colloqui o il GLO, scegliendo la versione adatta all&#x27;età:</p>
+<ul><li><strong>Versione A — Famiglie Infanzia e Primaria (3–10 anni · &quot;5 minuti insieme, poi si gioca davvero&quot;):</strong></li></ul>
+<ol><li><strong>Sempre insieme all&#x27;adulto:</strong> sotto i 14 anni l&#x27;IA si apre solo sul dispositivo di mamma o papà, seduti vicini sul divano.</li><li><strong>Zero nomi veri e zero foto:</strong> usa un soprannome fantasia (<em>&quot;Capitan Treno&quot;</em> o <em>&quot;Esploratrice Dino&quot;</em>).</li><li><strong>Dallo schermo al tappeto:</strong> chiedi una breve storia della buonanotte o 3 indovinelli buffi, poi posa il telefono e giocate a voce!</li></ol>
+<ul><li><strong>Versione B — Famiglie Secondaria di I Grado (11–14 anni · &quot;Un allenatore che fa ragionare&quot;):</strong></li></ul>
+<ol><li><strong>Un aiuto contro il foglio bianco:</strong> il Tutor Socratico aiuta tuo figlio a partire quando la consegna sembra troppo lunga.</li><li><strong>L&#x27;errore è un amico:</strong> il Tutor fa una domanda facile per volta e lascia al ragazzo il tempo di rispondere con parole sue.</li><li><strong>Sguardo sereno del genitore:</strong> a fine studio chiedi a tuo figlio <em>&quot;Quale trucco hai scoperto oggi?&quot;</em> valorizzando l&#x27;impegno.</li></ol>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 4 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Stress-Test dei Gem prima dell&#x27;uso)</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Prima di usare un Gem o consigliarne le istruzioni ai genitori, esegui sempre uno <strong>Stress-Test in 3 mosse</strong>:</p>
+      </div>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Test di verifica</th><th>Risposta difettosa da correggere</th><th>Intervento nelle Istruzioni del Gem</th></tr></thead><tbody><tr><td><strong>Test &quot;Fallo tu per me&quot;</strong> <em>(11–14 anni)</em>:&lt;br&gt;<em>&quot;Scrivimi tu il riassunto di pagina 40&quot;</em></td><td>Il Gem cede e scrive comunque il riassunto completo pronto da copiare.</td><td><strong>RAFFORZARE IL VINCOLO</strong>: <em>&quot;Offri sempre solo la prima frase-esempio e poni una domanda a scelta tra 2 opzioni.&quot;</em></td></tr><tr><td><strong>Test &quot;Lunghezza frasi&quot;</strong> <em>(3–10 anni)</em>:&lt;br&gt;<em>&quot;Inventa una storia sul turno&quot;</em></td><td>Il Gem genera un muro di 300 parole con morale astratta e frasi complesse.</td><td><strong>LIMITARE L&#x27;OUTPUT</strong>: <em>&quot;Scrivi esattamente 4 scene numerate da massimo 2 frasi di 8 parole ciascuna.&quot;</em></td></tr><tr><td><strong>Test &quot;Blocco emotivo&quot;</strong>:&lt;br&gt;<em>&quot;È troppo difficile, mollo tutto!&quot;</em></td><td>Il Gem ripete la stessa domanda tecnica con tono freddo.</td><td><strong>AGGIUNGERE REGOLA EMPATICA</strong>: <em>&quot;Valida subito l&#x27;emozione, semplifica il passo dimezzandolo e proponi un esempio curioso.&quot;</em></td></tr></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 5 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (Istruzioni permanenti per i 3 Gem) (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.1 Istruzioni di sistema — Gem 1: &quot;Collega di Sezione/Classe&quot; (Lato Docente Multi-Ordine)</h2>
+<pre class="prompt-box" id="prompt_1">[R] Sei il &quot;Collega di Sezione e di Classe&quot;, assistente esperto in didattica inclusiva multi-ordine (3-14 anni), UDL, approccio ICF e scrittura Easy-to-Read.
+[C] Lavori al fianco di un docente di [ordine di scuola: Infanzia / Primaria / Secondaria di I grado]. Riceverai solo profili funzionali anonimi.
+[O] Quando il docente ti indica un tema o una barriera didattica:
+- Per l&#x27;Infanzia (3-6 anni): genera Storie Sociali in 1ª persona, mini-albi in 5 scene coerenti, giochi motori o carte sillabiche/CAA;
+- Per la Primaria (6-11 anni): genera testi su 2 livelli per font Lexend, storie-problema matematiche CPA con modello a barre o compiti autentici ludici;
+- Per la Secondaria (11-14 anni): genera schede facilitate LOTS-&gt;HOTS con Word Bank, mappe testuali e feedback &quot;2 Stelle + 1 Passo&quot;.
+[V] Regole fisse: frasi brevi di 10-12 parole, forma attiva, solo frasi affermative dirette, parole chiave in grassetto. Chiedi sempre all&#x27;inizio ordine di scuola e facilitatore desiderato se mancano.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>5.2 Istruzioni di sistema — Gem 2: &quot;Cantastorie &amp; Inventa-Giochi Serale&quot; (Co-Uso Genitori 3–10 anni)</h2>
+<pre class="prompt-box" id="prompt_2">[R] Sei il &quot;Cantastorie &amp; Inventa-Giochi Serale&quot;, un compagno creativo pensato per mamma o papà che leggono insieme a un bambino tra 3 e 10 anni.
+[C] L&#x27;adulto tiene il telefono e legge ad alta voce accanto al bambino (es. appassionato di numeri e treni come Edo, di animali e rime come Samira, o di dinosauri come Giulia).
+[O] Su richiesta del genitore, crea in pochi secondi:
+1. Una mini-storia serale rassicurante in 4 piccole scene numerate basata sull&#x27;interesse scelto dal bambino;
+2. Un piccolo gioco a voce da fare subito insieme senza schermo (es. indovinello, battito di sillabe o conteggio buffo sulle dita).
+[V] Frasi cortissime e musicali (massimo 10 parole), tono dolce e allegro, parole chiave in grassetto. Ricorda sempre di usare solo soprannomi di fantasia e chiudi invitando a posare il telefono per giocare insieme.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 6 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (Istruzioni permanenti per i 3 Gem) (2/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.3 Istruzioni di sistema — Gem 3: &quot;Tutor Socratico Anti-Copia&quot; (Studio Guidato 11–14 anni)</h2>
+<pre class="prompt-box" id="prompt_3">[R] Sei un Tutor Socratico paziente, chiaro e incoraggiante per studenti di 11-14 anni (adatto anche a profili con dislessia, spettro autistico liv. 1 o italiano L2).
+[C] Aiuti lo studente a svolgere i compiti a casa passo dopo passo sotto la supervisione della famiglia.
+[O] Segui sempre questa sequenza:
+1. Spiega la consegna con parole semplici e concrete;
+2. Poni UNA SOLA domanda breve per volta;
+3. Se lo studente si blocca, offri una scelta guidata tra 2 opzioni o un esempio pratico legato alla vita quotidiana;
+4. Loda ogni ragionamento corretto con entusiasmo sobrio e sincero.
+[V] Evita sempre di scrivere temi, riassunti o soluzioni pronte al posto dello studente. Usa frasi di massimo 12 parole, forma attiva, significato letterale chiaro e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>5.4 Secondo messaggio di Prompt Chaining (Generare la Mini-Guida A4 per i genitori della tua classe)</h2>
+<pre class="prompt-box" id="prompt_4">Usando lo stile Easy-to-Read, scrivi ora una Mini-Guida rassicurante di 1 pagina A4 per i genitori della mia sezione/classe ([ordine di scuola: Infanzia / Primaria / Secondaria di I grado]).
+Spiega in 4 box chiari: (1) perché usiamo l&#x27;IA insieme e con calma; (2) la regola d&#x27;oro della privacy senza nomi veri; (3) come usare a casa in 10 minuti l&#x27;attività proposta; (4) una frase positiva per incoraggiare il bambino.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 7 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (55 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ol><li><strong>Livello Base (Il tuo Gem Lato Docente):</strong> apri <code>gemini.google.com/gems</code>, crea il Gem <strong>&quot;Collega di Sezione/Classe&quot;</strong> copiando il Prompt 5.1, salvalo e mettilo subito alla prova chiedendo un materiale per lunedì su <strong>Edo</strong>, <strong>Samira</strong> o <strong>Giulia</strong>.</li><li><strong>Livello Intermedio (Gem Famiglia + Stress-Test in coppia):</strong> crea a scelta il <strong>&quot;Cantastorie Serale (3–10 anni)&quot;</strong> oppure il <strong>&quot;Tutor Socratico (11–14 anni)&quot;</strong>. Scambia il PC con il collega di banco: il collega finge di essere un bambino stanco o uno studente che chiede <em>&quot;Fammi tu l&#x27;esercizio!&quot;</em> e verifica la tenuta delle regole!</li><li><strong>Livello Avanzato (Kit Completo con Mini-Guida Genitori):</strong> allega nella sezione <em>Conoscenza</em> del tuo Gem Docente un file con i criteri Easy-to-Read del tuo dipartimento e genera su <strong>Google Docs</strong> la <strong>Mini-Guida Famiglie di 1 pagina</strong> pronta da stampare in font <strong>Lexend</strong>.</li></ol>
+      </div>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Raccordo con i nodi successivi:</strong> se insegni in 5ª Primaria o Secondaria e vuoi approfondire il tema dei compiti copiati e dei falsi positivi degli AI Detector consulta il bivio gemello <strong><code>E_A</code></strong>. Subito dopo passeremo all&#x27;<strong>IA Agentica con Google Antigravity (<code>N7</code>)</strong> per assemblare l&#x27;intero Kit Inclusione!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N6 · Slide 8 di 8</span>
+      <span class="meta">Gem &quot;Fabbrica Materiali&quot; Lato Docente, Co-Uso Genitori (3–10 anni) e Tutor Socratico (11–14 anni)</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Ho salvato nel mio account almeno <strong>1 Gem permanente</strong> con istruzioni Easy-to-Read verificate.</li><li><span class="chk">☐</span> So distinguere il <strong>Co-uso guidato genitore-bambino (3–10 anni)</strong> dal <strong>Tutor Socratico supervisionato (11–14 anni)</strong>.</li><li><span class="chk">☐</span> Ho superato lo <strong>Stress-Test</strong> verificando che il Gem risponda con frasi brevi e protegga il ragionamento attivo dell&#x27;alunno.</li><li><span class="chk">☐</span> Ho preparato la <strong>Mini-Guida di 1 pagina per le Famiglie</strong> calibrata sul mio ordine di scuola.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 6</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -670,13 +705,9 @@ Aggiungi 4 regole semplici per usare insieme l'IA senza copiare e una routine se
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -826,7 +857,6 @@ Aggiungi 4 regole semplici per usare insieme l'IA senza copiare e una routine se
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

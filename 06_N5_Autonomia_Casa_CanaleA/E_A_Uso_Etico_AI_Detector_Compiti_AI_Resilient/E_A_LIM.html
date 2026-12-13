@@ -3,24 +3,36 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>E_A — Uso Etico a Casa, AI Detector e Compiti AI-Resilient (LIM)</title>
+<title>E_A — Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --accent: #b06000;
-    --soft: #fef7e0;
+    --accent: #b45309;
+    --soft: #fef3c7;
     --bg: #fafbf8;
     --card: #ffffff;
     --text: #1e293b;
     --muted: #475569;
     --border: #d8e0e8;
+    --bad-bg: #fef2f2;
+    --bad-border: #dc2626;
+    --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
+    --info-bg: #eff6ff;
+    --info-border: #1d4ed8;
+    --info-text: #1e3a8a;
+    --warn-bg: #fffbeb;
+    --warn-border: #b45309;
+    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: 'Lexend', Verdana, Arial, sans-serif;
+    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
     line-height: 1.55;
@@ -64,11 +76,7 @@
     font-size: 14px;
     font-weight: 700;
   }
-  .meta {
-    font-size: 15px;
-    color: var(--muted);
-    font-weight: 600;
-  }
+  .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
   .cover-title {
     font-size: clamp(28px, 3.4vw, 42px);
     color: var(--accent);
@@ -76,7 +84,7 @@
     line-height: 1.25;
   }
   .author-bar {
-    margin: 0 0 22px;
+    margin: 0 0 20px;
     font-size: 15px;
     color: var(--muted);
     background: #ffffff;
@@ -85,15 +93,10 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
-    font-size: clamp(24px, 2.8vw, 34px);
+    font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
-    margin: 6px 0 22px;
+    margin: 6px 0 20px;
     line-height: 1.28;
     border-left: 6px solid var(--accent);
     padding-left: 16px;
@@ -101,10 +104,10 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    gap: 26px;
     align-items: stretch;
   }
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .two-col { grid-template-columns: 1fr; }
     .deck { padding: 16px 18px 92px; }
   }
@@ -112,84 +115,136 @@
     background: var(--card);
     border: 2px solid var(--border);
     border-radius: 16px;
-    padding: 24px 26px;
+    padding: 22px 24px;
     box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
   }
-  .soft-card {
-    background: #f8fafc;
-    border-color: #cbd5e1;
-  }
-  .accent-card {
-    background: var(--soft);
-    border-color: var(--accent);
-  }
+  .soft-card { background: #f8fafc; border-color: #cbd5e1; }
+  .accent-card { background: var(--soft); border-color: var(--accent); }
+  .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
+  .info-card { background: var(--info-bg); border-color: var(--info-border); }
+  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
+
   .card h2 {
-    margin: 0 0 14px;
-    font-size: 20px;
+    margin: 0 0 12px;
+    font-size: 19px;
     color: var(--accent);
     line-height: 1.3;
   }
-  .card p {
-    margin: 0 0 12px;
-    font-size: 18px;
+  .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
+  .info-card h2 { color: var(--info-text); }
+  .warn-card h2 { color: var(--warn-text); }
+
+  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
+  .big-text { font-size: 19px !important; font-weight: 600; }
+  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+
+  ul, ol { margin: 0; padding-left: 22px; }
+  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
+  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  .toc-link {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
   }
-  .big-text {
-    font-size: 20px !important;
-    font-weight: 600;
-  }
-  .small-note {
-    font-size: 16px !important;
-    color: var(--muted);
-    margin-top: 16px !important;
-  }
-  ul, ol {
-    margin: 0;
-    padding-left: 24px;
-  }
-  li {
-    font-size: 18px;
-    margin-bottom: 12px;
-    max-width: 58ch;
-  }
-  .toc-list li {
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .chk-list {
-    list-style: none;
-    padding-left: 0;
-  }
-  .chk {
+  .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  .inline-link {
     color: var(--accent);
     font-weight: 700;
-    margin-right: 6px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+  .inline-link:hover { filter: brightness(0.85); }
+
+  .chk-list { list-style: none; padding-left: 0; }
+  .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
+
+  .quote-box {
+    background: #ffffff;
+    border-left: 4px solid var(--muted);
+    border-radius: 8px;
+    padding: 11px 14px;
+    font-size: 15.5px;
+    margin-bottom: 12px;
+    color: #334155;
+  }
+  .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
+  .accent-card .quote-box { border-left-color: var(--accent); }
+  .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
+
+  .pill {
+    display: inline-block;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
+
   code {
     background: #eef2f6;
     padding: 2px 6px;
     border-radius: 5px;
-    font-size: 0.92em;
+    font-size: 0.9em;
   }
   .prompt-box {
     background: #f1f5f9;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    padding: 16px;
+    padding: 12px 14px;
     white-space: pre-wrap;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 14.5px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.48;
     color: #0f172a;
-    margin: 0 0 14px;
+    margin: 0 0 10px;
   }
   .copy-btn {
     background: var(--accent);
     color: #fff;
     border: none;
     border-radius: 10px;
-    padding: 10px 18px;
+    padding: 8px 15px;
     font-family: inherit;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 700;
     cursor: pointer;
   }
@@ -209,12 +264,19 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-group {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
+  .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
     font-size: 15px;
@@ -230,19 +292,17 @@
     align-items: center;
     gap: 6px;
   }
-  .nav-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #fff;
-  }
+  .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .counter {
-    font-size: 15px;
-    font-weight: 700;
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
     color: var(--muted);
-    min-width: 90px;
-    text-align: center;
   }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
     top: 0;
@@ -251,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -292,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -355,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -381,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -413,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -469,147 +452,225 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
-  
-    <section class="slide active" data-index="0">
-      <div class="slide-header">
-        <span class="badge">E_A · BIVIO D'AULA</span>
-        <span class="meta">Incontro 4 · 21 Dicembre (Bivio 2B) &nbsp;•&nbsp; ⏱ 75 minuti</span>
+
+  <section class="slide active" data-index="0">
+    <div class="slide-header">
+      <span class="badge">E_A · BIVIO 2B (Approfondimento 5ª Primaria e Secondaria I Grado) · v2</span>
+      <span class="meta">Incontro 4 &nbsp;•&nbsp; ⏱ 75 minuti</span>
+    </div>
+    <h1 class="cover-title">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</h1>
+    <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
+    <div class="two-col">
+      <div class="card accent-card">
+        <h2>🎯 Perché questo nodo serve</h2>
+        <p class="big-text">Superi la logica del sospetto poliziesco sui compiti svolti a casa in <strong>5ª Primaria</strong> e nella <strong>Scuola Secondaria di I grado</strong>. Scopri perché i software <strong>AI Detector</strong> danneggiano proprio gli alunni con <strong>italiano L2</strong>, <strong>DSA</strong> e <strong>BES</strong>, e impari a progettare <strong>compiti AI-Resilient</strong> insieme a un <strong>Patto Educativo di Classe</strong> trasparente.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Gli AI Detector registrano oltre il <strong>60% di falsi positivi</strong> su testi brevi e semplici tipici di studenti L2 o con BES: riprogettare il compito sul processo elimina la copia alla radice.</div>
+        <p class="small-note"><strong>Prerequisiti:</strong> N5 (Continuità e Autonomia a Casa — Canale A)</p>
       </div>
-      <h1 class="cover-title">Uso Etico a Casa, AI Detector e Compiti AI-Resilient</h1>
-      <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
-      <div class="two-col">
-        <div class="card accent-card">
-          <h2>🎯 Perché questo nodo serve</h2>
-          <p class="big-text">Smonta il falso mito degli AI Detector (rischiosi per DSA/BES), riprogetta compiti anti-copia e fornisce un Patto di Classe pronto.</p>
-          <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V.) + N5 (Autonomia a Casa — Canale A)</p>
-        </div>
-        <div class="card">
-          <h2>🧰 Strumenti e percorso</h2>
-          <p><strong>Strumenti:</strong> Google Gemini, Google Docs (e Modulo Extra A in cartella)</p>
-          <p><strong>Indice delle slide:</strong></p>
-          <ol class="toc-list">
-            <li>Il falso mito degli AI Detector</li><li>3 Compiti a casa AI-Resilient e inclusivi</li><li>Patto di Classe e Scheda Famiglie pronti</li>
-            <li>Prompt pronto e Checklist operativa</li>
-          </ol>
-        </div>
+      <div class="card">
+        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini, Google Docs (Cronologia versioni e Patto Educativo di Classe)</p>
+        <ol class="toc-list">
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO (5ª Primaria e Secondaria I Grado)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Concetti chiave operativi</button></li>
+          <li><button class="toc-link" onclick="show(3)">Revisione critica Human-in-the-loop (Come verificare un compito dubbio con rispetto)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronti da copiare (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Laboratorio pratico passo-passo a 3 livelli (55 minuti)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Checklist di verifica finale</button></li>
+        </ol>
       </div>
-    </section>
-    
-    <section class="slide" data-index="1">
-      <div class="slide-header">
-        <span class="badge">E_A · Slide 2 di 5</span>
-        <span class="meta">Uso Etico a Casa, AI Detector e Compiti AI-Resilient</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="1">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 2 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Confronto PRIMA e DOPO (5ª Primaria e Secondaria I Grado)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+<h2>PRIMA — Consegna generica copiabile e falso allarme dell&#x27;AI Detector</h2>
+<ul><li><strong>Consegna tradizionale:</strong> <em>&quot;Scrivi a casa un testo di una pagina sui cambiamenti climatici&quot;</em> (oppure <em>&quot;Fai il riassunto del capitolo sui Romani&quot;</em>).</li><li><strong>Cosa succede:</strong> uno studente copia l&#x27;intero testo da un chatbot in 10 secondi; invece <strong>Youssef (3ª media, italiano L2)</strong> scrive da solo con fatica 8 frasi brevi e lineari. Il docente incolla il testo di Youssef in un <strong>AI Detector</strong> online, che segnala erroneamente <em>&quot;82% generato da IA&quot;</em>, creando un&#x27;ingiustizia gravissima.</li></ul>
       </div>
-      <h1 class="slide-title">Il falso mito degli AI Detector</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Perché gli AI Detector falliscono</h2>
-          <ul><li>Nessuno strumento riconosce con certezza se un testo nasce dall&#x27;IA.</li><li>I test scientifici mostrano molti <strong>falsi positivi</strong>.</li><li>Chi scrive frasi semplici e regolari subisce accuse ingiuste.</li><li>Gli studenti <strong>DSA, BES e NAI</strong> corrono il rischio maggiore.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Cosa funziona davvero a scuola</h2>
-          <ul><li>Abbandonare la &#x27;caccia al colpevole&#x27; e riprogettare la consegna.</li><li>Valorizzare il <strong>processo</strong> (bozze, scelte, spiegazione orale breve).</li><li>Costruire un <strong>Patto di Classe</strong> trasparente con alunni e famiglie.</li><li>Insegnare a dichiarare quando e come si usa l&#x27;IA come palestra.</li></ul>
-        </div>
+      <div class="card ok-card">
+<h2>DOPO — Compito AI-Resilient in 3 tappe sul processo reale</h2>
+<ul><li><strong>Consegna riprogettata:</strong> <em>&quot;Osserva la foto dell&#x27;esperimento fatto martedì nel cortile della nostra scuola. (1) Cerchia sulla mappa di classe i 3 punti osservati; (2) Scrivi o detta a casa 5 frasi che collegano l&#x27;osservazione alla regola studiata; (3) Lunedì spiega a voce a un compagno quale passaggio ti ha sorpreso di più.&quot;</em></li><li><strong>Cosa succede:</strong> nessun chatbot conosce l&#x27;esperimento avvenuto martedì nel vostro cortile; <strong>Giulia (fine Primaria)</strong>, <strong>Sofia</strong> e <strong>Youssef</strong> possono usare strumenti compensativi dichiarati nel <strong>Diario di Bordo</strong> e dimostrano comprensione autentica in classe.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="2">
-      <div class="slide-header">
-        <span class="badge">E_A · Slide 3 di 5</span>
-        <span class="meta">Uso Etico a Casa, AI Detector e Compiti AI-Resilient</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 3 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Concetti chiave operativi</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>3.1 Perché gli AI Detector falliscono e penalizzano alunni L2, DSA e BES</h2>
+<ul><li>Gli <strong>AI Detector</strong> misurano due indici statistici del testo: la <strong>perplessità</strong> (<em>perplexity</em>, quanto le parole scelte sono prevedibili) e la <strong>variabilità ritmica</strong> (<em>burstiness</em>, l&#x27;alternanza tra frasi lunghe e brevi).</li><li>Un alunno con <strong>italiano L2</strong> (<strong>Youssef</strong>), con <strong>dislessia/disortografia</strong> (<strong>Giulia</strong>) o nello <strong>spettro autistico</strong> (<strong>Sofia</strong>, che predilige frasi letterali e ordinate) usa naturalmente un vocabolario ad alta frequenza e strutture sintattiche semplici e regolari.</li><li>Di conseguenza il rilevatore automatico scambia la <strong>semplicità linguistica umana</strong> per un testo artificiale!</li><li>Nessun punteggio di AI Detector possiede valore probatorio o disciplinare a scuola: la valutazione autentica si fonda sul <strong>dialogo orale</strong> e sull&#x27;<strong>osservazione del processo</strong>.</li></ul>
       </div>
-      <h1 class="slide-title">3 Compiti a casa AI-Resilient e inclusivi</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Lettere e Matematica/Scienze</h2>
-          <ul><li><strong>Cacciatore di Errori del Robot</strong>: il docente consegna un riassunto IA con 3 errori voluti; lo studente li scova col libro.</li><li><strong>Diario del Procedimento</strong>: invece di 10 esercizi uguali, lo studente ne sceglie 3 e spiega a voce o in 2 righe il passaggio chiave.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Esperienza personale e Classe</h2>
-          <ul><li><strong>Compito ancorato alla classe</strong>: collega l&#x27;argomento a un esperimento svolto ieri in aula o a un luogo del quartiere.</li><li>L&#x27;IA ignora ciò che è successo stamattina tra i vostri banchi.</li><li>Tutti gli alunni (anche fragili) riescono a partecipare in modo autentico.</li></ul>
-        </div>
+      <div class="card soft-card">
+<h2>3.2 I 3 modelli di Compito AI-Resilient (5ª Primaria e Secondaria)</h2>
+<table class="clean-table"><thead><tr><th>Modello AI-Resilient</th><th>Come funziona nella pratica</th><th>Esempio concreto inclusivo (BES / DSA / L2)</th></tr></thead><tbody><tr><td><strong>1. Ancoraggio all&#x27;esperienza viva di classe</strong></td><td>Collega il compito a un esperimento, un cartellone, una lettura o un episodio accaduto in aula.</td><td><strong>5ª Primaria (Scienze):</strong> <em>&quot;Spiega in 5 frasi perché la piantina vicino alla finestra della nostra aula è cresciuta più di quella nell&#x27;armadio.&quot;</em></td></tr><tr><td><strong>2. Consegna del processo in 3 tappe</strong></td><td>Valuta la catena <strong>Mappa personale → Bozza → Micro-riflessione orale</strong> invece del solo prodotto finito.</td><td><strong>2ª Media (Sofia, Storia):</strong> scaletta in 4 frecce sul quaderno + testo breve su Docs + 1 minuto di spiegazione alla pari.</td></tr><tr><td><strong>3. L&#x27;Alunno Revisore Critico dell&#x27;IA</strong></td><td>Il docente fornisce già sulla scheda un breve testo generato dall&#x27;IA contenente <strong>2 errori nascosti</strong>.</td><td><strong>3ª Media (Youssef, Geografia):</strong> <em>&quot;Leggi queste 6 righe generate dall&#x27;IA: trova le 2 informazioni false usando la mappa del nostro libro!&quot;</em></td></tr></tbody></table>
+<h2>3.3 Il Patto Educativo di Classe sull&#x27;IA (Semaforo a 3 Colori + Diario di Bordo)</h2>
+<p>Costruisci insieme agli alunni un cartellone chiaro da appendere in aula e far firmare per condivisione alle famiglie:</p>
+<ul><li>🟢 <strong>Semaforo VERDE (Sempre permesso e incoraggiato):</strong> usare l&#x27;IA o gli strumenti vocali per farsi spiegare una parola difficile, ascoltare il testo ad alta voce, generare un quiz di allenamento o chiedere un esempio più semplice.</li><li>🟡 <strong>Semaforo GIALLO (Permesso se dichiarato nel Diario di Bordo):</strong> chiedere all&#x27;IA idee per una scaletta iniziale o suggerimenti per migliorare la forma di una frase già scritta da te, aggiungendo in fondo al compito la riga: <em>&quot;Per questo lavoro ho usato [strumento] per [scopo], poi ho rielaborato con parole mie&quot;</em>.</li><li>🔴 <strong>Semaforo ROSSO (Sempre vietato perché spegne il tuo pensiero):</strong> copiare e incollare un testo intero scritto dall&#x27;IA spacciandolo per proprio, oppure inserire in chat nomi, cognomi o foto di compagni e insegnanti.</li></ul>
       </div>
-    </section>
-        
-    <section class="slide" data-index="3">
-      <div class="slide-header">
-        <span class="badge">E_A · Slide 4 di 5</span>
-        <span class="meta">Uso Etico a Casa, AI Detector e Compiti AI-Resilient</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="3">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 4 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Revisione critica Human-in-the-loop (Come verificare un compito dubbio con rispetto)</h1>
+    <div class="two-col">
+      <div class="card">
+<p>Quando un elaborato domestico appare molto distante dallo stile abituale dell&#x27;alunno, sostituisci il sospetto con il <strong>Colloquio Formativo di 2 Minuti</strong>:</p>
       </div>
-      <h1 class="slide-title">Patto di Classe e Scheda Famiglie pronti</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>Allegati pronti in questa cartella</h2>
-          <ul><li>Apri <strong>Modulo Extra A - Uso Etico IA Alunni a Casa</strong> su Drive.</li><li>Trovi il <strong>Patto di Classe modificabile</strong> in 5 impegni chiari.</li><li>Trovi la <strong>Scheda Informativa Breve per le Famiglie</strong>.</li><li>Include la tabella <em>&#x27;IA Sostituto vs IA Palestra&#x27;</em>.</li></ul>
-        </div>
-        <div class="card soft-card">
-          <h2>Laboratorio pratico (65 minuti)</h2>
-          <ul><li>Scegli un compito classico della tua materia (es. il riassunto).</li><li>Trasformalo con Gemini in un <strong>compito AI-Resilient e inclusivo</strong>.</li><li>Personalizza il <strong>Patto di Classe</strong> per la tua sezione.</li><li>Salva entrambi nel tuo Kit Inclusione.</li></ul>
-        </div>
+      <div class="card soft-card">
+<table class="clean-table"><thead><tr><th>Approccio da SCARTARE</th><th>Approccio Inclusivo da ADOTTARE</th><th>Domanda gentile di verifica autentica</th></tr></thead><tbody><tr><td>Mostrare uno screenshot di AI Detector accusando l&#x27;alunno davanti ai compagni.</td><td>Chiamare l&#x27;alunno con calma alla cattedra o in piccolo gruppo valorizzando il tema.</td><td><em>&quot;Mi interessa molto questo punto che hai portato: quale esempio fatto in classe ti ha aiutato a scriverlo?&quot;</em></td></tr><tr><td>Mettere un voto punitivo immediato senza ascoltare il processo usato a casa.</td><td>Controllare insieme la <strong>scaletta preparatoria</strong> o la <em>Cronologia versioni</em> di Google Docs.</td><td><em>&quot;Questa parola (&#x27;urbanizzazione&#x27;) è molto precisa: come la spiegheresti con parole tue a un bambino più piccolo?&quot;</em></td></tr></tbody></table>
       </div>
-    </section>
-        
-    <section class="slide" data-index="4">
-      <div class="slide-header">
-        <span class="badge">E_A · Operativo</span>
-        <span class="meta">Prompt pronto e verifica finale</span>
+    </div>
+  </section>
+
+  <section class="slide" data-index="4">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 5 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (1/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.1 Prompt Master — Trasformare un compito tradizionale in Compito AI-Resilient UDL</h2>
+<pre class="prompt-box" id="prompt_1">[R] Agisci come progettista didattico esperto in valutazione autentica AI-Resilient e inclusione UDL.
+[C] Ordine di scuola e classe: [ordine di scuola e classe: es. 5ª Primaria / 2ª Secondaria di I grado].
+Disciplina e vecchio compito copiabile: [vecchio compito: es. Fai una ricerca sul ciclo dell&#x27;acqua / Scrivi un tema sul bullismo].
+Contesto reale vissuto in classe questa settimana: [esperienza reale d&#x27;aula: es. esperimento con il vapore / lettura di un racconto in cerchio].
+[O] Riprogetta la consegna in 3 proposte AI-Resilient (1. Ancorata all&#x27;esperienza d&#x27;aula; 2. Processo in 3 tappe brevi; 3. Caccia a 2 errori in un testo IA). Per ciascuna inserisci i facilitatori inclusivi per alunni con DSA, spettro autistico liv. 1 e italiano L2.
+[V] Stile Easy-to-Read: consegne numerate con frasi di massimo 12 parole, forma attiva, parole chiave in grassetto, tempo a casa massimo 20 minuti.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <h1 class="slide-title">Prompt pronto da copiare e Checklist</h1>
-      <div class="two-col">
-        <div class="card">
-          <h2>📋 Prompt pronto (copia in Gemini)</h2>
-          <pre class="prompt-box" id="promptText">Agisci come docente esperto di didattica inclusiva e uso etico dell&#x27;IA per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-Ecco un compito a casa tradizionale: [es. Fai il riassunto di pagina 42 sulle leve].
-Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
-(1) scrivi un breve testo facile sull&#x27;argomento inserendo esattamente 3 errori evidenti;
-(2) scrivi la consegna per lo studente (frasi brevi, forma attiva) per trovare e correggere i 3 errori col libro;
-(3) dammi la chiave di correzione per il docente.</pre>
-          <button class="copy-btn" onclick="copyPrompt()">Copia prompt</button>
-        </div>
-        <div class="card accent-card">
-          <h2>✅ Checklist del nodo</h2>
-          <ul class="chk-list"><li><span class='chk'>☐</span> Conosco i rischi di falsi positivi degli AI Detector sugli alunni DSA/NAI.</li><li><span class='chk'>☐</span> Ho progettato almeno un compito a casa AI-Resilient e inclusivo.</li><li><span class='chk'>☐</span> Ho personalizzato la bozza di Patto di Classe per la mia sezione.</li></ul>
-        </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
-    </section>
-    
+    </div>
+  </section>
+
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 6 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare (2/2)</h1>
+    <div class="two-col">
+      <div class="card">
+<h2>5.2 Varianti pronte sui Casi-Guida Filo Rosso</h2>
+<p><strong>Variante 1 — &quot;Caccia all&#x27;Allucinazione&quot; per Youssef e tutta la classe (3ª media / 5ª Primaria):</strong></p>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come docente di [disciplina: Storia / Scienze / Geografia] per una classe inclusiva di [classe: 5ª Primaria / 3ª Media].
+[C] Nella classe sono presenti alunni con italiano L2 (livello A2) e DSA che lavorano bene come &quot;detective del testo&quot; su brani brevi. Argomento studiato in aula: [argomento: es. l&#x27;energia rinnovabile].
+[O] Genera una scheda stampabile intitolata &quot;Sfida il Robot Distratto&quot;:
+1. Scrivi un brano di 6 frasi brevi sull&#x27;argomento inserendo di proposito 2 errori fattuali evidenti rispetto a quanto spiegato a scuola;
+2. Aggiungi una tabella guidata dove l&#x27;alunno cerchia le 2 frasi sbagliate, le corregge usando la mappa del quaderno e spiega in 1 frase orale come le ha scoperte.
+[V] Frasi di 10-12 parole, forma attiva, font consigliato Lexend, soluzione riservata per il docente in fondo.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Variante 2 — Patto Educativo di Classe sull&#x27;IA pronto da stampare:</strong></p>
+<pre class="prompt-box" id="prompt_3">[R] Agisci come coordinatore di classe esperto in educazione civica digitale (10-14 anni).
+[C] Classe di [ordine di scuola: 5ª Primaria / Secondaria di I grado] che costruisce insieme il regolamento condiviso sull&#x27;uso etico e trasparente dell&#x27;IA a casa.
+[O] Redigi un &quot;Patto Educativo del Buon Uso dell&#x27;IA&quot; di 1 pagina A4 strutturato con il Semaforo Verde / Giallo / Rosso più il tagliando &quot;Il mio Diario di Bordo IA&quot; da incollare in fondo ai compiti.
+[V] Tono positivo, responsabilizzante e inclusivo (tutela esplicita degli strumenti compensativi PDP/PEI), frasi brevi in forma attiva, zero doppie negazioni, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card soft-card">
+<h2>5.3 Secondo messaggio di Prompt Chaining (Lettera accompagnatoria per le famiglie)</h2>
+<pre class="prompt-box" id="prompt_4">Perfetto. Ora scrivi una breve comunicazione di 10 righe per i genitori da allegare al Patto Educativo.
+Spiega con tono sereno e collaborativo che la scuola valorizza gli strumenti compensativi per l&#x27;autonomia e insegna ai ragazzi a dichiarare con onestà gli aiuti digitali usati, premiando sempre il ragionamento personale.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 7 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Laboratorio pratico passo-passo a 3 livelli (55 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+<ol><li><strong>Livello Base (Esperimento dal vivo sui falsi positivi):</strong> scrivi insieme al collega 6 frasi semplicissime in italiano elementare (simulando un alunno L2 come <strong>Youssef</strong> che racconta la sua giornata con lessico base) e confronta quanto facilmente uno stile semplice e ripetitivo somigli statisticamente ai pattern che traggono in inganno i detector automatici.</li><li><strong>Livello Intermedio (Riprogettazione Compito AI-Resilient):</strong> scegli un compito tradizionale che assegni spesso a casa e usa il <strong>Prompt 5.1</strong> o la scheda <strong>&quot;Sfida il Robot Distratto&quot;</strong> (Prompt 5.2) per trasformarlo in un&#x27;attività breve, inclusiva e impossibile da copiare alla cieca.</li><li><strong>Livello Avanzato (Patto di Classe + Diario di Bordo):</strong> personalizza in <strong>Google Docs</strong> il <strong>Patto Educativo col Semaforo Verde/Giallo/Rosso</strong> per il tuo Consiglio di Classe o team di 5ª Primaria, pronto da discutere nell&#x27;ora di Educazione Civica.</li></ol>
+      </div>
+      <div class="card soft-card">
+<div class="quote-box"><strong>Raccordo con i nodi successivi:</strong> completato il blocco sull&#x27;autonomia a casa (<code>N5</code> + <code>N6</code> / <code>E_A</code>), passiamo al nodo core <strong><code>N7</code></strong> per scoprire come l&#x27;<strong>IA Agentica (Google Antigravity + Workspace)</strong> assembla in pochi minuti l&#x27;intero Kit Inclusione!</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">E_A · Slide 8 di 8</span>
+      <span class="meta">Uso Etico a Casa, Falso Mito degli AI Detector e Compiti AI-Resilient</span>
+    </div>
+    <h1 class="slide-title">Checklist di verifica finale</h1>
+    <div class="two-col">
+      <div class="card">
+<ul class="chk-list"><li><span class="chk">☐</span> Conosco i limiti statistici degli <strong>AI Detector</strong> e il rischio documentato di <strong>falsi positivi (&gt;60%)</strong> sugli alunni L2, DSA e BES.</li><li><span class="chk">☐</span> Ho trasformato almeno un compito tradizionale in una consegna <strong>AI-Resilient</strong> ancorata all&#x27;esperienza d&#x27;aula o alla caccia all&#x27;errore.</li><li><span class="chk">☐</span> So condurre un <strong>colloquio formativo di 2 minuti</strong> sul processo anziché affidarmi a punteggi automatici privi di validità.</li><li><span class="chk">☐</span> Ho salvato il modello di <strong>Patto Educativo col Semaforo a 3 colori</strong> per l&#x27;Educazione Civica della mia classe.</li></ul>
+      </div>
+      <div class="card accent-card">
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 8</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 8</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 5</span>
+    <span class="counter" id="counter">1 / 8</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -638,13 +699,9 @@ Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
   }
-  function copyPrompt() {
-    const txt = document.getElementById('promptText').textContent;
-    navigator.clipboard?.writeText(txt);
-    alert('Prompt copiato negli appunti!');
-  }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
+    if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
     if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
     if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
     if (e.key === 'Home') show(0);
@@ -794,7 +851,6 @@ Trasformalo in un compito AI-Resilient &#x27;Cacciatore di Errori&#x27;:
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {

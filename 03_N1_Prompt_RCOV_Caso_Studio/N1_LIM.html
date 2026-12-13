@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N1 — Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF (LIM)</title>
+<title>N1 — Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -19,6 +19,9 @@
     --bad-bg: #fef2f2;
     --bad-border: #dc2626;
     --bad-text: #991b1b;
+    --ok-bg: #ecfdf5;
+    --ok-border: #15803d;
+    --ok-text: #166534;
     --info-bg: #eff6ff;
     --info-border: #1d4ed8;
     --info-text: #1e3a8a;
@@ -90,11 +93,6 @@
     padding: 8px 14px;
     width: fit-content;
   }
-  .slide-credit {
-    margin: 16px 0 0;
-    font-size: 13px;
-    color: var(--muted);
-  }
   .slide-title {
     font-size: clamp(23px, 2.7vw, 33px);
     color: var(--text);
@@ -123,6 +121,7 @@
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
   .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
+  .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
   .info-card { background: var(--info-bg); border-color: var(--info-border); }
   .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
 
@@ -133,6 +132,7 @@
     line-height: 1.3;
   }
   .bad-card h2 { color: var(--bad-text); }
+  .ok-card h2 { color: var(--ok-text); }
   .info-card h2 { color: var(--info-text); }
   .warn-card h2 { color: var(--warn-text); }
 
@@ -158,6 +158,14 @@
   }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
+  .inline-link {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .inline-link:hover { filter: brightness(0.85); }
+
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
 
@@ -171,8 +179,32 @@
     color: #334155;
   }
   .bad-card .quote-box { border-left-color: var(--bad-border); }
+  .ok-card .quote-box { border-left-color: var(--ok-border); }
   .accent-card .quote-box { border-left-color: var(--accent); }
   .info-card .quote-box { border-left-color: var(--info-border); }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+    background: #ffffff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1.5px solid var(--border);
+  }
+  .clean-table th, .clean-table td {
+    padding: 9px 11px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: top;
+  }
+  .clean-table th {
+    background: #f1f5f9;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .clean-table tr:last-child td { border-bottom: none; }
 
   .pill {
     display: inline-block;
@@ -182,10 +214,10 @@
     font-weight: 700;
     margin-right: 4px;
   }
-  .pill-r { background: #dbeafe; color: #1e40af; }
-  .pill-c { background: #dcfce7; color: #166534; }
-  .pill-o { background: #fef3c7; color: #92400e; }
-  .pill-v { background: #f3e8ff; color: #6b21a8; }
+  .pill-init { background: #fef3c7; color: #92400e; }
+  .pill-base { background: #dbeafe; color: #1e40af; }
+  .pill-inter { background: #e0e7ff; color: #3730a3; }
+  .pill-adv { background: #dcfce7; color: #166534; }
 
   code {
     background: #eef2f6;
@@ -218,6 +250,7 @@
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
+  /* Navigation bar */
   .nav-bar {
     position: fixed;
     left: 0;
@@ -231,6 +264,17 @@
     justify-content: space-between;
     gap: 12px;
     z-index: 20;
+    flex-wrap: wrap;
+    transform: translateY(115%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.22s ease, opacity 0.18s ease;
+    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
+  }
+  .nav-bar.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
   }
   .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
@@ -250,6 +294,14 @@
   }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
+  .nav-close-btn {
+    padding: 8px 12px;
+    min-width: 38px;
+    justify-content: center;
+    border-color: #cbd5e1;
+    color: var(--muted);
+  }
+  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
   .progress {
     position: fixed;
@@ -259,24 +311,6 @@
     background: var(--accent);
     transition: width 0.2s ease;
     z-index: 30;
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-  }
-
-  /* Menù di navigazione a scomparsa */
-  .nav-bar {
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
   }
   .menu-fab {
     position: fixed;
@@ -300,51 +334,14 @@
   }
   .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
-  @media print {
-    .menu-fab { display: none !important; }
-  }
 
-  /* Adattamento mobile della barra di navigazione e tasto compatto chiudi */
-  .nav-bar { flex-wrap: wrap; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   @media (max-width: 780px) {
-    .nav-bar {
-      padding: 8px 10px;
-      gap: 6px;
-      justify-content: center;
-    }
-    .nav-group {
-      width: 100%;
-      justify-content: space-between;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .nav-btn {
-      font-size: 12px;
-      padding: 6px 8px;
-      white-space: nowrap;
-    }
-    .nav-close-btn {
-      min-width: 32px;
-      padding: 6px 8px;
-    }
-    .counter {
-      font-size: 13px;
-      min-width: 48px;
-    }
-    .menu-fab {
-      right: 12px;
-      bottom: 12px;
-      padding: 8px 13px;
-      font-size: 13px;
-    }
+    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
+    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
+    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
+    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
+    .counter { font-size: 13px; min-width: 48px; }
+    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
   /* Widget Prompt Personalizzabile nelle slide */
@@ -363,11 +360,7 @@
     gap: 8px;
     margin-bottom: 8px;
   }
-  .prompt-hint {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
+  .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
   .prompt-reset-btn {
     background: #fff;
     color: var(--muted);
@@ -389,16 +382,8 @@
   @media (max-width: 700px) {
     .prompt-fields { grid-template-columns: 1fr; }
   }
-  .prompt-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .prompt-field label {
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
+  .prompt-field { display: flex; flex-direction: column; gap: 3px; }
+  .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
     font-family: inherit;
     font-size: 13px;
@@ -421,22 +406,12 @@
     border-radius: 9px;
     padding: 11px 12px;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.48;
     color: #0f172a;
     resize: vertical;
   }
-  .prompt-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-    margin-top: 10px;
-  }
-  @media print {
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
+  .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
   /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
@@ -477,354 +452,268 @@
     background: var(--accent);
     filter: brightness(0.92);
   }
-  .slide-step-btn:disabled {
-    opacity: 0.38;
-    cursor: default;
-  }
-  .slide-step-counter {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--muted);
-    text-align: center;
-  }
+  .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
+  .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+
   @media (max-width: 640px) {
     .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
     .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
     .slide-step-counter { font-size: 12.5px; }
   }
   @media print {
-    .slide-footer-nav { display: none !important; }
+    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
+    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
+    .slide { display: block !important; page-break-after: always; }
+    .prompt-editor { border: 1px solid #cbd5e1; }
   }
+
+  .efficacy-box {
+    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
+    border: 2px solid #0d9488;
+    border-left: 6px solid #0f766e;
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 12px 0;
+    font-size: 15.5px;
+    color: #134e4a;
+  }
+  .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <main class="deck">
 
-  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
       <span class="badge">N1 · OBBLIGATORIO · v2</span>
-      <span class="meta">Incontro 1 · 10 Dicembre &nbsp;•&nbsp; ⏱ 1h 40 minuti (Lab 1 + Lab 2)</span>
+      <span class="meta">Incontro 1 &nbsp;•&nbsp; ⏱ 100 minuti (Lab 1: 50 min + Lab 2: 50 min)</span>
     </div>
-    <h1 class="cover-title">Prompt Engineering Inclusivo (R.C.O.V.) e Scheda Caso-Studio ICF</h1>
+    <h1 class="cover-title">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
         <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Trasforma richieste generiche in materiali precisi. Costruisce la Scheda Caso-Studio anonimizzata che alimenta tutto il corso.</p>
+        <p class="big-text">Trasforma richieste generiche in materiali didattici precisi, concreti e calibrati sull&#x27;età (<strong>3–14 anni</strong>). Costruisce la <strong>Scheda Caso-Studio ICF anonimizzata</strong> che alimenta tutti i laboratori successivi del corso e introduce le <strong>Skills</strong> per salvare le tue regole inclusive una volta sola.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Ancorare le attività agli interessi reali del bambino e ai facilitatori ambientali aumenta la partecipazione attiva e rientra tra le <strong>28 pratiche validate</strong> per lo spettro autistico.</div>
         <p class="small-note"><strong>Prerequisiti:</strong> N0 (Privacy ICF) + N0b (Glossario Essenziale IA)</p>
-        <p class="small-note"><strong>Output oggi:</strong> cartella Drive + Scheda ICF + primi 2 prompt testati.</p>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso</h2>
+        <h2>🧰 Strumenti e percorso delle slide</h2>
         <p><strong>Strumenti:</strong> Google Gemini (Web o App), Google Drive, Google Docs</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: La fotosintesi clorofilliana</button></li>
-          <li><button class="toc-link" onclick="show(2)">Il Metodo R.C.O.V. in 4 passi con esempi pronti</button></li>
-          <li><button class="toc-link" onclick="show(3)">Iterazione in 2 messaggi e dettatura vocale</button></li>
-          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti: Caso A (Marco) e Caso B (Sofia)</button></li>
-          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. pronto: Caso C (Youssef) — Esame 3ª media</button></li>
-          <li><button class="toc-link" onclick="show(6)">Dai prompt ripetuti alle Skills: regole fisse riutilizzabili</button></li>
-          <li><button class="toc-link" onclick="show(7)">Laboratorio 2: Cartella Drive e Template Scheda ICF</button></li>
-          <li><button class="toc-link" onclick="show(8)">Tre Schede Caso-Studio compilate (Marco, Sofia, Youssef)</button></li>
-          <li><button class="toc-link" onclick="show(9)">Laboratorio a 3 livelli, Zaino 14 Dicembre e Checklist</button></li>
+          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: il caso Infanzia di &quot;Edo&quot; (5 anni)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Il Metodo R.C.O.V. e il Prompt Chaining</button></li>
+          <li><button class="toc-link" onclick="show(3)">Dai prompt ripetuti alle Skills: salvare le regole una volta sola</button></li>
+          <li><button class="toc-link" onclick="show(4)">I 4 Casi-Guida &quot;Filo Rosso&quot; (pronti da copiare in Drive)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Quattro Prompt R.C.O.V. pronti sui 4 Casi-Guida (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Quattro Prompt R.C.O.V. pronti sui 4 Casi-Guida (2/2)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Laboratorio a 3 livelli (100 minuti) e Zaino per l&#x27;Incontro 2</button></li>
+          <li><button class="toc-link" onclick="show(8)">Checklist di verifica finale del nodo N1</button></li>
         </ol>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 2: CONFRONTO PRIMA E DOPO -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 2 di 10</span>
-      <span class="meta">Esempio reale · Scienze 2ª media</span>
+      <span class="badge">N1 · Slide 2 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Confronto PRIMA e DOPO: La fotosintesi clorofilliana</h1>
+    <h1 class="slide-title">Confronto PRIMA e DOPO: il caso Infanzia di &quot;Edo&quot; (5 anni)</h1>
     <div class="two-col">
-      <div class="card bad-card">
-        <h2>❌ PRIMA — Prompt generico</h2>
-        <p><em>"Spiega la fotosintesi in modo semplice per un ragazzo con sostegno."</em></p>
-        <div class="quote-box">
-          "La fotosintesi clorofilliana è il processo biochimico attraverso il quale gli organismi vegetali autotrofi convertono l'energia luminosa solare in energia chimica, sintetizzando glucosio..."
-        </div>
-        <ul>
-          <li>Una sola frase da <strong>42 parole</strong>.</li>
-          <li>Parole astratte (<em>autotrofi, sintetizzando</em>).</li>
-          <li>Nessun aggancio a classe o interessi.</li>
-        </ul>
+      <div class="card">
+<p>Osserva cosa succede su <strong>Google Gemini</strong> quando prepari una routine di accoglienza del mattino per un bambino di 5 anni nello spettro autistico.</p>
       </div>
-      <div class="card accent-card">
-        <h2>✅ DOPO — Output con metodo R.C.O.V.</h2>
-        <ol>
-          <li>Le <strong>piante</strong> preparano il cibo dentro le <strong>foglie</strong>.</li>
-          <li>Le radici bevono <strong>acqua</strong> dal terreno.</li>
-          <li>Le foglie prendono <strong>luce</strong> e <strong>anidride carbonica</strong>.</li>
-          <li>La <strong>clorofilla</strong> crea <strong>zuccheri</strong> per nutrire la pianta.</li>
-          <li>Alla fine le foglie liberano <strong>ossigeno</strong> nell'aria.</li>
-        </ol>
-        <p class="small-note"><strong>Esempio calcio (per Marco):</strong> la foglia prepara la merenda energetica della squadra nell'intervallo!</p>
+      <div class="card soft-card">
+<h2>PRIMA — Prompt generico (da evitare)</h2>
+<pre class="prompt-box" id="prompt_1">Crea un&#x27;attività di accoglienza per un bambino autistico di 5 anni nella scuola dell&#x27;infanzia.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Risultato tipico (vago e poco spendibile):</strong></p>
+<div class="quote-box"><em>&quot;Puoi creare un ambiente calmo, usare immagini visive per favorire l&#x27;inclusione e proporre un&#x27;attività sensoriale graduale rispettando i tempi del bambino, incoraggiando la socializzazione con i pari.&quot;</em></div>
+<p><strong>Perché questo output delude:</strong></p>
+<ul><li>Ripete consigli teorici generici che ogni maestra conosce già.</li><li>Ignora i <strong>punti di forza</strong> reali del bambino (numeri e lettere).</li><li>Obbliga il docente a inventare da zero l&#x27;attività vera per il mattino dopo.</li></ul>
+<h2>DOPO — Prompt strutturato con metodo R.C.O.V.</h2>
+<pre class="prompt-box" id="prompt_2">[R] Agisci come docente esperto di didattica inclusiva nella Scuola dell&#x27;Infanzia.
+[C] Profilo anonimo: Bambino E. (&quot;Edo&quot;, 5 anni), spettro autistico ad alto funzionamento.
+    Forza e interessi: memoria visiva ottima, grande passione per numeri, calendari e lettere.
+    Barriere: forte disagio nei cambi di routine improvvisi e nel rumore del salone.
+    Facilitatori: sequenze numerate, preavviso visivo e incarichi chiari.
+[O] Progetta &quot;Il Treno delle 5 Stazioni del Mattino&quot;: una routine visiva in 5 tappe numerate (da 1 a 5)
+    dall&#x27;ingresso al cerchio, con un micro-ruolo che usa le lettere iniziali per coinvolgere 2 compagni.
+[V] Frasi di massimo 10 parole, forma attiva, linguaggio letterale e parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<p><strong>Risultato concreto (pronto per la sezione domani mattina):</strong></p>
+<div class="quote-box"><strong>🚂 Il Treno delle 5 Stazioni del Mattino</strong><br/>1. <strong>Stazione 1 — Armadietto:</strong> appendo lo zaino sul mio numero.<br/>2. <strong>Stazione 2 — Calendario:</strong> sposto la calamita sul <strong>numero del giorno</strong>.<br/>3. <strong>Stazione 3 — Biglietti:</strong> scelgo <strong>2 lettere</strong> e consegno il biglietto ai compagni con quella iniziale.<br/>4. <strong>Stazione 4 — Countdown 3-2-1:</strong> quando il timer arriva a <strong>0</strong>, cammino verso il tappeto.<br/>5. <strong>Stazione 5 — Cerchio:</strong> mi siedo sul cuscino con il numero <strong>5</strong> e ascolto la storia.</div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: METODO RCOV -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 3 di 10</span>
-      <span class="meta">Metodo R.C.O.V. · Struttura del prompt</span>
+      <span class="badge">N1 · Slide 3 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Il Metodo R.C.O.V. in 4 passi</h1>
+    <h1 class="slide-title">Il Metodo R.C.O.V. e il Prompt Chaining</h1>
     <div class="two-col">
-      <div class="card">
-        <h2><span class="pill pill-r">R</span> Ruolo &nbsp;+&nbsp; <span class="pill pill-c">C</span> Contesto ICF</h2>
-        <ul>
-          <li><strong>R — Ruolo:</strong> assegna la competenza esatta.
-            <br><em>Es. "docente di sostegno dell'Infanzia", "Primaria" oppure "Secondaria di I grado".</em></li>
-          <li><strong>C — Contesto ICF:</strong> incolla la Scheda anonima.
-            <br><em>Indica classe, punti di forza, interessi, barriere e facilitatori.</em></li>
-          <li>Aggiungi sempre la materia e il brano di partenza.</li>
-        </ul>
+      <div class="card bad-card">
+<p>Ogni prompt efficace contiene <strong>4 blocchi ordinati</strong>:</p>
+<table class="clean-table"><thead><tr><th>Blocco</th><th>Cosa definisce</th><th>Esempi multi-ordine (Infanzia · Primaria · Secondaria)</th></tr></thead><tbody><tr><td><strong>R — Ruolo</strong></td><td>La competenza che assegni a Gemini.</td><td><em>&quot;Docente esperto di Scuola dell&#x27;Infanzia e CAA&quot;</em> · <em>&quot;Esperto di discalculia alla Primaria&quot;</em> · <em>&quot;Docente di sostegno Secondaria&quot;</em>.</td></tr><tr><td><strong>C — Contesto ICF</strong></td><td>Profilo anonimo del bambino/ragazzo e tema.</td><td>Età/ordine, <strong>punti di forza</strong>, <strong>interessi</strong>, <strong>barriere ambientali</strong>, <strong>facilitatori reali</strong> e materiale di partenza.</td></tr><tr><td><strong>O — Obiettivo</strong></td><td>Il prodotto esatto che vuoi ricevere.</td><td><em>&quot;Storia in 5 scene&quot;</em> · <em>&quot;8 flashcard fonologiche&quot;</em> · <em>&quot;Storia-problema CPA in 3 passi&quot;</em> · <em>&quot;Scheda su 2 livelli&quot;</em>.</td></tr><tr><td><strong>V — Vincoli</strong></td><td>Regole <strong>Easy-to-Read</strong>, tono e formato.</td><td><em>&quot;Frasi max 10–12 parole&quot;</em>, <em>&quot;Forma attiva&quot;</em>, <em>&quot;Linguaggio letterale&quot;</em>, <em>&quot;Zero doppie negazioni&quot;</em>, <em>&quot;Tabella a 2 colonne&quot;</em>.</td></tr></tbody></table>
       </div>
       <div class="card soft-card">
-        <h2><span class="pill pill-o">O</span> Obiettivo &nbsp;+&nbsp; <span class="pill pill-v">V</span> Vincoli</h2>
-        <ul>
-          <li><strong>O — Obiettivo:</strong> chiedi un prodotto concreto.
-            <br><em>Es. "5 punti chiave + tabella + 3 passi numerati".</em></li>
-          <li><strong>V — Vincoli Easy-to-Read:</strong> fissa le regole di qualità.
-            <br><em>Es. "Frasi di max 12 parole, forma attiva, parole chiave in grassetto, zero doppie negazioni".</em></li>
-          <li>Un buon vincolo elimina il 70% delle correzioni manuali.</li>
-        </ul>
+<h2>Il 2° messaggio (Prompt Chaining): rifinisci la bozza</h2>
+<p>La prima risposta di Gemini è sempre una <strong>bozza</strong>. Un secondo messaggio breve la rende perfetta per la tua aula:</p>
+<pre class="prompt-box" id="prompt_3">Ottima traccia! Riduci però la Stazione 3 a una sola azione ancora più semplice
+e aggiungi per ogni stazione 1 parola chiave visiva da cercare su ARASAAC.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: ITERAZIONE IN 2 MESSAGGI + VOCE -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 4 di 10</span>
-      <span class="meta">Prompt Chaining e input vocale</span>
+      <span class="badge">N1 · Slide 4 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Rifinisci in 2 messaggi (e prova la voce dallo smartphone)</h1>
+    <h1 class="slide-title">Dai prompt ripetuti alle Skills: salvare le regole una volta sola</h1>
     <div class="two-col">
-      <div class="card info-card">
-        <h2>🔁 Esempio di 2° messaggio (Iterazione critica)</h2>
-        <p>La prima risposta è una bozza. Chiedi subito una correzione mirata:</p>
-        <pre class="prompt-box" id="promptChain">Grazie, i 5 punti funzionano bene.
-Però la frase 3 contiene ancora una parola difficile ("anidride carbonica").
-Spiega quella parola con una breve parentesi facile.
-Aggiungi poi 2 domande Vero/Falso di controllo con un feedback incoraggiante.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptChain')">Copia 2° messaggio</button>
+      <div class="card">
+<p>Ripetere ogni settimana gli stessi vincoli (<code>Easy-to-Read</code>, <code>font Lexend</code>, <code>privacy ICF</code>, <code>zero doppie negazioni</code>) fa perdere tempo. Una <strong>Skill</strong> (o un <strong>Gem</strong> in Gemini) salva le tue regole una sola volta:</p>
       </div>
-      <div class="card warn-card">
-        <h2>🎙️ Tip Smartphone: detta il prompt a voce</h2>
-        <ul>
-          <li>Apri l'app <strong>Google Gemini</strong> e tocca il <strong>microfono</strong>.</li>
-          <li>Parla come faresti con un collega di sostegno:</li>
-        </ul>
-        <div class="quote-box">
-          "Agisci come docente di sostegno di 2ª media. Devo spiegare la fotosintesi a uno studente che ama il calcio e fa fatica con i testi lunghi. Dammi 5 frasi corte in forma attiva con parole chiave in grassetto."
-        </div>
-        <p class="small-note">Tempo totale: <strong>20 secondi</strong>, zero tastiera.</p>
+      <div class="card soft-card">
+<pre class="prompt-box" id="prompt_4">Nome Skill: sostegno-easy-to-read-multiordine
+Regole fisse da applicare sempre:
+- Calibra sempre lessico e attività sull&#x27;ordine di scuola indicato (Infanzia 3-6 / Primaria 6-11 / Secondaria 11-14).
+- Usa criteri Easy-to-Read: frasi di max 10-12 parole (Infanzia) o 12-15 parole (Primaria/Secondaria), forma attiva e grassetto.
+- Rispetta la Privacy ICF: usa solo pseudonimi e profili funzionali (zero nomi, sezioni o codici clinici).
+- Proponi solo facilitatori realistici disponibili in sezione o in classe.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
+<div class="quote-box"><strong>Raccordo:</strong> nell&#x27;Incontro 4 (<code>E_D</code>) trasformerai questa Skill in un file <code>SKILL.md</code> condivisibile con tutto il dipartimento inclusione.</div>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 5: PROMPT PRONTI MARCO E SOFIA -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 5 di 10</span>
-      <span class="meta">Laboratorio 1 · Esempi pronti (1/2)</span>
+      <span class="badge">N1 · Slide 5 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Prompt R.C.O.V. pronti: Caso A (Marco) e Caso B (Sofia)</h1>
+    <h1 class="slide-title">I 4 Casi-Guida &quot;Filo Rosso&quot; (pronti da copiare in Drive)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>⚽ Caso A — "Marco" (2ª media · Scienze)</h2>
-        <pre class="prompt-box" id="promptMarco">[R] Agisci come docente di sostegno esperto nella scuola media.
-[C] Profilo anonimo: Studente M. (2ª media). Forza: memoria uditiva, ama il calcio. Barriere: testi lunghi, memoria di lavoro. Facilitatori: frasi corte, esempi concreti.
-[O] Spiega la fotosintesi clorofilliana in 5 brevi punti chiari + 1 esempio legato al calcio.
-[V] Frasi di max 12 parole, forma attiva, parole chiave in grassetto. Evita doppie negazioni.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptMarco')">Copia Prompt Marco</button>
+<p>Nel Laboratorio 2 crea la cartella Google Drive <code>Kit_Inclusione_[Pseudonimo]</code> e salva <code>01_Scheda_Caso_Studio_ICF</code>. Puoi compilare il profilo anonimo di un tuo alunno reale oppure copiare uno di questi <strong>4 Casi-Guida</strong> che useremo in tutto il corso:</p>
+<h2>Caso 1 (Infanzia · Prioritario) — &quot;Edo&quot; (5 anni · Spettro autistico alto funzionamento)</h2>
+<ul><li><strong>Ordine e fascia d&#x27;età:</strong> Scuola dell&#x27;Infanzia, 5 anni (sezione eterogenea).</li><li><strong>Campo di esperienza / Tema:</strong> <em>Il sé e l&#x27;altro</em> e <em>I discorsi e le parole</em> — transizioni e gioco condiviso.</li><li><strong>Punti di forza e interessi:</strong> memoria visiva eccezionale, precoce decodifica spontanea, <strong>grande passione per numeri, calendari, targhe e lettere dell&#x27;alfabeto</strong>.</li><li><strong>Barriere principali:</strong> disagio intenso nei cambi di attività improvvisi, sovraccarico nel rumore del salone, fatica a entrare nel gioco simbolico libero con i compagni.</li><li><strong>Facilitatori efficaci:</strong> preavviso visivo con countdown numerico, Storie Sociali letterali, <em>Termometro delle emozioni 1–4</em>, <em>Angolo della Calma</em> e giochi cooperativi a tappe numerate.</li><li><strong>Contesto casa:</strong> genitori collaborativi con smartphone/tablet; usano volentieri carte stampate e audio-storie serali via QR code.</li></ul>
       </div>
       <div class="card soft-card">
-        <h2>🎨 Caso B — "Sofia" (1ª media · Storia)</h2>
-        <pre class="prompt-box" id="promptSofia">[R] Agisci come docente di sostegno esperto in didattica strutturata per lo spettro autistico (medie).
-[C] Profilo anonimo: Studente S. (1ª media). Forza: memoria visiva, precisione, disegno. Barriere: ansia con consegne aperte. Facilitatori: passi numerati, tabelle.
-[O] Crea una scheda sui Sumeri con: (1) 4 punti cronologici; (2) tabella "Invenzione | A cosa serve"; (3) 1 disegno guidato in 3 istruzioni esatte.
-[V] Frasi brevi e letterali, forma attiva, grassetto sulle parole chiave.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptSofia')">Copia Prompt Sofia</button>
+<h2>Caso 2 (Ponte 5–7 anni) — &quot;Samira&quot; (Infanzia 5 anni / 1ª Primaria · Metafonologia &amp; L2)</h2>
+<ul><li><strong>Ordine e fascia d&#x27;età:</strong> Ponte ultimo anno Infanzia / 1ª Primaria (6 anni).</li><li><strong>Campo di esperienza / Disciplina:</strong> <em>I discorsi e le parole</em> / Italiano — prerequisiti metafonologici e lessico di base.</li><li><strong>Punti di forza e interessi:</strong> bambina curiosa, espressiva nel disegno e abile nei giochi motori e di costruzione; ama gli animali esploratori.</li><li><strong>Barriere principali:</strong> <strong>italiano L2 emergente</strong> e fragilità nella <strong>segmentazione sillabica</strong> e nel riconoscimento del suono iniziale; si blocca davanti a consegne solo orali veloci.</li><li><strong>Facilitatori efficaci:</strong> pittogrammi <strong>CAA ARASAAC</strong>, lettura dialogica con <strong>In-Book</strong>, filastrocche ritmiche illustrate, flashcard fonologiche A4 e <em>coding/storytelling unplugged</em> su tappetino.</li><li><strong>Contesto casa:</strong> smartphone di famiglia; i genitori parlano poco italiano ma ascoltano volentieri audio-filastrocche via QR code insieme alla bambina.</li></ul>
+<h2>Caso 3 (Primaria · 4ª classe) — &quot;Giulia&quot; (9 anni · DSA misto Dislessia + Discalculia CPA)</h2>
+<ul><li><strong>Ordine e fascia d&#x27;età:</strong> Scuola Primaria, 4ª classe (9 anni).</li><li><strong>Discipline / UDA:</strong> Scienze (<em>I fossili e i dinosauri</em>) e Matematica (<em>Problemi moltiplicativi e frazioni</em>).</li><li><strong>Punti di forza e interessi:</strong> grande fantasia narrativa, ottimo ragionamento visivo-spaziale, passione per i dinosauri e i giochi da tavolo.</li><li><strong>Barriere principali:</strong> pagine fitte del sussidiario, problemi matematici verbosi con dati impliciti, calcolo a mente sotto pressione e ansia da prestazione.</li><li><strong>Facilitatori efficaci:</strong> testi in font <strong>Lexend</strong> su 2 livelli, approccio <strong>CPA</strong> (<em>Concreto–Pittorico–Astratto</em>) con storie-problema a barre, Polypad, sintesi vocale e compiti autentici senza timer.</li><li><strong>Contesto casa:</strong> tablet condiviso con i genitori per 20 minuti sereni al pomeriggio.</li></ul>
+<h2>Caso 4 (Secondaria I grado) — &quot;Youssef / Sofia&quot; (2ª–3ª media, 12–13 anni · Verifica UDL &amp; Esame)</h2>
+<ul><li><strong>Ordine e fascia d&#x27;età:</strong> Scuola Secondaria di I grado (12–13 anni).</li><li><strong>Profili per i bivi Secondaria:</strong> <strong>Youssef</strong> (3ª media, italiano L2 A2 + calo attentivo, focus colloquio Esame di Stato con Scaletta <em>Semi-Muta</em> e podcast NotebookLM) oppure <strong>Sofia</strong> (2ª media, spettro autistico liv. 1 con ansia davanti a consegne aperte, verifiche UDL a passi numerati e Tutor Socratico).</li></ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: PROMPT PRONTO YOUSSEF -->
   <section class="slide" data-index="5">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 6 di 10</span>
-      <span class="meta">Laboratorio 1 · Esempi pronti (2/2)</span>
+      <span class="badge">N1 · Slide 6 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Prompt R.C.O.V. pronto: Caso C (Youssef · Esame 3ª media)</h1>
+    <h1 class="slide-title">Quattro Prompt R.C.O.V. pronti sui 4 Casi-Guida (1/2)</h1>
     <div class="two-col">
       <div class="card">
-        <h2>🧭 Caso C — "Youssef" (3ª media · Italiano L2 + ADHD)</h2>
-        <pre class="prompt-box" id="promptYoussef">[R] Agisci come docente di sostegno esperto di italiano L2 (livello A2) e ADHD nella scuola media.
-[C] Profilo anonimo: Studente Y. (3ª media). Forza: intuito logico, ottima abilità digitale. Barriere: lessico italiano L2 A2, calo attentivo su pagine dense. Facilitatori: parole-gancio, elenchi brevi.
-[O] Riassumi le 3 cause principali della Seconda Guerra Mondiale per il colloquio d'Esame. Aggiungi 4 parole-gancio e un glossario di 4 parole difficili.
-[V] Italiano livello A2, frasi max 12 parole, forma attiva, parole chiave in grassetto.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptYoussef')">Copia Prompt Youssef</button>
+<h2>Prompt Caso 1 — Edo (Infanzia, 5 anni)</h2>
+<pre class="prompt-box" id="prompt_5">[R] Agisci come docente esperto di Scuola dell&#x27;Infanzia e didattica strutturata per l&#x27;autismo.
+[C] Profilo anonimo: Bambino E. (5 anni). Forza: memoria visiva, passione per numeri e lettere. Barriere: cambio attività improvviso e rumore. Facilitatori: sequenze numerate, preavviso visivo.
+[O] Crea un gioco di sezione da 10 minuti sul tappeto intitolato &quot;La Caccia ai Numeri Gentili&quot; in cui E. collabora con 2 compagni.
+[V] Frasi di massimo 10 parole, forma attiva, linguaggio letterale e 4 passi numerati.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <div class="card accent-card">
-        <h2>🔍 Cosa notare nei 3 esempi</h2>
-        <ul>
-          <li><strong>Marco:</strong> trasforma un concetto astratto con un <strong>paragone sportivo</strong> vicino a lui.</li>
-          <li><strong>Sofia:</strong> elimina l'ansia sostituendo compiti vaghi con <strong>passi numerati</strong> e <strong>tabelle</strong>.</li>
-          <li><strong>Youssef:</strong> calibra il lessico sul <strong>livello A2</strong> e prepara già il gancio per il <strong>colloquio d'Esame</strong>.</li>
-          <li>In tutti e 3 i prompt: <strong>zero dati sensibili</strong>, 100% funzionamento ICF.</li>
-        </ul>
+      <div class="card soft-card">
+<h2>Prompt Caso 2 — Samira (Ponte 5–7 anni)</h2>
+<pre class="prompt-box" id="prompt_6">[R] Agisci come esperto di italiano L2 e potenziamento metafonologico (fascia 5–7 anni).
+[C] Profilo anonimo: Bambina S. (6 anni), italiano L2 emergente, ama disegnare animali. Barriere: segmentazione sillabica e lessico astratto. Facilitatori: immagini, ritmo, gioco motorio.
+[O] Crea 1 filastrocca ritmica di 6 versi sugli animali del bosco e 6 parole bisillabe/trisillabe da battere con le mani (es. LU-PO, VO-LPE, CO-NI-GLIO).
+[V] Frasi cortissime, lessico concreto illustrabile, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 7: DAI PROMPT RIPETUTI ALLE SKILLS -->
   <section class="slide" data-index="6">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 7 di 10</span>
-      <span class="meta">Evoluzione del metodo R.C.O.V. · Regole riutilizzabili</span>
+      <span class="badge">N1 · Slide 7 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Dai prompt ripetuti alle Skills: salva le regole una volta sola</h1>
+    <h1 class="slide-title">Quattro Prompt R.C.O.V. pronti sui 4 Casi-Guida (2/2)</h1>
     <div class="two-col">
-      <div class="card warn-card">
-        <h2>🔄 Il problema dei prompt ripetuti &nbsp;→&nbsp; ⚡ La Skill</h2>
-        <ul>
-          <li>Ogni settimana ripeti gli stessi vincoli <strong>[V]</strong>: font <strong>Lexend</strong>, frasi brevi, forma attiva, <strong>privacy ICF</strong>.</li>
-          <li>Ricopiare istruzioni lunghe fa perdere tempo e rischi di dimenticare una regola.</li>
-          <li>Una <strong>Skill</strong> è un piccolo manuale di istruzioni fisse salvato nell'IA (in <strong>Antigravity</strong> o come <strong>Gem</strong> su Gemini).</li>
-          <li>L'IA legge la Skill in automatico e puoi condividerla con tutto il <strong>dipartimento di sostegno</strong>.</li>
-        </ul>
+      <div class="card bad-card">
+<h2>Prompt Caso 3 — Giulia (4ª Primaria)</h2>
+<pre class="prompt-box" id="prompt_7">[R] Agisci come docente di Scuola Primaria esperto di DSA (dislessia e discalculia).
+[C] Profilo anonimo: Alunna G. (4ª Primaria). Forza: fantasia, ragionamento visivo, passione per i dinosauri. Barriere: testi fitti e problemi verbosi. Facilitatori: frasi brevi, immagini e schemi.
+[O] Spiega come si forma un fossile in 5 brevi punti chiari + 1 mini-glossario di 3 parole difficili con esempi quotidiani.
+[V] Frasi di massimo 12 parole, forma attiva, zero doppie negazioni, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
-      <div class="card accent-card">
-        <h2>🧩 Esempio di Skill pronta (<code>sostegno-easy-to-read</code>)</h2>
-        <pre class="prompt-box" id="promptSkill">Nome Skill: sostegno-easy-to-read
-Regole fisse da applicare sempre:
-- Usa criteri Easy-to-Read: frasi di max 12-15 parole, forma attiva e parole chiave in grassetto.
-- Evita doppie negazioni e termini astratti non spiegati.
-- Rispetta la Privacy ICF: usa solo pseudonimi e profili funzionali (zero dati sensibili).
-- Proponi alla fine un glossario di 3-4 parole difficili e 2 domande di controllo.</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'promptSkill')">Copia Skill</button>
-        <p class="small-note">Nell'Incontro 4 (nodo <strong>E_D</strong>) trasformerai questa Skill in <code>SKILL.md</code> con automazione Drive → Docs → Sheets.</p>
+      <div class="card soft-card">
+<h2>Prompt Caso 4 — Youssef / Sofia (Secondaria I grado)</h2>
+<pre class="prompt-box" id="prompt_8">[R] Agisci come docente di sostegno della Scuola Secondaria di I grado (italiano L2 A2 / spettro autistico).
+[C] Profilo anonimo: Studente Y. (3ª media, L2 A2, calo attentivo). Facilitatori: elenchi brevi e parole-gancio.
+[O] Riassumi 3 cause della Seconda Guerra Mondiale in 5 punti chiari + 4 parole-gancio per l&#x27;esposizione orale.
+[V] Italiano livello A2, frasi di massimo 12 parole, forma attiva, parole chiave in grassetto.</pre>
+<button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: LAB 2 - DRIVE E TEMPLATE SCHEDA -->
   <section class="slide" data-index="7">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 8 di 10</span>
-      <span class="meta">Laboratorio 2 · Avvio Officina "Kit Inclusione"</span>
+      <span class="badge">N1 · Slide 8 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Cartella Google Drive e Template Scheda Caso-Studio ICF</h1>
+    <h1 class="slide-title">Laboratorio a 3 livelli (100 minuti) e Zaino per l&#x27;Incontro 2</h1>
     <div class="two-col">
       <div class="card">
-        <h2>📁 1. Crea la cartella su Google Drive</h2>
-        <p>Nome cartella: <code>Kit_Inclusione_[Pseudonimo]</code></p>
-        <ol>
-          <li><code>01_Scheda_Caso_Studio_ICF</code> <strong>(oggi!)</strong></li>
-          <li><code>02_Obiettivi_PEI_e_Rubrica</code> (14 Dic)</li>
-          <li><code>03_Materiali_Adattati_Multimodali</code> (14 Dic)</li>
-          <li><code>04_Verifica_Inclusiva_e_Quiz</code> (17 Dic)</li>
-          <li><code>05_Audio_e_Guida_Famiglia</code> (17–21 Dic)</li>
-        </ol>
-        <p class="small-note">Questa struttura pulita servirà anche all'agente <strong>Antigravity</strong> nell'Incontro 4.</p>
+<table class="clean-table"><thead><tr><th>Livello</th><th>Cosa fai oggi in aula (Lab 1 R.C.O.V. + Lab 2 Cartella Drive)</th></tr></thead><tbody><tr><td><strong>Base</strong></td><td>Scegli uno dei <strong>4 Casi-Guida</strong> (Edo, Samira, Giulia o Youssef/Sofia), salva <code>01_Scheda_Caso_Studio_ICF</code> nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code> e testa il relativo prompt R.C.O.V.</td></tr><tr><td><strong>Intermedio</strong></td><td>Compila la Scheda ICF anonima di un tuo alunno reale e scrivi il tuo primo prompt R.C.O.V. su un tema della tua sezione o classe.</td></tr><tr><td><strong>Avanzato</strong></td><td>Esegui <strong>2 iterazioni di rifinitura (Prompt Chaining)</strong> sulla risposta di Gemini e salva la bozza della tua <strong>Skill</strong> <code>sostegno-easy-to-read-multiordine</code>.</td></tr></tbody></table>
       </div>
       <div class="card soft-card">
-        <h2>📝 2. Template da copiare in Google Docs</h2>
-        <pre class="prompt-box" id="tplICF">SCHEDA CASO-STUDIO ANONIMIZZATA (OTTICA ICF)
-1. Pseudonimo e classe: [es. Studente M., 2ª media]
-2. Disciplina e UDA: [es. Scienze — La fotosintesi]
-3. Punti di forza e interessi: [sport, musica, disegno...]
-4. Barriere principali: [lettura, attenzione, ansia, L2...]
-5. Facilitatori efficaci: [frasi brevi, mappe, audio...]
-6. Contesto a casa: [dispositivi + supporto familiare]
-7. Obiettivo prioritario del Kit Inclusione: [...]</pre>
-        <button class="copy-btn" onclick="copyBox(this, 'tplICF')">Copia Template ICF</button>
+<p><strong>Zaino per l&#x27;Incontro 2 (14 Dicembre):</strong> porta il PC portatile e <strong>1 materiale reale</strong> della tua sezione/classe (un albo/tema di routine per l&#x27;Infanzia oppure una pagina di libro/problema per Primaria o Secondaria, privo di nomi).</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: 3 PROFILI COMPILATI -->
   <section class="slide" data-index="8">
     <div class="slide-header">
-      <span class="badge">N1 · Slide 9 di 10</span>
-      <span class="meta">Profili-esempio pronti per l'aula</span>
+      <span class="badge">N1 · Slide 9 di 9</span>
+      <span class="meta">Prompt Engineering Inclusivo (R.C.O.V.), Skills e i 4 Casi-Guida ICF</span>
     </div>
-    <h1 class="slide-title">Tre profili-esempio pronti (oppure il tuo caso reale)</h1>
+    <h1 class="slide-title">Checklist di verifica finale del nodo N1</h1>
     <div class="two-col">
       <div class="card">
-        <h2>Caso A ("Marco", 2ª) · Caso B ("Sofia", 1ª)</h2>
-        <ul>
-          <li><strong>Marco (2ª media):</strong> fragilità in comprensione testo e memoria di lavoro. <strong>Forza:</strong> memoria uditiva, calcio. <strong>Casa:</strong> smartphone genitori, poco tempo. <em>Kit: testo facile + podcast QR + verifica differenziata.</em></li>
-          <li><strong>Sofia (1ª media):</strong> spettro autistico liv. 1, ansia su consegne aperte. <strong>Forza:</strong> memoria visiva, precisione, disegno. <strong>Casa:</strong> PC condiviso, genitori collaborativi. <em>Kit: passi numerati + mappa + Gem Tutor.</em></li>
-        </ul>
-      </div>
-      <div class="card soft-card">
-        <h2>Caso C ("Youssef", 3ª) · Caso proprio</h2>
-        <ul>
-          <li><strong>Youssef (3ª media):</strong> italiano L2 (A2) e fatica attentiva ADHD. <strong>Forza:</strong> intuito logico, abilità digitale. <strong>Casa:</strong> smartphone + tablet. <em>Kit: sintesi L2 + flashcard Canvas + scaletta Esame.</em></li>
-          <li><strong>Caso proprio (consigliato):</strong> descrivi un tuo alunno usando solo pseudonimo e funzionamento ICF.</li>
-          <li><strong>Controllo tra pari:</strong> il collega di banco verifica l'assenza di dati sensibili.</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- SLIDE 10: LAB 3 LIVELLI + ZAINO + CHECKLIST -->
-  <section class="slide" data-index="9">
-    <div class="slide-header">
-      <span class="badge">N1 · Operativo & Chiusura</span>
-      <span class="meta">Laboratorio a 3 livelli · Zaino per il 14 Dicembre</span>
-    </div>
-    <h1 class="slide-title">Scegli il tuo livello e prepara lo zaino per il 14 Dicembre</h1>
-    <div class="two-col">
-      <div class="card">
-        <h2>🪜 Laboratorio a 3 livelli</h2>
-        <ul>
-          <li><strong>Base:</strong> copia uno dei 3 casi-esempio in Docs e testa il prompt R.C.O.V.</li>
-          <li><strong>Intermedio:</strong> scrivi la Scheda ICF anonima di un tuo alunno e crea il tuo prompt R.C.O.V.</li>
-          <li><strong>Avanzato:</strong> aggiungi 2 iterazioni critiche per rifinire il risultato.</li>
-        </ul>
-        <h2 style="margin-top:16px;">🎒 Zaino per il 14 Dicembre (Incontro 2)</h2>
-        <ul>
-          <li><strong>PC portatile</strong> carico + accesso a Google Drive.</li>
-          <li><strong>1 testo reale</strong> (1–2 pagine della tua materia, privo di nomi).</li>
-        </ul>
+<ul class="chk-list"><li><span class="chk">☐</span> Ho confrontato un prompt vago con un prompt strutturato <strong>R.C.O.V.</strong> e ho applicato almeno 1 messaggio di <strong>Prompt Chaining</strong>.</li><li><span class="chk">☐</span> Capisco come usare una <strong>Skill</strong> per salvare una volta sola i miei vincoli Easy-to-Read e Privacy ICF.</li><li><span class="chk">☐</span> Ho creato su Google Drive la cartella <code>Kit_Inclusione_[Pseudonimo]</code> e salvato <code>01_Scheda_Caso_Studio_ICF</code> con <strong>zero dati sensibili</strong>.</li><li><span class="chk">☐</span> Ho fatto il controllo incrociato sulla privacy con il collega di tavolo.</li></ul>
       </div>
       <div class="card accent-card">
-        <h2>✅ Checklist finale — Incontro 1 completo</h2>
-        <ul class="chk-list">
-          <li><span class="chk">☐</span> Ho provato <strong>Gemini</strong> (foto/voce/web) applicando <strong>Zero Dati Sensibili</strong>.</li>
-          <li><span class="chk">☐</span> Ho confrontato un prompt generico con un prompt <strong>R.C.O.V.</strong></li>
-          <li><span class="chk">☐</span> Capisco cos'è una <strong>Skill</strong> per salvare una volta sola i miei vincoli inclusivi.</li>
-          <li><span class="chk">☐</span> Ho creato la cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code>.</li>
-          <li><span class="chk">☐</span> Ho salvato e validato il Doc <code>01_Scheda_Caso_Studio_ICF</code>.</li>
-        </ul>
+<h2>💡 Promemoria operativo</h2><p>Applica sempre i criteri <strong>Easy-to-Read</strong> (frasi brevi, forma attiva, font <strong>Lexend</strong>) e la <strong>Privacy ICF</strong>.</p>
       </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 1</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 1</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
-    <a class="nav-btn" href="../index.html" title="Torna all\'indice del corso" aria-label="Torna all\'indice del corso">🏠</a>
+    <a class="nav-btn" href="../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 10</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -852,13 +741,6 @@ Regole fisse da applicare sempre:
     document.body.classList.toggle('print-all');
     const isAll = document.body.classList.contains('print-all');
     document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
-  }
-  function copyBox(btn, id) {
-    const txt = document.getElementById(id).textContent;
-    navigator.clipboard?.writeText(txt);
-    const old = btn.textContent;
-    btn.textContent = '✓ Copiato!';
-    setTimeout(() => { btn.textContent = old; }, 1600);
   }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
@@ -1012,7 +894,6 @@ Regole fisse da applicare sempre:
         ta.value = template;
       });
 
-      // Gestisci eventuale pulsante copia subito dopo il <pre>
       const nextEl = pre.nextElementSibling;
       let copyBtn = null;
       if (nextEl && nextEl.classList.contains('copy-btn')) {
