@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N3c — N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book (LIM)</title>
+<title>N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,459 +25,93 @@
     --info-bg: #eff6ff;
     --info-border: #1d4ed8;
     --info-text: #1e3a8a;
-    --warn-bg: #fffbeb;
-    --warn-border: #b45309;
-    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    letter-spacing: 0.01em;
-    text-align: left;
-  }
-  .deck {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 24px 32px 96px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  body { margin: 0; font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; letter-spacing: 0.01em; text-align: left; }
+  .deck { max-width: 1320px; margin: 0 auto; padding: 24px 32px 96px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
   .slide { display: none; }
   .slide.active { display: block; animation: fadeIn 0.2s ease; }
-  body.print-all .slide {
-    display: block;
-    margin-bottom: 36px;
-    padding-bottom: 28px;
-    border-bottom: 2px dashed var(--border);
-    page-break-after: always;
-  }
+  body.print-all .slide { display: block; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 2px dashed var(--border); page-break-after: always; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-  .slide-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .badge {
-    background: var(--soft);
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .slide-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .badge { background: var(--soft); color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 700; }
   .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
-  .cover-title {
-    font-size: clamp(28px, 3.4vw, 42px);
-    color: var(--accent);
-    margin: 8px 0 10px;
-    line-height: 1.25;
-  }
-  .author-bar {
-    margin: 0 0 20px;
-    font-size: 15px;
-    color: var(--muted);
-    background: #ffffff;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    width: fit-content;
-  }
-  .slide-title {
-    font-size: clamp(23px, 2.7vw, 33px);
-    color: var(--text);
-    margin: 6px 0 20px;
-    line-height: 1.28;
-    border-left: 6px solid var(--accent);
-    padding-left: 16px;
-  }
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px;
-    align-items: stretch;
-  }
-  @media (max-width: 960px) {
-    .two-col { grid-template-columns: 1fr; }
-    .deck { padding: 16px 18px 92px; }
-  }
-  .card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
+  .cover-title { font-size: clamp(28px, 3.4vw, 42px); color: var(--accent); margin: 8px 0 10px; line-height: 1.25; }
+  .author-bar { margin: 0 0 20px; font-size: 15px; color: var(--muted); background: #ffffff; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 14px; width: fit-content; }
+  .slide-title { font-size: clamp(23px, 2.7vw, 33px); color: var(--text); margin: 6px 0 20px; line-height: 1.28; border-left: 6px solid var(--accent); padding-left: 16px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } .deck { padding: 16px 18px 92px; } }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
   .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
   .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
   .info-card { background: var(--info-bg); border-color: var(--info-border); }
-  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
 
-  .card h2 {
-    margin: 0 0 12px;
-    font-size: 19px;
-    color: var(--accent);
-    line-height: 1.3;
-  }
+  .card h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent); line-height: 1.3; }
   .bad-card h2 { color: var(--bad-text); }
   .ok-card h2 { color: var(--ok-text); }
   .info-card h2 { color: var(--info-text); }
-  .warn-card h2 { color: var(--warn-text); }
-
-  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
-  .big-text { font-size: 19px !important; font-weight: 600; }
-  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
-
-  ul, ol { margin: 0; padding-left: 22px; }
-  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
-  .toc-link {
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    font-size: inherit;
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: var(--border);
-    text-underline-offset: 3px;
-  }
+  .card p { margin: 0 0 10px; font-size: 16px; max-width: 60ch; }
+  .big-text { font-size: 18.5px !important; font-weight: 600; }
+  .small-note { font-size: 14.5px !important; color: var(--muted); margin-top: 10px !important; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { font-size: 15.5px; margin-bottom: 7px; max-width: 58ch; }
+  .toc-list li { font-size: 15px; margin-bottom: 6px; }
+  .toc-link { background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-  .inline-link {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .inline-link:hover { filter: brightness(0.85); }
-
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
-
-  .quote-box {
-    background: #ffffff;
-    border-left: 4px solid var(--muted);
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 15.5px;
-    margin-bottom: 12px;
-    color: #334155;
-  }
+  .quote-box { background: #ffffff; border-left: 4px solid var(--muted); border-radius: 8px; padding: 11px 14px; font-size: 15px; margin-bottom: 12px; color: #334155; }
   .bad-card .quote-box { border-left-color: var(--bad-border); }
-  .ok-card .quote-box { border-left-color: var(--ok-border); }
-  .accent-card .quote-box { border-left-color: var(--accent); }
-  .info-card .quote-box { border-left-color: var(--info-border); }
-
-  .clean-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-    background: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1.5px solid var(--border);
-  }
-  .clean-table th, .clean-table td {
-    padding: 9px 11px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-  }
-  .clean-table th {
-    background: #f1f5f9;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-  }
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); margin-bottom: 10px; }
+  .clean-table th, .clean-table td { padding: 7px 9px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .clean-table th { background: #f1f5f9; font-size: 13px; font-weight: 700; color: var(--text); }
   .clean-table tr:last-child td { border-bottom: none; }
-
-  .pill {
-    display: inline-block;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-right: 4px;
-  }
-  .pill-init { background: #fef3c7; color: #92400e; }
-  .pill-base { background: #dbeafe; color: #1e40af; }
-  .pill-inter { background: #e0e7ff; color: #3730a3; }
-  .pill-adv { background: #dcfce7; color: #166534; }
-
-  code {
-    background: #eef2f6;
-    padding: 2px 6px;
-    border-radius: 5px;
-    font-size: 0.9em;
-  }
-  .prompt-box {
-    background: #f1f5f9;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 12px 14px;
-    white-space: pre-wrap;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: #0f172a;
-    margin: 0 0 10px;
-  }
-  .copy-btn {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 15px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+  .fz-y { background: #fef9c3; border-left: 4px solid #eab308; }
+  .fz-g { background: #dcfce7; border-left: 4px solid #16a34a; }
+  .fz-o { background: #ffedd5; border-left: 4px solid #ea580c; }
+  .fz-p { background: #fce7f3; border-left: 4px solid #db2777; }
+  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+  .prompt-box { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.48; color: #0f172a; margin: 0 0 10px; }
+  .copy-btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Navigation bar */
-  .nav-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255,255,255,0.96);
-    border-top: 2px solid var(--border);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    z-index: 20;
-    flex-wrap: wrap;
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .nav-bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.96); border-top: 2px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 20; flex-wrap: wrap; transform: translateY(115%); opacity: 0; pointer-events: none; transition: transform 0.22s ease, opacity 0.18s ease; box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12); }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .nav-group { display: flex; align-items: center; gap: 10px; }
-  .nav-btn {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 9px 16px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .nav-btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--text); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
-  .progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    background: var(--accent);
-    transition: width 0.2s ease;
-    z-index: 30;
-  }
-  .menu-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 16px;
-    z-index: 35;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 2px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
-    transition: transform 0.14s ease, opacity 0.18s ease;
-  }
-  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .progress { position: fixed; top: 0; left: 0; height: 5px; background: var(--accent); transition: width 0.2s ease; z-index: 30; }
+  .menu-fab { position: fixed; right: 20px; bottom: 16px; z-index: 35; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media (max-width: 780px) { .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; } .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; } .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; } .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; } }
 
-  @media (max-width: 780px) {
-    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
-    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
-    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
-    .counter { font-size: 13px; min-width: 48px; }
-    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
-  }
-
-  /* Widget Prompt Personalizzabile nelle slide */
-  .prompt-customizer {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 12px;
-    margin: 0 0 12px;
-  }
-  .prompt-customizer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .prompt-customizer { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+  .prompt-customizer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
-  .prompt-reset-btn {
-    background: #fff;
-    color: var(--muted);
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
-  .prompt-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 700px) {
-    .prompt-fields { grid-template-columns: 1fr; }
-  }
+  .prompt-reset-btn { background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .prompt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
   .prompt-field { display: flex; flex-direction: column; gap: 3px; }
   .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .prompt-field input {
-    font-family: inherit;
-    font-size: 13px;
-    padding: 6px 9px;
-    border-radius: 8px;
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--text);
-  }
-  .prompt-field input:focus, .prompt-editor:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
-  }
-  .prompt-editor {
-    width: 100%;
-    min-height: 110px;
-    background: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 11px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.48;
-    color: #0f172a;
-    resize: vertical;
-  }
+  .prompt-field input { font-family: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text); }
+  .prompt-editor { width: 100%; min-height: 110px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.48; color: #0f172a; resize: vertical; }
   .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
-  /* Tasti di avanzamento rapido in fondo alle slide */
-  .slide-footer-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1.5px solid var(--border);
-  }
-  .slide-step-btn {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 12px;
-    border: 2px solid var(--border);
-    background: #ffffff;
-    color: var(--text);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
-  }
-  .slide-step-btn:hover:not(:disabled) {
-    background: #f1f5f9;
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .slide-step-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-  .slide-step-btn.primary:hover:not(:disabled) {
-    background: var(--accent);
-    filter: brightness(0.92);
-  }
+  .slide-footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1.5px solid var(--border); }
+  .slide-step-btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--border); background: #ffffff; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .slide-step-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
   .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+  @media print { .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; } .slide { display: block !important; page-break-after: always; } }
 
-  @media (max-width: 640px) {
-    .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
-    .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
-    .slide-step-counter { font-size: 12.5px; }
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
-
-  .efficacy-box {
-    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-    border: 2px solid #0d9488;
-    border-left: 6px solid #0f766e;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin: 12px 0;
-    font-size: 15.5px;
-    color: #134e4a;
-  }
+  .efficacy-box { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 2px solid #0d9488; border-left: 6px solid #0f766e; border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 15px; color: #134e4a; }
   .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
@@ -485,158 +119,287 @@
 <div class="progress" id="progress"></div>
 <main class="deck">
 
+  <!-- SLIDE 1 -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
-      <span class="badge">N3c · FOGLIA AI TAVOLI (INFANZIA &amp; PRIMARIA) · v2</span>
-      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 50 minuti</span>
+      <span class="badge">N3c · FOGLIA AI TAVOLI · v2</span>
+      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 50 minuti &nbsp;•&nbsp; Prerequisito: N3</span>
     </div>
-    <h1 class="cover-title">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</h1>
+    <h1 class="cover-title">CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
-        <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Offre un ponte comunicativo visivo immediato per bambini con <strong>bisogni comunicativi complessi</strong>, <strong>autismo non verbale o ipoverbale</strong>, <strong>ritardo del linguaggio</strong> e alunni <strong>NAI / italiano L2 emergente</strong> (3–14 anni). Trasforma anche l&#x27;angolo lettura della sezione in uno spazio realmente accessibile a tutti grazie agli <strong>In-Book</strong> e alla <strong>lettura dialogica</strong>.</p>
-        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> Nei percorsi CAA lo <strong>0% dei bambini</strong> riduce il linguaggio orale e l'<strong>89% aumenta le parole pronunciate a voce</strong>; la lettura condivisa in simboli porta fino a <strong>+7 mesi</strong>.</div>
-        <p class="small-note"><strong>Prerequisiti:</strong> N3 (Officina Multimodale)</p>
+        <h2>🎯 Un ponte comunicativo immediato (3–14 anni)</h2>
+        <p class="big-text">Sostiene bambini con autismo, ritardo del linguaggio e alunni <strong>NAI / italiano L2</strong>, rendendo l'angolo lettura accessibile a tutti.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> la CAA registra <strong>0% di calo verbale</strong> e nell'<strong>89% dei casi</strong> produce guadagni misurabili nella parola spontanea; la lettura dialogica accelera il linguaggio fino a <strong>+7 mesi</strong>.</div>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso delle slide</h2>
-        <p><strong>Strumenti:</strong> ARASAAC (<code>arasaac.org</code>), Google Slides, Cboard (<code>cboard.io</code>), AsTeRICS Grid, Google Gemini</p>
+        <h2>🧰 Strumenti e percorso delle 9 slide</h2>
+        <p><strong>Strumenti:</strong> ARASAAC, Google Slides, Cboard, Google Gemini</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO: dal racconto solo orale al mini In-Book per &quot;Samira&quot; (5–7 anni)</button></li>
-          <li><button class="toc-link" onclick="show(2)">Concetti chiave: sfatare il falso mito, Modellamento e Codice Fitzgerald</button></li>
-          <li><button class="toc-link" onclick="show(3)">Revisione critica: Human-in-the-loop</button></li>
-          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare</button></li>
-          <li><button class="toc-link" onclick="show(5)">Laboratorio passo dopo passo (50 minuti)</button></li>
-          <li><button class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button class="toc-link" onclick="show(1)">PRIMA / DOPO — Mini In-Book di 5 pagine (Samira, 5–7 anni)</button></li>
+          <li><button class="toc-link" onclick="show(2)">Tabella CAA 4×4 Fitzgerald (Infanzia) &amp; Bivio NAI (Secondaria)</button></li>
+          <li><button class="toc-link" onclick="show(3)">Falso Mito, Modellamento (ALS) e Impatto Misurato</button></li>
+          <li><button class="toc-link" onclick="show(4)">Human-in-the-loop &amp; Output Prompt Chaining (Slides + Cboard)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. (1/2) — Tabella 4×4 e Mini In-Book 5 pagine</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt Chaining (2/2) e Flusso rapido ARASAAC → Cboard</button></li>
+          <li><button class="toc-link" onclick="show(7)">Laboratorio pratico a 3 livelli (50 min)</button></li>
+          <li><button class="toc-link" onclick="show(8)">Checklist di Verifica Finale del Nodo N3c</button></li>
         </ol>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 2 -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N3c · Slide 2 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
+      <span class="badge">N3c · Slide 2 di 9</span>
+      <span class="meta">Caso 2 — Samira (5–7 anni, italiano L2 emergente)</span>
     </div>
-    <h1 class="slide-title">Confronto PRIMA e DOPO: dal racconto solo orale al mini In-Book per &quot;Samira&quot; (5–7 anni)</h1>
+    <h1 class="slide-title">PRIMA e DOPO: Mini In-Book completo in 5 pagine</h1>
     <div class="two-col">
       <div class="card bad-card">
-<h2>PRIMA — Lettura ad alta voce senza agganci visivi</h2>
-<div class="quote-box"><em>&quot;La maestra legge velocemente una fiaba dal libro senza fermarsi sulle parole nuove. Samira (6 anni, italiano L2 emergente) guarda le figure ma fatica a capire i verbi e resta in silenzio quando i compagni commentano.&quot;</em></div>
+        <h2>❌ PRIMA — Lettura veloce solo orale</h2>
+        <div class="quote-box"><em>&quot;La maestra legge velocemente una fiaba senza fermarsi sulle parole nuove. Samira guarda le figure ma fatica a capire i verbi e resta in silenzio.&quot;</em></div>
+        <ul>
+          <li>I verbi scorrono troppo veloci senza appoggio visivo stabile.</li>
+          <li>Senza domande aperte guidate dai simboli, i bambini L2 restano esclusi dal dialogo.</li>
+        </ul>
       </div>
       <div class="card ok-card">
-<h2>DOPO — Mini In-Book con simboli ARASAAC e 3 domande di Lettura Dialogica</h2>
-<p>Gemini trasforma la scena in <strong>frasi cortissime</strong> abbinate alla lista esatta dei <strong>pittogrammi ARASAAC</strong> e al colore di bordo <strong>Fitzgerald</strong>, pronte da montare in 10 minuti su Google Slides:</p>
-<table class="clean-table"><thead><tr><th>Frase della pagina</th><th>Mappatura Simboli ARASAAC + Colore Fitzgerald</th><th>Domanda di lettura dialogica (adulto indica i simboli)</th></tr></thead><tbody><tr><td><strong>&quot;LA VOLPE CERCA UNA MELA.&quot;</strong></td><td><code>volpe</code> (Arancione) + <code>cercare</code> (Verde) + <code>mela</code> (Arancione)</td><td><em>&quot;Chi c&#x27;è nel bosco? Indicalo!&quot;</em></td></tr><tr><td><strong>&quot;LA MELA È ROSSA E DOLCE.&quot;</strong></td><td><code>mela</code> (Arancione) + <code>rosso</code> (Blu) + <code>dolce</code> (Blu)</td><td><em>&quot;Com&#x27;è la mela? Ti piace?&quot;</em></td></tr><tr><td><strong>&quot;LA VOLPE DICE: GRAZIE!&quot;</strong></td><td><code>volpe</code> (Arancione) + <code>dire</code> (Verde) + <code>grazie</code> (Rosa)</td><td><em>&quot;Cosa dice la volpe all&#x27;amico?&quot;</em></td></tr></tbody></table>
+        <h2>✅ DOPO — 5 Pagine In-Book + ARASAAC + Domande</h2>
+        <table class="clean-table">
+          <thead><tr><th>Pag.</th><th>Frase (≤ 6 parole)</th><th>Simboli + Domanda</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>LA VOLPE CERCA UNA MELA.</td><td><code>volpe</code> <code>cercare</code> <code>mela</code> · <em>Chi c'è?</em></td></tr>
+            <tr><td><strong>2</strong></td><td>LA VOLPE VEDE UN ALBERO.</td><td><code>volpe</code> <code>vedere</code> <code>albero</code> · <em>Dove guarda?</em></td></tr>
+            <tr><td><strong>3</strong></td><td>LA MELA È ROSSA E DOLCE.</td><td><code>mela</code> <code>rosso</code> <code>dolce</code> · <em>Com'è?</em></td></tr>
+            <tr><td><strong>4</strong></td><td>LO SCOIATTOLO AIUTA LA VOLPE.</td><td><code>scoiattolo</code> <code>aiutare</code> · <em>Chi aiuta?</em></td></tr>
+            <tr><td><strong>5</strong></td><td>LA VOLPE DICE: GRAZIE!</td><td><code>volpe</code> <code>dire</code> <code>grazie</code> · <em>Cosa dice?</em></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 3 -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N3c · Slide 3 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
+      <span class="badge">N3c · Slide 3 di 9</span>
+      <span class="meta">Esempi svolti: Tabella 4×4 Fitzgerald (Infanzia) &amp; Bivio NAI (Secondaria)</span>
     </div>
-    <h1 class="slide-title">Concetti chiave: sfatare il falso mito, Modellamento e Codice Fitzgerald</h1>
+    <h1 class="slide-title">Tabelle CAA Pronte: Merenda/Cerchio e Laboratorio Scienze</h1>
     <div class="two-col">
       <div class="card">
-<h2>3.1 Sfatare il falso mito: &quot;Se usa i simboli smetterà di parlare?&quot;</h2>
-<p>Molti adulti temono che i pittogrammi frenino la parola orale. La ricerca clinica dimostra l&#x27;esatto contrario: <strong>la CAA sostiene e stimola il linguaggio verbale</strong> perché abbassa la frustrazione e rende visibile la struttura della frase.</p>
+        <h2>🎨 Tabella 4×4 Merenda &amp; Cerchio (Edo &amp; Samira)</h2>
+        <table class="clean-table">
+          <thead><tr><th>🟨 Persone</th><th>🟩 Azioni</th><th>🟧 Oggetti</th><th>🩷 Sociali</th></tr></thead>
+          <tbody>
+            <tr><td class="fz-y"><strong>IO</strong></td><td class="fz-g"><strong>VOGLIO</strong></td><td class="fz-o"><strong>ACQUA</strong></td><td class="fz-p"><strong>AIUTO</strong></td></tr>
+            <tr><td class="fz-y"><strong>MAESTRA</strong></td><td class="fz-g"><strong>MANGIARE</strong></td><td class="fz-o"><strong>MERENDA</strong></td><td class="fz-p"><strong>ANCORA</strong></td></tr>
+            <tr><td class="fz-y"><strong>AMICO</strong></td><td class="fz-g"><strong>ASPETTARE</strong></td><td class="fz-o"><strong>BAGNO</strong></td><td class="fz-p"><strong>BASTA</strong></td></tr>
+            <tr><td class="fz-y"><strong>NOI</strong></td><td class="fz-g"><strong>GIOCARE</strong></td><td class="fz-o"><strong>CERCHIO</strong></td><td class="fz-p"><strong>CALMO</strong></td></tr>
+          </tbody>
+        </table>
       </div>
       <div class="card soft-card">
-<h2>3.2 La regola d&#x27;oro: Aided Language Stimulation (Modellamento)</h2>
-<ul><li>Non basta appoggiare una tabella sul banco e aspettare che il bambino la usi da solo.</li><li>L&#x27;adulto <strong>indica i simboli con il dito mentre parla</strong> durante la merenda, il cerchio, il gioco e la lettura.</li><li>Il bambino impara la CAA nello stesso modo in cui impara a parlare: <strong>vedendo gli adulti usarla in contesti reali e sereni</strong>.</li></ul>
-<h2>3.3 La Chiave Colore Fitzgerald (per trovare i simboli a colpo d&#x27;occhio)</h2>
-<table class="clean-table"><thead><tr><th>Colore bordo</th><th>Categoria grammaticale</th><th>Esempi utili in sezione e in classe</th></tr></thead><tbody><tr><td><strong>🟨 Giallo</strong></td><td>Persone e pronomi</td><td><em>Io, tu, maestra, mamma, amico, Edo, Samira</em></td></tr><tr><td><strong>🟩 Verde</strong></td><td>Verbi e azioni</td><td><em>Voglio, giocare, leggere, mangiare, aspettare, finire</em></td></tr><tr><td><strong>🟧 Arancione</strong></td><td>Nomi e oggetti</td><td><em>Acqua, libro, treno, bagno, foglio, pennarello</em></td></tr><tr><td><strong>🟦 Blu</strong></td><td>Aggettivi, emozioni, stati</td><td><em>Calmo, felice, arrabbiato, rumoroso, grande, piccolo</em></td></tr><tr><td><strong>🩷 Rosa / Bianco</strong></td><td>Parole sociali e domande</td><td><em>Ciao, grazie, aiuto, basta, ancora, dove?, chi?</em></td></tr></tbody></table>
+        <h2>🔬 Bivio Secondaria — Laboratorio Scienze (Youssef NAI)</h2>
+        <table class="clean-table">
+          <thead><tr><th>🟨 Persone</th><th>🟩 Verbi</th><th>🟧 Strumenti</th><th>🩷 Autonomia</th></tr></thead>
+          <tbody>
+            <tr><td class="fz-y"><strong>IO</strong></td><td class="fz-g"><strong>OSSERVARE</strong></td><td class="fz-o"><strong>FOGLIA</strong></td><td class="fz-p"><strong>NON CAPISCO</strong></td></tr>
+            <tr><td class="fz-y"><strong>PROFESSORE</strong></td><td class="fz-g"><strong>MISURARE</strong></td><td class="fz-o"><strong>ACQUA</strong></td><td class="fz-p"><strong>RIPETI PIANO</strong></td></tr>
+            <tr><td class="fz-y"><strong>COMPAGNO</strong></td><td class="fz-g"><strong>SCRIVERE</strong></td><td class="fz-o"><strong>MICROSCOPIO</strong></td><td class="fz-p"><strong>HO FINITO</strong></td></tr>
+          </tbody>
+        </table>
+        <p class="small-note">Permette a uno studente neo-arrivato (NAI) di chiedere aiuto e partecipare al laboratorio fin dal primo giorno.</p>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 4 -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N3c · Slide 4 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
+      <span class="badge">N3c · Slide 4 di 9</span>
+      <span class="meta">Principi clinici ed efficacia misurata</span>
     </div>
-    <h1 class="slide-title">Revisione critica: Human-in-the-loop</h1>
-<div class="card">
-<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli prima di stampare la tabella o l&#x27;In-Book</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Parole ad alta frequenza di uso reale (<em>voglio, ancora, aiuto, basta</em>), frasi brevi e riquadri ben spaziati.</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Simboli troppo astratti o parole lunghe non presenti nel vocabolario quotidiano del bambino.</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Tabelle sovraffollate (all&#x27;Infanzia parti da <strong>3×3</strong> o <strong>4×4</strong> celle grandi, mai 40 simboli piccoli su un foglio!).</td></tr></tbody></table>
+    <h1 class="slide-title">Falso Mito, Modellamento (ALS) e Impatto Misurato</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>👆 La regola d'oro: Modellamento (ALS)</h2>
+        <ul>
+          <li><strong>Falso mito sfatato:</strong> i simboli non frenano la voce, la sostengono riducendo la frustrazione.</li>
+          <li><strong>Aided Language Stimulation:</strong> l'adulto <strong>indica i simboli con il dito mentre parla</strong> nei momenti reali (merenda, cerchio, gioco).</li>
+          <li><strong>Chiave Fitzgerald:</strong> 🟨 Persone · 🟩 Verbi · 🟧 Nomi · 🟦 Aggettivi · 🩷 Parole sociali.</li>
+        </ul>
+      </div>
+      <div class="card info-card">
+        <h2>📊 Perché funziona in sezione e in classe</h2>
+        <div class="efficacy-box"><strong>0% calo vocale · 89% guadagno spontaneo:</strong> le meta-analisi cliniche confermano che la CAA stimola la produzione orale invece di inibirla.</div>
+        <div class="efficacy-box"><strong>+7 mesi di progresso linguistico (3–6 anni):</strong> leggere In-Book con domande aperte e modellamento accelera vocabolario e comprensione.</div>
+      </div>
     </div>
   </section>
 
+  <!-- SLIDE 5 -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N3c · Slide 5 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
+      <span class="badge">N3c · Slide 5 di 9</span>
+      <span class="meta">Human-in-the-loop e Output del Prompt Chaining</span>
     </div>
-    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare</h1>
+    <h1 class="slide-title">Human-in-the-loop e Checklist Stampa / Cboard</h1>
     <div class="two-col">
       <div class="card">
-<h2>Prompt 1 — Tabella Comunicativa a Tema (4×4 con Chiave Colore Fitzgerald)</h2>
-<pre class="prompt-box" id="prompt_1">[R] Agisci come esperto di CAA (Comunicazione Aumentativa Alternativa) nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
-[C] Profilo anonimo: [incolla Caso-Studio, es. Samira 6 anni L2 / Edo 5 anni autismo].
+        <h2>🔍 Controllo critico prima di stampare</h2>
+        <table class="clean-table">
+          <thead><tr><th>Azione</th><th>Cosa controlli nella tabella o In-Book</th></tr></thead>
+          <tbody>
+            <tr><td><strong>✅ Tenere</strong></td><td>Parole ad alta frequenza (<em>voglio, aiuto, basta</em>), frasi brevi e riquadri spaziati.</td></tr>
+            <tr><td><strong>✏️ Riscrivere</strong></td><td>Simboli astratti o parole assenti dal lessico quotidiano del bambino.</td></tr>
+            <tr><td><strong>🗑️ Scartare</strong></td><td>Tabelle sovraffollate (all'Infanzia usa <strong>3×3</strong> o <strong>4×4</strong>, mai 40 simboli!).</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card ok-card">
+        <h2>✨ Output Prompt Chaining (In-Book Samira)</h2>
+        <ul>
+          <li><strong>11 simboli unici da scaricare su <code>arasaac.org</code>:</strong> <code>aiutare</code>, <code>albero</code>, <code>cercare</code>, <code>dire</code>, <code>dolce</code>, <code>grazie</code>, <code>mela</code>, <code>rosso</code>, <code>scoiattolo</code>, <code>vedere</code>, <code>volpe</code>.</li>
+          <li><strong>Google Slides A4:</strong> 1 pagina = 1 slide; riquadri <code>5×5 cm</code> con bordo Fitzgerald <code>4 pt</code>; testo in <strong>Lexend 24 pt MAIUSCOLO</strong>.</li>
+          <li><strong>Cboard (<code>cboard.io</code>):</strong> cartella <em>Storia Volpe</em> con sintesi vocale italiana <code>it-IT</code> attiva.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N3c · Slide 6 di 9</span>
+      <span class="meta">Prompt R.C.O.V. personalizzabili (1/2)</span>
+    </div>
+    <h1 class="slide-title">Prompt 1 (Tabella CAA 4×4) e Prompt 2 (Mini In-Book)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🎨 Prompt 1 — Tabella CAA 4×4 Fitzgerald</h2>
+        <pre class="prompt-box" id="prompt_1">[R] Agisci come esperto di CAA (Comunicazione Aumentativa Alternativa) nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Profilo anonimo: [incolla Caso-Studio, es. Samira 6 anni L2 / Edo 5 anni autismo / Youssef NAI Secondaria].
     Momento della giornata: [es. cerchio del mattino / merenda / gioco delle costruzioni / laboratorio Scienze].
 [O] Progetta una tabella CAA 4x4 (16 celle) divisa per colonne secondo la chiave colore Fitzgerald:
     4 Persone (Giallo), 4 Azioni (Verde), 4 Oggetti/Luoghi (Arancione), 4 Parole sociali/Emozioni (Rosa/Blu).
-    Per ogni cella indica l&#x27;etichetta breve in MAIUSCOLO stampato e la parola esatta da cercare su ARASAAC.
+    Per ogni cella indica l'etichetta breve in MAIUSCOLO stampato e la parola esatta da cercare su ARASAAC.
 [V] Parole concrete di uso quotidiano, zero frasi lunghe, subito pronta da montare in Google Slides.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
       <div class="card soft-card">
-<h2>Prompt 2 — Mini In-Book di 5 pagine per Lettura Dialogica (Caso Samira / Edo)</h2>
-<pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di In-Book e lettura dialogica inclusiva (3–8 anni).
+        <h2>📖 Prompt 2 — Mini In-Book di 5 pagine</h2>
+        <pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di In-Book e lettura dialogica inclusiva nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Tema della storia: [es. La volpe e la mela nel bosco / Il treno dei numeri al parco].
     Destinatario anonimo: [es. Samira 6 anni L2 / Edo 5 anni appassionato di numeri].
 [O] Scrivi un mini In-Book di 5 pagine. Per ogni pagina fornisci:
     (1) una sola frase di massimo 6 parole in forma attiva;
-    (2) l&#x27;elenco delle 3-4 parole chiave da abbinare ai pittogrammi ARASAAC con il colore Fitzgerald;
+    (2) l'elenco delle 3-4 parole chiave da abbinare ai pittogrammi ARASAAC con il colore Fitzgerald;
     (3) 1 domanda aperta semplice di lettura dialogica da porre al gruppo.
 [V] Lessico concreto, sintassi lineare Soggetto-Verbo-Complemento, zero metafore ambigue.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <section class="slide" data-index="5">
-    <div class="slide-header">
-      <span class="badge">N3c · Slide 6 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
-    </div>
-    <h1 class="slide-title">Laboratorio passo dopo passo (50 minuti)</h1>
-    <div class="two-col">
-      <div class="card">
-<ol><li><strong>Livello Base:</strong> scegli il momento della merenda o del cerchio, lancia il <strong>Prompt 1</strong> in Gemini, scarica 8–12 pittogrammi gratuiti da <code>arasaac.org</code> e montali in una griglia pulita su Google Slides con bordi colorati Fitzgerald.</li><li><strong>Livello Intermedio:</strong> usa il <strong>Prompt 2</strong> per creare un <strong>mini In-Book di 5 pagine</strong> (1 slide = 1 pagina) pronto da stampare, rilegare e leggere in cerchio col modellamento del dito.</li><li><strong>Livello Avanzato:</strong> carica la tua tabella comunicativa su <strong>Cboard</strong> (<code>cboard.io</code>, gratuito) per renderla subito <strong>parlante con sintesi vocale italiana</strong> su tablet o LIM.</li></ol>
-      </div>
-      <div class="card soft-card">
-<p>Salva il file nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code> come <code>03c_Tabella_CAA_e_InBook</code>.</p>
-      </div>
-    </div>
-  </section>
-
+  <!-- SLIDE 7 -->
   <section class="slide" data-index="6">
     <div class="slide-header">
-      <span class="badge">N3c · Slide 7 di 7</span>
-      <span class="meta">N3c — CAA: Pittogrammi ARASAAC, Tabelle Fitzgerald, Lettura Dialogica e In-Book</span>
+      <span class="badge">N3c · Slide 7 di 9</span>
+      <span class="meta">Prompt Chaining (2/2) e strumenti gratuiti</span>
     </div>
-    <h1 class="slide-title">Checklist di verifica finale</h1>
-<div class="card">
-<ul class="chk-list"><li><span class="chk">☐</span> Ho rispettato i colori della <strong>Chiave Fitzgerald</strong> e lasciato bordi e spazi puliti tra le celle.</li><li><span class="chk">☐</span> Ho incluso parole sociali fondamentali (<em>aiuto, basta, ancora, pausa</em>).</li><li><span class="chk">☐</span> Ho abbinato almeno 3 domande semplici di <strong>lettura dialogica</strong> al mini In-Book.</li><li><span class="chk">☐</span> Ho ricordato ai colleghi di sezione la regola del <strong>modellamento</strong> (indicare i simboli mentre si parla).</li></ul>
+    <h1 class="slide-title">Prompt 3 (Chaining) e Flusso ARASAAC → Slides → Cboard</h1>
+    <div class="two-col">
+      <div class="card soft-card">
+        <h2>🔁 Prompt 3 — Checklist Stampa Slides &amp; Cboard</h2>
+        <pre class="prompt-box" id="prompt_3">Ottimo lavoro. Ora prepara la lista operativa per montare il materiale in 10 minuti:
+1) Elenca in ordine alfabetico tutte le parole uniche da scaricare su arasaac.org con il colore del bordo Fitzgerald;
+2) Scrivi le 3 indicazioni di impaginazione per Google Slides A4 (dimensione celle, font Lexend e spessore bordo) e la nota per importare le etichette su Cboard (cboard.io).</pre>
+        <button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card accent-card">
+        <h2>⚡ Da Gemini alla tabella parlante in 3 passi</h2>
+        <ol>
+          <li>Cerca le parole della lista su <strong><code>arasaac.org</code></strong> (gratuito, sfondo trasparente o bianco).</li>
+          <li>Monta la griglia in <strong>Google Slides</strong> con bordi colorati Fitzgerald e font <strong>Lexend</strong>.</li>
+          <li>Carica la stessa griglia su <strong><code>cboard.io</code></strong> (gratuito) per farla parlare con voce italiana su tablet o LIM.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide" data-index="7">
+    <div class="slide-header">
+      <span class="badge">N3c · Slide 8 di 9</span>
+      <span class="meta">Laboratorio pratico ai tavoli (50 minuti)</span>
+    </div>
+    <h1 class="slide-title">Laboratorio a 3 Livelli (50 minuti)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🛠️ Cosa costruisci adesso</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Prodotto pronto per l'aula</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Base</strong></td><td>Lancia il <strong>Prompt 1</strong> (merenda/cerchio), scarica 8–12 simboli ARASAAC e monta la griglia Fitzgerald su Slides.</td></tr>
+            <tr><td><strong>Intermedio</strong></td><td>Usa il <strong>Prompt 2</strong> per impaginare un <strong>Mini In-Book di 5 pagine</strong> (1 slide = 1 pagina) pronto da rilegare.</td></tr>
+            <tr><td><strong>Avanzato</strong></td><td>Applica il <strong>Prompt 3</strong> e carica la tabella su <strong>Cboard</strong> con sintesi vocale italiana attiva.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>📁 Salvataggio e Raccordo</h2>
+        <p>Salva il lavoro nella cartella <code>Kit_Inclusione_[Pseudonimo]</code> come <strong><code>03c_Tabella_CAA_e_InBook</code></strong>.</p>
+        <ul>
+          <li><strong>Con <code>N3a</code>:</strong> usa gli stessi pittogrammi per la striscia <em>Prima → Dopo</em>.</li>
+          <li><strong>Con <code>N5</code>:</strong> condividi la tabella o l'In-Book con la famiglia via QR Code.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-index="8">
+    <div class="slide-header">
+      <span class="badge">N3c · Slide 9 di 9</span>
+      <span class="meta">Chiusura operativa del Nodo N3c</span>
+    </div>
+    <h1 class="slide-title">Checklist di Verifica Finale del Nodo N3c</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Qualità Visiva e Comunicativa</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho rispettato i colori della <strong>Chiave Fitzgerald</strong> con celle grandi e spaziate.</li>
+          <li><span class="chk">☐</span> Ho incluso parole sociali fondamentali (<em>aiuto, basta, ancora, pausa</em>).</li>
+          <li><span class="chk">☐</span> Il Mini In-Book ha 5 frasi brevi (≤ 6 parole) e 5 domande di <strong>lettura dialogica</strong>.</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ Uso in Sezione / Classe</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho condiviso con il team la regola del <strong>modellamento</strong> (indicare i simboli mentre si parla).</li>
+          <li><span class="chk">☐</span> Testi in <strong>Lexend</strong> allineati a sinistra, salvati nel Kit Drive con <strong>zero dati sensibili</strong>.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 7</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -649,7 +412,6 @@
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
   let cur = 0;
-
   function show(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
@@ -660,11 +422,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function go(delta) { show(cur + delta); }
-  function toggleAll() {
-    document.body.classList.toggle('print-all');
-    const isAll = document.body.classList.contains('print-all');
-    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
-  }
+  function toggleAll() { document.body.classList.toggle('print-all'); document.getElementById('btnAll').textContent = document.body.classList.contains('print-all') ? 'Torna a Slide LIM' : 'Vista completa / Stampa'; }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
     if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
@@ -674,190 +432,65 @@
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
-
-  const navBarEl = document.querySelector('.nav-bar');
-  const fabBtnEl = document.getElementById('btnShowNav');
-  const fabCounterEl = document.getElementById('fabCounter');
-  function setNavOpen(open) {
-    if (!navBarEl || !fabBtnEl) return;
-    navBarEl.classList.toggle('open', open);
-    fabBtnEl.classList.toggle('hidden', open);
-  }
+  const navBarEl = document.querySelector('.nav-bar'), fabBtnEl = document.getElementById('btnShowNav'), fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) { if (!navBarEl || !fabBtnEl) return; navBarEl.classList.toggle('open', open); fabBtnEl.classList.toggle('hidden', open); }
   const _origShow = show;
-  show = function(i) {
-    _origShow(i);
-    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
-  };
+  show = function(i) { _origShow(i); if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length; };
   if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setNavOpen(false);
-    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
-  });
-
-  // Protezione tastiera mentre si scrive nei campi prompt
-  document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-      if (e.key === 'Escape') {
-        document.activeElement.blur();
-      } else {
-        e.stopImmediatePropagation();
-      }
-    }
-  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNavOpen(false); if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open')); });
+  document.addEventListener('keydown', (e) => { const tag = document.activeElement?.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { if (e.key === 'Escape') document.activeElement.blur(); else e.stopImmediatePropagation(); } }, true);
 
   function copyTextRobust(text, btn) {
-    const done = () => {
-      if (!btn) return;
-      const old = btn.dataset.origLabel || btn.textContent;
-      btn.dataset.origLabel = old;
-      btn.textContent = '✓ Prompt copiato!';
-      setTimeout(() => { btn.textContent = old; }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => {
-        fallbackCopy(text); done();
-      });
-    } else {
-      fallbackCopy(text); done();
-    }
+    const done = () => { if (!btn) return; const old = btn.dataset.origLabel || btn.textContent; btn.dataset.origLabel = old; btn.textContent = '✓ Prompt copiato!'; setTimeout(() => { btn.textContent = old; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    else { fallbackCopy(text); done(); }
   }
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
-  }
+  function fallbackCopy(text) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} document.body.removeChild(ta); }
 
   function initInteractivePrompts() {
     const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
     document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
       const template = pre.textContent.trim();
       const origId = pre.id || ('promptEd_' + idx);
-
-      // Trova segnaposto unici [...] escludendo tag strutturali RCOV/RCNAF
       const rawMatches = template.match(/\[[^\]]+\]/g) || [];
       const placeholders = [];
-      rawMatches.forEach(tok => {
-        if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok);
-      });
-
-      const wrap = document.createElement('div');
-      wrap.className = 'prompt-customizer';
-
-      const bar = document.createElement('div');
-      bar.className = 'prompt-customizer-bar';
+      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+      const wrap = document.createElement('div'); wrap.className = 'prompt-customizer';
+      const bar = document.createElement('div'); bar.className = 'prompt-customizer-bar';
       bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
-
-      const resetBtn = document.createElement('button');
-      resetBtn.type = 'button';
-      resetBtn.className = 'prompt-reset-btn';
-      resetBtn.textContent = '↺ Ripristina';
-      bar.appendChild(resetBtn);
-      wrap.appendChild(bar);
-
+      const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn); wrap.appendChild(bar);
       const inputs = [];
       if (placeholders.length > 0) {
-        const fieldsDiv = document.createElement('div');
-        fieldsDiv.className = 'prompt-fields';
+        const fieldsDiv = document.createElement('div'); fieldsDiv.className = 'prompt-fields';
         placeholders.forEach((tok, fIdx) => {
-          const clean = tok.slice(1, -1);
-          const parts = clean.split(':');
-          const labelTxt = parts[0].trim();
-          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
-
-          const fWrap = document.createElement('div');
-          fWrap.className = 'prompt-field';
-          const lbl = document.createElement('label');
-          const inpId = origId + '_f_' + fIdx;
-          lbl.setAttribute('for', inpId);
-          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
-
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.id = inpId;
-          inp.placeholder = phTxt;
-          inp.dataset.token = tok;
-
-          fWrap.appendChild(lbl);
-          fWrap.appendChild(inp);
-          fieldsDiv.appendChild(fWrap);
-          inputs.push(inp);
+          const clean = tok.slice(1, -1), parts = clean.split(':'), labelTxt = parts[0].trim(), phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+          const fWrap = document.createElement('div'); fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label'); const inpId = origId + '_f_' + fIdx; lbl.setAttribute('for', inpId); lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+          const inp = document.createElement('input'); inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
+          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap); inputs.push(inp);
         });
         wrap.appendChild(fieldsDiv);
       }
-
-      const ta = document.createElement('textarea');
-      ta.className = 'prompt-editor';
-      ta.id = origId;
-      ta.value = template;
-      ta.setAttribute('aria-label', 'Prompt modificabile');
-      const lineCount = template.split('\n').length;
-      ta.rows = Math.max(4, Math.min(12, lineCount + 2));
-      wrap.appendChild(ta);
-
-      const rebuildFromInputs = () => {
-        let out = template;
-        inputs.forEach(inp => {
-          const val = inp.value.trim();
-          if (val) {
-            out = out.split(inp.dataset.token).join(val);
-          }
-        });
-        ta.value = out;
-      };
+      const ta = document.createElement('textarea'); ta.className = 'prompt-editor'; ta.id = origId; ta.value = template; ta.setAttribute('aria-label', 'Prompt modificabile');
+      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2)); wrap.appendChild(ta);
+      const rebuildFromInputs = () => { let out = template; inputs.forEach(inp => { const val = inp.value.trim(); if (val) out = out.split(inp.dataset.token).join(val); }); ta.value = out; };
       inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
-
-      resetBtn.addEventListener('click', () => {
-        inputs.forEach(inp => inp.value = '');
-        ta.value = template;
-      });
-
+      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
       const nextEl = pre.nextElementSibling;
-      let copyBtn = null;
-      if (nextEl && nextEl.classList.contains('copy-btn')) {
-        copyBtn = nextEl;
-        copyBtn.removeAttribute('onclick');
-        copyBtn.textContent = '📋 Copia prompt modificato';
-      } else {
-        copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = '📋 Copia prompt modificato';
-      }
+      let copyBtn = (nextEl && nextEl.classList.contains('copy-btn')) ? nextEl : document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.removeAttribute('onclick'); copyBtn.textContent = '📋 Copia prompt modificato';
       copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
-
-      const actDiv = document.createElement('div');
-      actDiv.className = 'prompt-actions';
-      actDiv.appendChild(copyBtn);
-      wrap.appendChild(actDiv);
-
+      const actDiv = document.createElement('div'); actDiv.className = 'prompt-actions'; actDiv.appendChild(copyBtn); wrap.appendChild(actDiv);
       pre.parentNode.replaceChild(wrap, pre);
     });
   }
   initInteractivePrompts();
-
-  // Sincronizza i tasti di navigazione in fondo alle slide
   (function initSlideFooterNav() {
-    const prevBtn = document.getElementById('btnSlidePrev');
-    const nextBtn = document.getElementById('btnSlideNext');
-    const stepCounter = document.getElementById('slideStepCounter');
+    const prevBtn = document.getElementById('btnSlidePrev'), nextBtn = document.getElementById('btnSlideNext'), stepCounter = document.getElementById('slideStepCounter');
     if (!prevBtn || !nextBtn) return;
-    function syncSlideFooter() {
-      prevBtn.disabled = (cur === 0);
-      nextBtn.disabled = (cur === slides.length - 1);
-      if (stepCounter) stepCounter.textContent = (cur + 1) + ' / ' + slides.length;
-    }
-    const prevShowFn = show;
-    show = function(i) {
-      prevShowFn(i);
-      syncSlideFooter();
-    };
-    syncSlideFooter();
+    function syncSlideFooter() { prevBtn.disabled = (cur === 0); nextBtn.disabled = (cur === slides.length - 1); if (stepCounter) stepCounter.textContent = (cur + 1) + ' / ' + slides.length; }
+    const prevShowFn = show; show = function(i) { prevShowFn(i); syncSlideFooter(); }; syncSlideFooter();
   })();
 </script>
 </body>

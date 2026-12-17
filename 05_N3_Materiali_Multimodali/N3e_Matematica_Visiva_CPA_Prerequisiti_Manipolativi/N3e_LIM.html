@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>N3e — N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi (LIM)</title>
+<title>N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi (LIM)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,459 +25,93 @@
     --info-bg: #eff6ff;
     --info-border: #1d4ed8;
     --info-text: #1e3a8a;
-    --warn-bg: #fffbeb;
-    --warn-border: #b45309;
-    --warn-text: #92400e;
   }
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-    letter-spacing: 0.01em;
-    text-align: left;
-  }
-  .deck {
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 24px 32px 96px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
+  body { margin: 0; font-family: 'Lexend', 'Atkinson Hyperlegible', Verdana, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; letter-spacing: 0.01em; text-align: left; }
+  .deck { max-width: 1320px; margin: 0 auto; padding: 24px 32px 96px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
   .slide { display: none; }
   .slide.active { display: block; animation: fadeIn 0.2s ease; }
-  body.print-all .slide {
-    display: block;
-    margin-bottom: 36px;
-    padding-bottom: 28px;
-    border-bottom: 2px dashed var(--border);
-    page-break-after: always;
-  }
+  body.print-all .slide { display: block; margin-bottom: 36px; padding-bottom: 28px; border-bottom: 2px dashed var(--border); page-break-after: always; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 
-  .slide-header {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-  .badge {
-    background: var(--soft);
-    color: var(--accent);
-    border: 2px solid var(--accent);
-    border-radius: 999px;
-    padding: 5px 14px;
-    font-size: 14px;
-    font-weight: 700;
-  }
+  .slide-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .badge { background: var(--soft); color: var(--accent); border: 2px solid var(--accent); border-radius: 999px; padding: 5px 14px; font-size: 14px; font-weight: 700; }
   .meta { font-size: 15px; color: var(--muted); font-weight: 600; }
-  .cover-title {
-    font-size: clamp(28px, 3.4vw, 42px);
-    color: var(--accent);
-    margin: 8px 0 10px;
-    line-height: 1.25;
-  }
-  .author-bar {
-    margin: 0 0 20px;
-    font-size: 15px;
-    color: var(--muted);
-    background: #ffffff;
-    border: 1.5px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 14px;
-    width: fit-content;
-  }
-  .slide-title {
-    font-size: clamp(23px, 2.7vw, 33px);
-    color: var(--text);
-    margin: 6px 0 20px;
-    line-height: 1.28;
-    border-left: 6px solid var(--accent);
-    padding-left: 16px;
-  }
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 26px;
-    align-items: stretch;
-  }
-  @media (max-width: 960px) {
-    .two-col { grid-template-columns: 1fr; }
-    .deck { padding: 16px 18px 92px; }
-  }
-  .card {
-    background: var(--card);
-    border: 2px solid var(--border);
-    border-radius: 16px;
-    padding: 22px 24px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-  }
+  .cover-title { font-size: clamp(28px, 3.4vw, 42px); color: var(--accent); margin: 8px 0 10px; line-height: 1.25; }
+  .author-bar { margin: 0 0 20px; font-size: 15px; color: var(--muted); background: #ffffff; border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 14px; width: fit-content; }
+  .slide-title { font-size: clamp(23px, 2.7vw, 33px); color: var(--text); margin: 6px 0 20px; line-height: 1.28; border-left: 6px solid var(--accent); padding-left: 16px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: stretch; }
+  @media (max-width: 960px) { .two-col { grid-template-columns: 1fr; } .deck { padding: 16px 18px 92px; } }
+  .card { background: var(--card); border: 2px solid var(--border); border-radius: 16px; padding: 22px 24px; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); }
   .soft-card { background: #f8fafc; border-color: #cbd5e1; }
   .accent-card { background: var(--soft); border-color: var(--accent); }
   .bad-card { background: var(--bad-bg); border-color: var(--bad-border); }
   .ok-card { background: var(--ok-bg); border-color: var(--ok-border); }
   .info-card { background: var(--info-bg); border-color: var(--info-border); }
-  .warn-card { background: var(--warn-bg); border-color: var(--warn-border); }
 
-  .card h2 {
-    margin: 0 0 12px;
-    font-size: 19px;
-    color: var(--accent);
-    line-height: 1.3;
-  }
+  .card h2 { margin: 0 0 12px; font-size: 19px; color: var(--accent); line-height: 1.3; }
   .bad-card h2 { color: var(--bad-text); }
   .ok-card h2 { color: var(--ok-text); }
   .info-card h2 { color: var(--info-text); }
-  .warn-card h2 { color: var(--warn-text); }
-
-  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
-  .big-text { font-size: 19px !important; font-weight: 600; }
-  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
-
-  ul, ol { margin: 0; padding-left: 22px; }
-  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
-  .toc-link {
-    background: none;
-    border: none;
-    padding: 0;
-    font-family: inherit;
-    font-size: inherit;
-    color: var(--text);
-    text-align: left;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: var(--border);
-    text-underline-offset: 3px;
-  }
+  .card p { margin: 0 0 10px; font-size: 16px; max-width: 60ch; }
+  .big-text { font-size: 18.5px !important; font-weight: 600; }
+  .small-note { font-size: 14.5px !important; color: var(--muted); margin-top: 10px !important; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { font-size: 15.5px; margin-bottom: 7px; max-width: 58ch; }
+  .toc-list li { font-size: 15px; margin-bottom: 6px; }
+  .toc-link { background: none; border: none; padding: 0; font-family: inherit; font-size: inherit; color: var(--text); text-align: left; cursor: pointer; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
-
-  .inline-link {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .inline-link:hover { filter: brightness(0.85); }
-
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
-
-  .quote-box {
-    background: #ffffff;
-    border-left: 4px solid var(--muted);
-    border-radius: 8px;
-    padding: 11px 14px;
-    font-size: 15.5px;
-    margin-bottom: 12px;
-    color: #334155;
-  }
+  .quote-box { background: #ffffff; border-left: 4px solid var(--muted); border-radius: 8px; padding: 11px 14px; font-size: 15px; margin-bottom: 12px; color: #334155; }
   .bad-card .quote-box { border-left-color: var(--bad-border); }
-  .ok-card .quote-box { border-left-color: var(--ok-border); }
-  .accent-card .quote-box { border-left-color: var(--accent); }
-  .info-card .quote-box { border-left-color: var(--info-border); }
-
-  .clean-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 15px;
-    background: #ffffff;
-    border-radius: 10px;
-    overflow: hidden;
-    border: 1.5px solid var(--border);
-  }
-  .clean-table th, .clean-table td {
-    padding: 9px 11px;
-    border-bottom: 1px solid var(--border);
-    text-align: left;
-    vertical-align: top;
-  }
-  .clean-table th {
-    background: #f1f5f9;
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--text);
-  }
+  .clean-table { width: 100%; border-collapse: collapse; font-size: 14px; background: #ffffff; border-radius: 10px; overflow: hidden; border: 1.5px solid var(--border); margin-bottom: 10px; }
+  .clean-table th, .clean-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+  .clean-table th { background: #f1f5f9; font-size: 13px; font-weight: 700; color: var(--text); }
   .clean-table tr:last-child td { border-bottom: none; }
-
-  .pill {
-    display: inline-block;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-right: 4px;
-  }
-  .pill-init { background: #fef3c7; color: #92400e; }
-  .pill-base { background: #dbeafe; color: #1e40af; }
-  .pill-inter { background: #e0e7ff; color: #3730a3; }
-  .pill-adv { background: #dcfce7; color: #166534; }
-
-  code {
-    background: #eef2f6;
-    padding: 2px 6px;
-    border-radius: 5px;
-    font-size: 0.9em;
-  }
-  .prompt-box {
-    background: #f1f5f9;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 12px 14px;
-    white-space: pre-wrap;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13.5px;
-    line-height: 1.48;
-    color: #0f172a;
-    margin: 0 0 10px;
-  }
-  .copy-btn {
-    background: var(--accent);
-    color: #fff;
-    border: none;
-    border-radius: 10px;
-    padding: 8px 15px;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-  }
+  .ten-frame td { text-align: center; font-size: 26px; padding: 14px 8px; border: 2px solid var(--accent); }
+  .bar-row { display: flex; gap: 6px; margin: 10px 0; flex-wrap: wrap; }
+  .bar-cell { flex: 1; min-width: 68px; text-align: center; padding: 10px 6px; border-radius: 8px; font-weight: 700; font-size: 15px; background: #dcfce7; border: 2px solid #15803d; color: #166534; }
+  .bar-cell.cut { background: #fee2e2; border-color: #dc2626; color: #991b1b; text-decoration: line-through; }
+  code { background: #eef2f6; padding: 2px 6px; border-radius: 5px; font-size: 0.9em; }
+  .prompt-box { background: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 12px 14px; white-space: pre-wrap; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.48; color: #0f172a; margin: 0 0 10px; }
+  .copy-btn { background: var(--accent); color: #fff; border: none; border-radius: 10px; padding: 8px 15px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Navigation bar */
-  .nav-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255,255,255,0.96);
-    border-top: 2px solid var(--border);
-    padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    z-index: 20;
-    flex-wrap: wrap;
-    transform: translateY(115%);
-    opacity: 0;
-    pointer-events: none;
-    transition: transform 0.22s ease, opacity 0.18s ease;
-    box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
-  }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .nav-bar { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.96); border-top: 2px solid var(--border); padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 20; flex-wrap: wrap; transform: translateY(115%); opacity: 0; pointer-events: none; transition: transform 0.22s ease, opacity 0.18s ease; box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12); }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .nav-group { display: flex; align-items: center; gap: 10px; }
-  .nav-btn {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 9px 16px;
-    border-radius: 10px;
-    border: 2px solid var(--border);
-    background: #fff;
-    color: var(--text);
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
+  .nav-btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 9px 16px; border-radius: 10px; border: 2px solid var(--border); background: #fff; color: var(--text); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
-  .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
+  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
-  .progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    background: var(--accent);
-    transition: width 0.2s ease;
-    z-index: 30;
-  }
-  .menu-fab {
-    position: fixed;
-    right: 20px;
-    bottom: 16px;
-    z-index: 35;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 16px;
-    border-radius: 999px;
-    border: 2px solid var(--accent);
-    background: var(--accent);
-    color: #fff;
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22);
-    transition: transform 0.14s ease, opacity 0.18s ease;
-  }
-  .menu-fab:hover { filter: brightness(0.92); transform: translateY(-1px); }
+  .progress { position: fixed; top: 0; left: 0; height: 5px; background: var(--accent); transition: width 0.2s ease; z-index: 30; }
+  .menu-fab { position: fixed; right: 20px; bottom: 16px; z-index: 35; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.22); }
   .menu-fab.hidden { opacity: 0; pointer-events: none; transform: translateY(12px); }
+  @media (max-width: 780px) { .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; } .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; } .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; } .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; } }
 
-  @media (max-width: 780px) {
-    .nav-bar { padding: 8px 10px; gap: 6px; justify-content: center; }
-    .nav-group { width: 100%; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
-    .nav-btn { font-size: 12px; padding: 6px 8px; white-space: nowrap; }
-    .nav-close-btn { min-width: 32px; padding: 6px 8px; }
-    .counter { font-size: 13px; min-width: 48px; }
-    .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
-  }
-
-  /* Widget Prompt Personalizzabile nelle slide */
-  .prompt-customizer {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 12px;
-    margin: 0 0 12px;
-  }
-  .prompt-customizer-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
+  .prompt-customizer { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 12px; margin: 0 0 12px; }
+  .prompt-customizer-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
   .prompt-hint { font-size: 12.5px; font-weight: 700; color: var(--accent); }
-  .prompt-reset-btn {
-    background: #fff;
-    color: var(--muted);
-    border: 1.5px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 4px 10px;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
-  .prompt-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 700px) {
-    .prompt-fields { grid-template-columns: 1fr; }
-  }
+  .prompt-reset-btn { background: #fff; color: var(--muted); border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .prompt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
   .prompt-field { display: flex; flex-direction: column; gap: 3px; }
   .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
-  .prompt-field input {
-    font-family: inherit;
-    font-size: 13px;
-    padding: 6px 9px;
-    border-radius: 8px;
-    border: 1.5px solid #cbd5e1;
-    background: #ffffff;
-    color: var(--text);
-  }
-  .prompt-field input:focus, .prompt-editor:focus {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.14);
-  }
-  .prompt-editor {
-    width: 100%;
-    min-height: 110px;
-    background: #ffffff;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 9px;
-    padding: 11px 12px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    font-size: 13px;
-    line-height: 1.48;
-    color: #0f172a;
-    resize: vertical;
-  }
+  .prompt-field input { font-family: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px; border: 1.5px solid #cbd5e1; background: #ffffff; color: var(--text); }
+  .prompt-editor { width: 100%; min-height: 110px; background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 9px; padding: 11px 12px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.48; color: #0f172a; resize: vertical; }
   .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
-  /* Tasti di avanzamento rapido in fondo alle slide */
-  .slide-footer-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 1.5px solid var(--border);
-  }
-  .slide-step-btn {
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 12px;
-    border: 2px solid var(--border);
-    background: #ffffff;
-    color: var(--text);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
-  }
-  .slide-step-btn:hover:not(:disabled) {
-    background: #f1f5f9;
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .slide-step-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-  .slide-step-btn.primary:hover:not(:disabled) {
-    background: var(--accent);
-    filter: brightness(0.92);
-  }
+  .slide-footer-nav { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1.5px solid var(--border); }
+  .slide-step-btn { font-family: inherit; font-size: 15px; font-weight: 700; padding: 10px 18px; border-radius: 12px; border: 2px solid var(--border); background: #ffffff; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+  .slide-step-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
   .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
   .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
+  @media print { .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav, .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; } .slide { display: block !important; page-break-after: always; } }
 
-  @media (max-width: 640px) {
-    .slide-footer-nav { margin-top: 18px; padding-top: 12px; gap: 8px; }
-    .slide-step-btn { font-size: 13.5px; padding: 9px 12px; }
-    .slide-step-counter { font-size: 12.5px; }
-  }
-  @media print {
-    .nav-bar, .progress, .copy-btn, .menu-fab, .slide-footer-nav,
-    .prompt-fields, .prompt-reset-btn, .prompt-hint { display: none !important; }
-    .slide { display: block !important; page-break-after: always; }
-    .prompt-editor { border: 1px solid #cbd5e1; }
-  }
-
-  .efficacy-box {
-    background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%);
-    border: 2px solid #0d9488;
-    border-left: 6px solid #0f766e;
-    border-radius: 12px;
-    padding: 12px 16px;
-    margin: 12px 0;
-    font-size: 15.5px;
-    color: #134e4a;
-  }
+  .efficacy-box { background: linear-gradient(135deg, #ecfdf5 0%, #eff6ff 100%); border: 2px solid #0d9488; border-left: 6px solid #0f766e; border-radius: 12px; padding: 12px 16px; margin: 12px 0; font-size: 15px; color: #134e4a; }
   .efficacy-box strong { color: #0f766e; }
 </style>
 </head>
@@ -485,164 +119,284 @@
 <div class="progress" id="progress"></div>
 <main class="deck">
 
+  <!-- SLIDE 1 -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
-      <span class="badge">N3e · NUOVA FOGLIA AI TAVOLI (INFANZIA &amp; PRIMARIA) · v2</span>
-      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 50 minuti</span>
+      <span class="badge">N3e · NUOVA FOGLIA AI TAVOLI · v2</span>
+      <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 50 minuti &nbsp;•&nbsp; Prerequisito: N3</span>
     </div>
-    <h1 class="cover-title">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</h1>
+    <h1 class="cover-title">Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
-        <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Molti bambini si bloccano in matematica <strong>prima ancora di fare il calcolo</strong>: li frenano i problemi pieni di frasi lunghe, il salto troppo rapido al simbolo astratto e la fatica di immaginare le quantità (specialmente nella <strong>discalculia evolutiva</strong>, nei <strong>DSA</strong>, nell&#x27;<strong>italiano L2</strong> e nella <strong>Scuola dell&#x27;Infanzia</strong>).</p>
-        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> La numerosità precoce ludica vale <strong>+7 mesi di progresso</strong> annuo; nelle difficoltà matematiche e discalculia la sequenza Concreto → Pittorico → Astratto raggiunge <strong>Effect Size Tau-BC = 0,996</strong> su 30 studi.</div>
-        <p class="small-note"><strong>Prerequisiti:</strong> N3 (Officina Multimodale)</p>
+        <h2>🎯 Rendere visibile la logica del numero (4–14 anni)</h2>
+        <p class="big-text">Il protocollo <strong>CPA (Concreto → Pittorico → Astratto)</strong> abbatte le barriere di discalculia, DSA e italiano L2 con <em>Ten-Frame</em> e Modello a Barre.</p>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> la sequenza CPA raggiunge <strong>Effect Size Tau-BC = 0,996</strong> nelle difficoltà matematiche; la numerosità precoce porta fino a <strong>+7 mesi</strong> di progresso annuo.</div>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso delle slide</h2>
-        <p><strong>Strumenti:</strong> Google Gemini (testo + immagini), Google Slides A4 (<em>Ten-Frame</em> e <em>Bar Model</em>), Polypad (<code>polypad.amplify.com</code>)</p>
+        <h2>🧰 Strumenti e percorso delle 9 slide</h2>
+        <p><strong>Strumenti:</strong> Google Gemini, Google Slides A4, Polypad</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Il Protocollo CPA (Concreto → Pittorico → Astratto) con l&#x27;IA</button></li>
-          <li><button class="toc-link" onclick="show(2)">Doppio Confronto PRIMA e DOPO (Infanzia/1ª Primaria + 4ª Primaria)</button></li>
-          <li><button class="toc-link" onclick="show(3)">Revisione critica: Human-in-the-loop</button></li>
-          <li><button class="toc-link" onclick="show(4)">Prompt R.C.O.V. pronti da copiare</button></li>
-          <li><button class="toc-link" onclick="show(5)">Laboratorio passo dopo passo (50 minuti)</button></li>
-          <li><button class="toc-link" onclick="show(6)">Checklist di verifica finale</button></li>
+          <li><button class="toc-link" onclick="show(1)">Il Protocollo CPA (Concreto → Pittorico → Astratto) e Impatto</button></li>
+          <li><button class="toc-link" onclick="show(2)">Esempio 1 — Infanzia/1ª Primaria: Ten-Frame (Edo &amp; Samira)</button></li>
+          <li><button class="toc-link" onclick="show(3)">Esempio 2 — 4ª Primaria: Storia-Problema CPA (Giulia)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Esempio 3 — Bivio Secondaria: Sconto 25% a Barre (Youssef/Sofia)</button></li>
+          <li><button class="toc-link" onclick="show(5)">Human-in-the-loop e Output Prompt Chaining (Scheda A4)</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. (1/2) — Storia-Problema CPA &amp; Ten-Frame</button></li>
+          <li><button class="toc-link" onclick="show(7)">Prompt Chaining (2/2) e Laboratorio pratico (50 min)</button></li>
+          <li><button class="toc-link" onclick="show(8)">Checklist di Verifica Finale del Nodo N3e</button></li>
         </ol>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 2 -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N3e · Slide 2 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
+      <span class="badge">N3e · Slide 2 di 9</span>
+      <span class="meta">Protocollo CPA e Impatto Misurato</span>
     </div>
-    <h1 class="slide-title">Il Protocollo CPA (Concreto → Pittorico → Astratto) con l&#x27;IA</h1>
+    <h1 class="slide-title">Il Protocollo CPA con l'IA e Impatto Misurato</h1>
     <div class="two-col">
       <div class="card">
-<p>L&#x27;IA non sostituisce mai la manipolazione con le mani: la <strong>prepara</strong> e costruisce il ponte visivo verso il calcolo scritto.</p>
+        <h2>🪜 Le 3 Tappe (mai saltare la prima!)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Tappa</th><th>Cosa fa l'alunno</th><th>Cosa genera Gemini</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Concreto</strong></td><td>Tocca tappi, regoli o blocchi su Polypad.</td><td>Tappetino <em>Ten-Frame</em> A4 + 3 passi.</td></tr>
+            <tr><td><strong>2. Pittorico</strong></td><td>Vede la scena e il <em>Bar Model</em>.</td><td>Storia-problema (1 dato/riga) + barre.</td></tr>
+            <tr><td><strong>3. Astratto</strong></td><td>Scrive l'operazione guidata.</td><td>Micro-step + controllo intuitivo.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card soft-card">
-<table class="clean-table"><thead><tr><th>Tappa CPA</th><th>Cosa fa il bambino sul banco</th><th>Cosa genera il docente con Google Gemini</th></tr></thead><tbody><tr><td><strong>1. C — Concreto</strong> <em>(Toccare)</em></td><td>Muove tappi, mattoncini, regoli o gettoni fisici (o blocchi su <strong>Polypad</strong>).</td><td>Tappetino <strong>Ten-Frame</strong> (griglia da 10 caselle A4) e regole del gioco manipolativo in 3 passi.</td></tr><tr><td><strong>2. P — Pittorico</strong> <em>(Vedere)</em></td><td>Osserva la scena pulita e il <strong>Modello a Barre</strong> (<em>Bar Model</em>) che mostra le parti e il tutto.</td><td><strong>Storia-Problema illustrata in 3 frasi brevi</strong> (1 dato per riga) + schema a barre + vignetta senza testo.</td></tr><tr><td><strong>3. A — Astratto</strong> <em>(Scrivere il simbolo)</em></td><td>Collega il disegno a barre all&#x27;operazione numerica (<code>4 × 12 = 48</code>) usando la linea dei numeri o la tavola pitagorica.</td><td>Schema guidato dell&#x27;operazione con controllo intuitivo del risultato (<em>&quot;Il numero finale deve essere più grande o più piccolo?&quot;</em>).</td></tr></tbody></table>
+      <div class="card info-card">
+        <h2>📊 Perché funziona in aula</h2>
+        <div class="efficacy-box"><strong>Effect Size Tau-BC = 0,996:</strong> meta-analisi su 30 studi sperimentali confermano la sequenza Concreto → Pittorico → Astratto tra gli interventi più efficaci per discalculia e difficoltà di calcolo.</div>
+        <div class="efficacy-box"><strong>+7 mesi (3–6 anni) &amp; Strong Evidence (Primaria):</strong> giochi numerici strutturati e modelli a barre costruiscono il senso del numero prima delle formule.</div>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 3 -->
   <section class="slide" data-index="2">
     <div class="slide-header">
-      <span class="badge">N3e · Slide 3 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
+      <span class="badge">N3e · Slide 3 di 9</span>
+      <span class="meta">Esempio 1 · Infanzia 5 anni / 1ª Primaria (Edo &amp; Samira)</span>
     </div>
-    <h1 class="slide-title">Doppio Confronto PRIMA e DOPO (Infanzia/1ª Primaria + 4ª Primaria)</h1>
+    <h1 class="slide-title">Infanzia / 1ª Primaria: Tappetino Ten-Frame (6 + 4 = 10)</h1>
     <div class="two-col">
       <div class="card bad-card">
-<h2>Esempio 1 — Infanzia 5 anni / 1ª Primaria (Edo &amp; Samira): &quot;Il Mercatino dei 10 Frutti&quot;</h2>
-<ul><li><strong>PRIMA (astratto e prematuro):</strong> scheda con tante addizioni in colonna <code>6 + 4 = __</code> che spaventano Samira e isolano Edo.</li><li>**DOPO (Tappetino CPA <em>Ten-Frame</em>):**</li></ul>
-<ol><li><strong>Concreto:</strong> tappetino A4 con 10 caselle grandi (<code>2 × 5</code>). Edo (appassionato di numeri) mette <strong>6 tappi rossi</strong> e Samira completa le caselle vuote con <strong>4 tappi gialli</strong> fino a riempire la cassetta da <strong>10</strong>.</li><li><strong>Pittorico:</strong> colorano insieme 6 quadrati rossi e 4 gialli sulla scheda gemella.</li><li><strong>Astratto (ponte naturale):</strong> scrivono sotto la figura <code>6 + 4 = 10</code> (<em>&quot;Gli amici del 10!&quot;</em>).</li></ol>
+        <h2>❌ PRIMA — Scheda astratta prematura</h2>
+        <div class="quote-box">Scheda fitta di addizioni in colonna <code>6 + 4 = __</code> che spaventano Samira (L2) e isolano Edo.</div>
+        <h2 style="color: var(--ok-text); margin-top: 12px;">✅ DOPO — 3 Tappe sul Mercatino dei 10 Frutti</h2>
+        <ol>
+          <li><strong>Concreto:</strong> Edo mette <strong>6 tappi rossi</strong>, Samira completa con <strong>4 tappi gialli</strong>.</li>
+          <li><strong>Pittorico:</strong> colorano 6+4 quadrati sulla scheda gemella.</li>
+          <li><strong>Astratto:</strong> scrivono sotto <code>6 + 4 = 10</code> (<em>Gli amici del 10!</em>).</li>
+        </ol>
       </div>
-      <div class="card soft-card">
-<h2>Esempio 2 — 4ª Primaria (Giulia, DSA + Discalculia): Problema del Sussidiario</h2>
-<h3>❌ PRIMA — Problema verboso del sussidiario (pieno di barriere)</h3>
-<div class="quote-box"><em>&quot;Domenica scorsa il museo paleontologico ha accolto 350 visitatori paganti, esclusi i bambini sotto i 6 anni. Nella sala centrale ci sono 4 teche di vetro che contengono 12 fossili di dinosauro ciascuna. Il custode sposta 9 fossili in laboratorio per pulirli. Quanti fossili restano esposti nella sala?&quot;</em></div>
-<p><strong>Barriere presenti:</strong> dato distrattore inutile (<code>350 visitatori</code>), negazione implicita (<code>esclusi</code>), 48 parole compatte e 2 operazioni nascoste insieme.</p>
-<h3>✅ DOPO — Storia-Problema CPA in 3 passi per Giulia</h3>
-<ol><li><strong>Testo pulito (1 dato per riga):</strong></li></ol>
-<ul><li>Nella sala ci sono <strong>4 teche</strong>.</li><li>Ogni teca contiene <strong>12 fossili</strong>.</li><li>Il custode porta via <strong>9 fossili</strong>.</li><li><strong>Domanda:</strong> quanti fossili restano nella sala?</li></ul>
-<ol><li><strong>Modello a Barre (Pittorico):</strong></li></ol>
-<ul><li><code>[ 12 ] [ 12 ] [ 12 ] [ 12 ]</code> → Totale iniziale = <strong><code>48</code> fossili</strong>.</li><li>Barra totale <code>[ 48 ]</code> con un pezzo barrato <code>[- 9 ]</code> → Parte che resta = <strong><code>?</code></strong>.</li></ul>
-<ol><li><strong>Operazione guidata (Astratto):</strong></li></ol>
-<ul><li><strong>Passo 1 (Trovo il totale):</strong> <code>12 × 4 = 48</code> <em>(usa la tavola pitagorica o i blocchi da 10+2)</em>.</li><li><strong>Passo 2 (Tolgo i fossili spostati):</strong> <code>48 − 9 = 39</code>.</li><li><strong>Controllo intuitivo:</strong> <code>39</code> è più piccolo di <code>48</code>? <strong>Sì!</strong></li></ul>
+      <div class="card ok-card">
+        <h2>🧩 Griglia Ten-Frame A4 (2 × 5)</h2>
+        <table class="clean-table ten-frame">
+          <tbody>
+            <tr><td>🔴</td><td>🔴</td><td>🔴</td><td>🔴</td><td>🔴</td></tr>
+            <tr><td>🔴</td><td>🟡</td><td>🟡</td><td>🟡</td><td>🟡</td></tr>
+          </tbody>
+        </table>
+        <p class="small-note">A colpo d'occhio (<em>subitizing</em>) il bambino vede subito che <strong>5 + 1 = 6</strong> e mancano <strong>4 caselle</strong> per arrivare a <strong>10</strong>!</p>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 4 -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N3e · Slide 4 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
+      <span class="badge">N3e · Slide 4 di 9</span>
+      <span class="meta">Esempio 2 · 4ª Primaria (Caso 3 Giulia, DSA + Discalculia)</span>
     </div>
-    <h1 class="slide-title">Revisione critica: Human-in-the-loop</h1>
-<div class="card">
-<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli sulla proposta di Gemini</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Frasi da 1 dato per riga, schema a barre coerente con l&#x27;operazione e aggancio agli interessi reali (dinosauri, trenini, frutta).</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Eventuali errori aritmetici dell&#x27;IA (verifica SEMPRE i calcoli a mano!) o passaggi troppo veloci dal concreto al simbolo.</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Dati distrattori inutili, incisi narrativi lunghi o disegni pieni di numeri confusi.</td></tr></tbody></table>
+    <h1 class="slide-title">Primaria: Storia-Problema CPA Completa (I Fossili)</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — 48 parole, distrattore &quot;350&quot; e &quot;esclusi&quot;</h2>
+        <div class="quote-box"><em>&quot;Domenica il museo ha accolto 350 visitatori, esclusi i bimbi sotto i 6 anni. Ci sono 4 teche con 12 fossili ciascuna. Il custode ne sposta 9. Quanti restano?&quot;</em></div>
+        <h2 style="color: var(--ok-text); margin-top: 12px;">✅ 1. CONCRETO (Banco / Polypad)</h2>
+        <p>Appoggia <strong>4 cartoncini-teca</strong>, metti <strong>1 regolo da 10 + 2 cubetti</strong> su ciascuno (<code>48</code>), poi togli fisicamente <strong>9 cubetti</strong>.</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ 2. PITTORICO + 3. ASTRATTO</h2>
+        <p><strong>Testo pulito (1 dato/riga):</strong> 4 teche · 12 fossili ciascuna · porta via 9 fossili · Quanti restano?</p>
+        <div class="bar-row">
+          <div class="bar-cell">12</div><div class="bar-cell">12</div><div class="bar-cell">12</div><div class="bar-cell">12</div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-cell" style="flex: 3;">Restano = 39</div><div class="bar-cell cut" style="flex: 1;">− 9</div>
+        </div>
+        <p><strong>Astratto:</strong> Passo 1: <code>12 × 4 = 48</code> · Passo 2: <code>48 − 9 = 39</code>.<br/><strong>Controllo intuitivo:</strong> <code>39</code> è più piccolo di <code>48</code>? <strong>Sì!</strong></p>
+      </div>
     </div>
   </section>
 
+  <!-- SLIDE 5 -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N3e · Slide 5 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
+      <span class="badge">N3e · Slide 5 di 9</span>
+      <span class="meta">Esempio 3 · Bivio Secondaria I grado (Youssef L2 &amp; Sofia, 2ª Media)</span>
     </div>
-    <h1 class="slide-title">Prompt R.C.O.V. pronti da copiare</h1>
+    <h1 class="slide-title">Secondaria I grado: Sconto 25% con Modello a Barre</h1>
     <div class="two-col">
       <div class="card bad-card">
-<h2>Prompt 1 — Storia-Problema CPA per la Primaria (Caso Giulia, 4ª classe)</h2>
-<pre class="prompt-box" id="prompt_1">[R] Agisci come esperto di didattica della matematica inclusiva, discalculia evolutiva e metodo CPA (Concreto-Pittorico-Astratto) nella Scuola Primaria.
-[C] Profilo anonimo: [es. Giulia, 4ª Primaria, dislessia + discalculia, ama i dinosauri].
-    Problema di partenza: [incolla il problema verboso del sussidiario].
+        <h2>❌ PRIMA — Proporzione astratta che blocca</h2>
+        <div class="quote-box"><em>&quot;Uno zaino costa 60 € e ha uno sconto del 25%. Qual è il prezzo finale?&quot;</em><br/>La formula <code>25 : 100 = x : 60</code> spaventa chi ha fragilità di calcolo o L2.</div>
+        <h2 style="color: var(--ok-text); margin-top: 12px;">✅ 1. CONCRETO (Polypad Fraction Bars)</h2>
+        <p>Prendi 1 barra intera da <strong>60 €</strong> e dividila in <strong>4 quarti uguali</strong> (perché <code>25% = 1/4</code>).</p>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ 2. BAR MODEL + 3. ASTRATTO (2 Passi)</h2>
+        <div class="bar-row">
+          <div class="bar-cell">15 €</div><div class="bar-cell">15 €</div><div class="bar-cell">15 €</div><div class="bar-cell cut">− 15 € (25%)</div>
+        </div>
+        <ul>
+          <li><strong>Passo 1 (1 quarto):</strong> <code>60 : 4 = 15 €</code> (lo sconto).</li>
+          <li><strong>Passo 2 (Prezzo finale):</strong> <code>60 − 15 = 45 €</code> (oppure <code>15 × 3 = 45 €</code>).</li>
+          <li><strong>Controllo intuitivo:</strong> con uno sconto pago meno di <code>60 €</code>? <strong>Sì, 45 €!</strong></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide" data-index="5">
+    <div class="slide-header">
+      <span class="badge">N3e · Slide 6 di 9</span>
+      <span class="meta">Human-in-the-loop e Output del Prompt Chaining</span>
+    </div>
+    <h1 class="slide-title">Human-in-the-loop e Scheda Stampabile A4 (Prompt 3)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🔍 Controllo critico (verifica SEMPRE i calcoli!)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Azione</th><th>Cosa controlli sulla bozza di Gemini</th></tr></thead>
+          <tbody>
+            <tr><td><strong>✅ Tenere</strong></td><td>1 dato per riga, barre coerenti, aggancio agli interessi.</td></tr>
+            <tr><td><strong>✏️ Riscrivere</strong></td><td>Eventuali errori di calcolo dell'IA (controlla a mano!).</td></tr>
+            <tr><td><strong>🗑️ Scartare</strong></td><td>Dati distrattori, incisi lunghi o disegni con numeri confusi.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card ok-card">
+        <h2>✨ Output Prompt Chaining (Scheda A4 Giulia)</h2>
+        <ul>
+          <li><strong>Verifica aritmetica:</strong> <code>4 × 12 = 48</code> ✓ · <code>48 − 9 = 39</code> ✓ · Inverso: <code>39 + 9 = 48</code> ✓.</li>
+          <li><strong>Riquadro 1:</strong> 4 righe pulite in <strong>Lexend 14 pt</strong> (1 numero in grassetto/riga).</li>
+          <li><strong>Riquadro 2 (Barre vuote):</strong> <code>[__][__][__][__]</code> → Totale <code>[__]</code> → Tolgo 9 → <code>[__]</code>.</li>
+          <li><strong>Riquadro 3:</strong> Passo 1 · Passo 2 · ☑ <em>Più piccolo del totale?</em></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N3e · Slide 7 di 9</span>
+      <span class="meta">Prompt R.C.O.V. personalizzabili (1/2)</span>
+    </div>
+    <h1 class="slide-title">Prompt 1 (Storia-Problema CPA) e Prompt 2 (Ten-Frame)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>📊 Prompt 1 — Storia-Problema CPA (Primaria/Secondaria)</h2>
+        <pre class="prompt-box" id="prompt_1">[R] Agisci come esperto di didattica della matematica inclusiva, discalculia evolutiva e metodo CPA (Concreto-Pittorico-Astratto) nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Profilo anonimo: [es. Giulia, 4ª Primaria, dislessia + discalculia, ama i dinosauri OPPURE Youssef/Sofia, 2ª Media, fatica con percentuali e frazioni].
+    Problema di partenza: [incolla il problema verboso del sussidiario o del libro].
 [O] Trasforma il problema in 3 tappe CPA:
     (1) CONCRETO: breve azione manipolativa sul banco con regoli, gettoni o Polypad;
     (2) PITTORICO: riscrivi il testo in 3-4 frasi brevi (1 dato per riga, zero distrattori) + disegna in testo lo schema a barre (Bar Model) + scrivi 1 prompt immagine pulito (sfondo bianco, zero testo);
-    (3) ASTRATTO: guida all&#x27;operazione in micro-step + 1 domanda di controllo intuitivo del risultato.
+    (3) ASTRATTO: guida all'operazione in micro-step + 1 domanda di controllo intuitivo del risultato.
 [V] Frasi di massimo 12 parole, forma attiva, parole chiave in grassetto, verifica con cura ogni calcolo.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
       <div class="card soft-card">
-<h2>Prompt 2 — Gioco Manipolativo <em>Ten-Frame</em> per Infanzia / 1ª Primaria (Caso Edo &amp; Samira)</h2>
-<pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di numerosità precoce (Early Numeracy) e inclusione nella fascia 4–7 anni.
-[C] Profilo anonimo: coppia di bambini di 5–6 anni (uno appassionato di numeri e sequenze, l&#x27;altra con italiano L2 emergente).
-    Obiettivo: [es. riconoscere a colpo d&#x27;occhio quantità fino a 5 (subitizing) / comporre gli amici del 10].
+        <h2>🧩 Prompt 2 — Gioco Ten-Frame (Infanzia / 1ª Primaria)</h2>
+        <pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di numerosità precoce (Early Numeracy) e inclusione nella [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
+[C] Profilo anonimo: coppia di bambini di 5–6 anni (uno appassionato di numeri e sequenze, l'altra con italiano L2 emergente).
+    Obiettivo: [es. riconoscere a colpo d'occhio quantità fino a 5 (subitizing) / comporre gli amici del 10].
 [O] Crea un gioco cooperativo sul tappeto con una griglia Ten-Frame (2x5) stampabile su foglio A4:
     (1) materiali fisici semplici (tappi, bottoni, mattoncini);
     (2) 4 regole brevissime in forma attiva;
     (3) passaggio finale dalla griglia al numero scritto.
 [V] Frasi di massimo 10 parole, zero schede meccaniche, linguaggio concreto e illustrabile.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
-  <section class="slide" data-index="5">
+  <!-- SLIDE 8 -->
+  <section class="slide" data-index="7">
     <div class="slide-header">
-      <span class="badge">N3e · Slide 6 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
+      <span class="badge">N3e · Slide 8 di 9</span>
+      <span class="meta">Prompt Chaining (2/2) e Laboratorio ai tavoli (50 min)</span>
     </div>
-    <h1 class="slide-title">Laboratorio passo dopo passo (50 minuti)</h1>
+    <h1 class="slide-title">Prompt 3 (Chaining) e Laboratorio a 3 Livelli</h1>
+    <div class="two-col">
+      <div class="card soft-card">
+        <h2>🔁 Prompt 3 — Verifica Calcoli + Scheda A4</h2>
+        <pre class="prompt-box" id="prompt_3">Controlla passo dopo passo ogni calcolo del problema appena creato e verifica che la risposta finale sia esatta al 100%.
+Poi impagina la scheda per il banco su un singolo foglio A4 diviso in 3 riquadri chiari (1. Testo pulito | 2. Disegno a Barre con spazi vuoti da compilare | 3. Operazione guidata e controllo intuitivo) pronta da copiare in Google Docs in font Lexend 14 pt.</pre>
+        <button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card">
+        <h2>🛠️ Laboratorio pratico (50 minuti)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Attività + Prodotto nel Kit Drive</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Base</strong></td><td>Lancia <strong>Prompt 1 + Prompt 3</strong> su un problema reale e impagina in <strong>Lexend 14 pt</strong> su Docs.</td></tr>
+            <tr><td><strong>Intermedio</strong></td><td>Crea su Slides un tappetino A4 <strong>Ten-Frame</strong> o una scheda <strong>Bar Model</strong> plastificabile.</td></tr>
+            <tr><td><strong>Avanzato</strong></td><td>Apri <strong>Polypad</strong> (<code>polypad.amplify.com</code>, zero login) e replica l'attività sulla LIM.</td></tr>
+          </tbody>
+        </table>
+        <p class="small-note">Salva in <code>Kit_Inclusione_[Pseudonimo]</code> come <code>03e_Matematica_Visiva_CPA</code>.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide" data-index="8">
+    <div class="slide-header">
+      <span class="badge">N3e · Slide 9 di 9</span>
+      <span class="meta">Chiusura operativa del Nodo N3e</span>
+    </div>
+    <h1 class="slide-title">Checklist di Verifica Finale del Nodo N3e</h1>
     <div class="two-col">
       <div class="card">
-<ol><li><strong>Livello Base:</strong> prendi un problema reale del sussidiario (o il caso di Giulia), lancia il <strong>Prompt 1</strong> in Gemini, verifica i calcoli e impagina la <strong>Storia-Problema CPA</strong> su Google Docs in font <strong>Lexend 14 pt</strong>.</li><li><strong>Livello Intermedio:</strong> crea su Google Slides un **tappetino A4 <em>Ten-Frame</em> (<code>2 × 5</code>)<strong> oppure una </strong>scheda *Bar Model*** plastificabile su cui il bambino può scrivere con pennarello cancellabile.</li><li><strong>Livello Avanzato:</strong> apri <strong>Polypad</strong> (<code>polypad.amplify.com</code>, gratis senza account) e replica la stessa attività con i <em>Number Frames</em> o le <em>Fraction Bars</em> sulla LIM.</li></ol>
+        <h2>✅ Sequenza CPA e Testo Pulito</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho rispettato tutte e tre le tappe <strong>Concreto → Pittorico → Astratto</strong>.</li>
+          <li><span class="chk">☐</span> Ho rimosso dati distrattori e frasi lunghe, mettendo <strong>1 solo dato per riga</strong>.</li>
+        </ul>
       </div>
-      <div class="card soft-card">
-<p>Salva il file nella cartella Drive <code>Kit_Inclusione_[Pseudonimo]</code> come <code>03e_Matematica_Visiva_CPA</code>.</p>
+      <div class="card ok-card">
+        <h2>✅ Verifica Umana e Prontezza d'Aula</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho verificato <strong>a mano</strong> ogni singolo calcolo generato da Gemini.</li>
+          <li><span class="chk">☐</span> Tappetino <em>Ten-Frame</em> o scheda <em>Bar Model</em> in <strong>Lexend 14 pt</strong> salvati con <strong>zero dati sensibili</strong>.</li>
+        </ul>
       </div>
-    </div>
-  </section>
-
-  <section class="slide" data-index="6">
-    <div class="slide-header">
-      <span class="badge">N3e · Slide 7 di 7</span>
-      <span class="meta">N3e — Matematica Visiva (CPA), Storie-Problema Illustrate e Prerequisiti Manipolativi</span>
-    </div>
-    <h1 class="slide-title">Checklist di verifica finale</h1>
-<div class="card">
-<ul class="chk-list"><li><span class="chk">☐</span> Ho rispettato tutte e tre le tappe <strong>Concreto → Pittorico → Astratto</strong>.</li><li><span class="chk">☐</span> Ho eliminato dal problema i dati distrattori e le frasi lunghe, mettendo <strong>1 solo dato per riga</strong>.</li><li><span class="chk">☐</span> Ho verificato a mano ogni singolo calcolo generato da Gemini (<em>Human-in-the-loop</em>).</li><li><span class="chk">☐</span> Lo strumento stampabile (<em>Ten-Frame</em> o <em>Bar Model</em>) è pulito e pronto per il banco.</li></ul>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 7</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 7</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 7</span>
+    <span class="counter" id="counter">1 / 9</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -655,7 +409,6 @@
 <script>
   const slides = Array.from(document.querySelectorAll('.slide'));
   let cur = 0;
-
   function show(i) {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach((s, idx) => s.classList.toggle('active', idx === cur));
@@ -666,11 +419,7 @@
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
   function go(delta) { show(cur + delta); }
-  function toggleAll() {
-    document.body.classList.toggle('print-all');
-    const isAll = document.body.classList.contains('print-all');
-    document.getElementById('btnAll').textContent = isAll ? 'Torna a Slide LIM' : 'Vista completa / Stampa';
-  }
+  function toggleAll() { document.body.classList.toggle('print-all'); document.getElementById('btnAll').textContent = document.body.classList.contains('print-all') ? 'Torna a Slide LIM' : 'Vista completa / Stampa'; }
   document.addEventListener('keydown', (e) => {
     if (document.body.classList.contains('print-all')) return;
     if (['INPUT', 'TEXTAREA', 'BUTTON'].includes(document.activeElement?.tagName) && e.key === ' ') return;
@@ -680,190 +429,65 @@
     if (e.key === 'End') show(slides.length - 1);
   });
   show(0);
-
-  const navBarEl = document.querySelector('.nav-bar');
-  const fabBtnEl = document.getElementById('btnShowNav');
-  const fabCounterEl = document.getElementById('fabCounter');
-  function setNavOpen(open) {
-    if (!navBarEl || !fabBtnEl) return;
-    navBarEl.classList.toggle('open', open);
-    fabBtnEl.classList.toggle('hidden', open);
-  }
+  const navBarEl = document.querySelector('.nav-bar'), fabBtnEl = document.getElementById('btnShowNav'), fabCounterEl = document.getElementById('fabCounter');
+  function setNavOpen(open) { if (!navBarEl || !fabBtnEl) return; navBarEl.classList.toggle('open', open); fabBtnEl.classList.toggle('hidden', open); }
   const _origShow = show;
-  show = function(i) {
-    _origShow(i);
-    if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
-  };
+  show = function(i) { _origShow(i); if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length; };
   if (fabCounterEl) fabCounterEl.textContent = (cur + 1) + ' / ' + slides.length;
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') setNavOpen(false);
-    if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
-  });
-
-  // Protezione tastiera mentre si scrive nei campi prompt
-  document.addEventListener('keydown', (e) => {
-    const tag = document.activeElement?.tagName;
-    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
-      if (e.key === 'Escape') {
-        document.activeElement.blur();
-      } else {
-        e.stopImmediatePropagation();
-      }
-    }
-  }, true);
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNavOpen(false); if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open')); });
+  document.addEventListener('keydown', (e) => { const tag = document.activeElement?.tagName; if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') { if (e.key === 'Escape') document.activeElement.blur(); else e.stopImmediatePropagation(); } }, true);
 
   function copyTextRobust(text, btn) {
-    const done = () => {
-      if (!btn) return;
-      const old = btn.dataset.origLabel || btn.textContent;
-      btn.dataset.origLabel = old;
-      btn.textContent = '✓ Prompt copiato!';
-      setTimeout(() => { btn.textContent = old; }, 1800);
-    };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => {
-        fallbackCopy(text); done();
-      });
-    } else {
-      fallbackCopy(text); done();
-    }
+    const done = () => { if (!btn) return; const old = btn.dataset.origLabel || btn.textContent; btn.dataset.origLabel = old; btn.textContent = '✓ Prompt copiato!'; setTimeout(() => { btn.textContent = old; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
+    else { fallbackCopy(text); done(); }
   }
-  function fallbackCopy(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
-    try { document.execCommand('copy'); } catch (_) {}
-    document.body.removeChild(ta);
-  }
+  function fallbackCopy(text) { const ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); } catch (_) {} document.body.removeChild(ta); }
 
   function initInteractivePrompts() {
     const STRUCTURAL = new Set(['[R]', '[C]', '[O]', '[V]', '[N]', '[A]', '[F]']);
     document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
       const template = pre.textContent.trim();
       const origId = pre.id || ('promptEd_' + idx);
-
-      // Trova segnaposto unici [...] escludendo tag strutturali RCOV/RCNAF
       const rawMatches = template.match(/\[[^\]]+\]/g) || [];
       const placeholders = [];
-      rawMatches.forEach(tok => {
-        if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok);
-      });
-
-      const wrap = document.createElement('div');
-      wrap.className = 'prompt-customizer';
-
-      const bar = document.createElement('div');
-      bar.className = 'prompt-customizer-bar';
+      rawMatches.forEach(tok => { if (!STRUCTURAL.has(tok) && !placeholders.includes(tok)) placeholders.push(tok); });
+      const wrap = document.createElement('div'); wrap.className = 'prompt-customizer';
+      const bar = document.createElement('div'); bar.className = 'prompt-customizer-bar';
       bar.innerHTML = '<span class="prompt-hint">✏️ Modifica i campi o il testo del prompt direttamente qui</span>';
-
-      const resetBtn = document.createElement('button');
-      resetBtn.type = 'button';
-      resetBtn.className = 'prompt-reset-btn';
-      resetBtn.textContent = '↺ Ripristina';
-      bar.appendChild(resetBtn);
-      wrap.appendChild(bar);
-
+      const resetBtn = document.createElement('button'); resetBtn.type = 'button'; resetBtn.className = 'prompt-reset-btn'; resetBtn.textContent = '↺ Ripristina';
+      bar.appendChild(resetBtn); wrap.appendChild(bar);
       const inputs = [];
       if (placeholders.length > 0) {
-        const fieldsDiv = document.createElement('div');
-        fieldsDiv.className = 'prompt-fields';
+        const fieldsDiv = document.createElement('div'); fieldsDiv.className = 'prompt-fields';
         placeholders.forEach((tok, fIdx) => {
-          const clean = tok.slice(1, -1);
-          const parts = clean.split(':');
-          const labelTxt = parts[0].trim();
-          const phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
-
-          const fWrap = document.createElement('div');
-          fWrap.className = 'prompt-field';
-          const lbl = document.createElement('label');
-          const inpId = origId + '_f_' + fIdx;
-          lbl.setAttribute('for', inpId);
-          lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
-
-          const inp = document.createElement('input');
-          inp.type = 'text';
-          inp.id = inpId;
-          inp.placeholder = phTxt;
-          inp.dataset.token = tok;
-
-          fWrap.appendChild(lbl);
-          fWrap.appendChild(inp);
-          fieldsDiv.appendChild(fWrap);
-          inputs.push(inp);
+          const clean = tok.slice(1, -1), parts = clean.split(':'), labelTxt = parts[0].trim(), phTxt = parts.length > 1 ? parts.slice(1).join(':').trim() : clean;
+          const fWrap = document.createElement('div'); fWrap.className = 'prompt-field';
+          const lbl = document.createElement('label'); const inpId = origId + '_f_' + fIdx; lbl.setAttribute('for', inpId); lbl.textContent = labelTxt.charAt(0).toUpperCase() + labelTxt.slice(1);
+          const inp = document.createElement('input'); inp.type = 'text'; inp.id = inpId; inp.placeholder = phTxt; inp.dataset.token = tok;
+          fWrap.appendChild(lbl); fWrap.appendChild(inp); fieldsDiv.appendChild(fWrap); inputs.push(inp);
         });
         wrap.appendChild(fieldsDiv);
       }
-
-      const ta = document.createElement('textarea');
-      ta.className = 'prompt-editor';
-      ta.id = origId;
-      ta.value = template;
-      ta.setAttribute('aria-label', 'Prompt modificabile');
-      const lineCount = template.split('\n').length;
-      ta.rows = Math.max(4, Math.min(12, lineCount + 2));
-      wrap.appendChild(ta);
-
-      const rebuildFromInputs = () => {
-        let out = template;
-        inputs.forEach(inp => {
-          const val = inp.value.trim();
-          if (val) {
-            out = out.split(inp.dataset.token).join(val);
-          }
-        });
-        ta.value = out;
-      };
+      const ta = document.createElement('textarea'); ta.className = 'prompt-editor'; ta.id = origId; ta.value = template; ta.setAttribute('aria-label', 'Prompt modificabile');
+      ta.rows = Math.max(4, Math.min(12, template.split('\n').length + 2)); wrap.appendChild(ta);
+      const rebuildFromInputs = () => { let out = template; inputs.forEach(inp => { const val = inp.value.trim(); if (val) out = out.split(inp.dataset.token).join(val); }); ta.value = out; };
       inputs.forEach(inp => inp.addEventListener('input', rebuildFromInputs));
-
-      resetBtn.addEventListener('click', () => {
-        inputs.forEach(inp => inp.value = '');
-        ta.value = template;
-      });
-
+      resetBtn.addEventListener('click', () => { inputs.forEach(inp => inp.value = ''); ta.value = template; });
       const nextEl = pre.nextElementSibling;
-      let copyBtn = null;
-      if (nextEl && nextEl.classList.contains('copy-btn')) {
-        copyBtn = nextEl;
-        copyBtn.removeAttribute('onclick');
-        copyBtn.textContent = '📋 Copia prompt modificato';
-      } else {
-        copyBtn = document.createElement('button');
-        copyBtn.type = 'button';
-        copyBtn.className = 'copy-btn';
-        copyBtn.textContent = '📋 Copia prompt modificato';
-      }
+      let copyBtn = (nextEl && nextEl.classList.contains('copy-btn')) ? nextEl : document.createElement('button');
+      copyBtn.type = 'button'; copyBtn.className = 'copy-btn'; copyBtn.removeAttribute('onclick'); copyBtn.textContent = '📋 Copia prompt modificato';
       copyBtn.addEventListener('click', () => copyTextRobust(ta.value, copyBtn));
-
-      const actDiv = document.createElement('div');
-      actDiv.className = 'prompt-actions';
-      actDiv.appendChild(copyBtn);
-      wrap.appendChild(actDiv);
-
+      const actDiv = document.createElement('div'); actDiv.className = 'prompt-actions'; actDiv.appendChild(copyBtn); wrap.appendChild(actDiv);
       pre.parentNode.replaceChild(wrap, pre);
     });
   }
   initInteractivePrompts();
-
-  // Sincronizza i tasti di navigazione in fondo alle slide
   (function initSlideFooterNav() {
-    const prevBtn = document.getElementById('btnSlidePrev');
-    const nextBtn = document.getElementById('btnSlideNext');
-    const stepCounter = document.getElementById('slideStepCounter');
+    const prevBtn = document.getElementById('btnSlidePrev'), nextBtn = document.getElementById('btnSlideNext'), stepCounter = document.getElementById('slideStepCounter');
     if (!prevBtn || !nextBtn) return;
-    function syncSlideFooter() {
-      prevBtn.disabled = (cur === 0);
-      nextBtn.disabled = (cur === slides.length - 1);
-      if (stepCounter) stepCounter.textContent = (cur + 1) + ' / ' + slides.length;
-    }
-    const prevShowFn = show;
-    show = function(i) {
-      prevShowFn(i);
-      syncSlideFooter();
-    };
-    syncSlideFooter();
+    function syncSlideFooter() { prevBtn.disabled = (cur === 0); nextBtn.disabled = (cur === slides.length - 1); if (stepCounter) stepCounter.textContent = (cur + 1) + ' / ' + slides.length; }
+    const prevShowFn = show; show = function(i) { prevShowFn(i); syncSlideFooter(); }; syncSlideFooter();
   })();
 </script>
 </body>

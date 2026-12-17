@@ -136,13 +136,13 @@
   .info-card h2 { color: var(--info-text); }
   .warn-card h2 { color: var(--warn-text); }
 
-  .card p { margin: 0 0 10px; font-size: 16.5px; max-width: 60ch; }
-  .big-text { font-size: 19px !important; font-weight: 600; }
-  .small-note { font-size: 15px !important; color: var(--muted); margin-top: 10px !important; }
+  .card p { margin: 0 0 10px; font-size: 16px; max-width: 60ch; }
+  .big-text { font-size: 18.5px !important; font-weight: 600; }
+  .small-note { font-size: 14.5px !important; color: var(--muted); margin-top: 10px !important; }
 
-  ul, ol { margin: 0; padding-left: 22px; }
-  li { font-size: 16.5px; margin-bottom: 9px; max-width: 58ch; }
-  .toc-list li { font-size: 15.5px; margin-bottom: 6px; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { font-size: 15.5px; margin-bottom: 7px; max-width: 58ch; }
+  .toc-list li { font-size: 15px; margin-bottom: 6px; }
   .toc-link {
     background: none;
     border: none;
@@ -158,14 +158,6 @@
   }
   .toc-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-  .inline-link {
-    color: var(--accent);
-    font-weight: 700;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .inline-link:hover { filter: brightness(0.85); }
-
   .chk-list { list-style: none; padding-left: 0; }
   .chk { color: var(--accent); font-weight: 700; margin-right: 6px; }
 
@@ -174,7 +166,7 @@
     border-left: 4px solid var(--muted);
     border-radius: 8px;
     padding: 11px 14px;
-    font-size: 15.5px;
+    font-size: 15px;
     margin-bottom: 12px;
     color: #334155;
   }
@@ -186,38 +178,26 @@
   .clean-table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 15px;
+    font-size: 14.5px;
     background: #ffffff;
     border-radius: 10px;
     overflow: hidden;
     border: 1.5px solid var(--border);
+    margin-bottom: 10px;
   }
   .clean-table th, .clean-table td {
-    padding: 9px 11px;
+    padding: 8px 10px;
     border-bottom: 1px solid var(--border);
     text-align: left;
     vertical-align: top;
   }
   .clean-table th {
     background: #f1f5f9;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 700;
     color: var(--text);
   }
   .clean-table tr:last-child td { border-bottom: none; }
-
-  .pill {
-    display: inline-block;
-    border-radius: 6px;
-    padding: 2px 8px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-right: 4px;
-  }
-  .pill-init { background: #fef3c7; color: #92400e; }
-  .pill-base { background: #dbeafe; color: #1e40af; }
-  .pill-inter { background: #e0e7ff; color: #3730a3; }
-  .pill-adv { background: #dcfce7; color: #166534; }
 
   code {
     background: #eef2f6;
@@ -250,7 +230,6 @@
   }
   .copy-btn:hover { filter: brightness(0.92); }
 
-  /* Navigation bar */
   .nav-bar {
     position: fixed;
     left: 0;
@@ -271,11 +250,7 @@
     transition: transform 0.22s ease, opacity 0.18s ease;
     box-shadow: 0 -6px 22px rgba(15, 23, 42, 0.12);
   }
-  .nav-bar.open {
-    transform: translateY(0);
-    opacity: 1;
-    pointer-events: auto;
-  }
+  .nav-bar.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
   .nav-group { display: flex; align-items: center; gap: 10px; }
   .nav-btn {
     font-family: inherit;
@@ -294,24 +269,10 @@
   }
   .nav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
   .nav-btn:disabled { opacity: 0.4; cursor: default; }
-  .nav-close-btn {
-    padding: 8px 12px;
-    min-width: 38px;
-    justify-content: center;
-    border-color: #cbd5e1;
-    color: var(--muted);
-  }
+  .nav-close-btn { padding: 8px 12px; min-width: 38px; justify-content: center; border-color: #cbd5e1; color: var(--muted); }
   .nav-close-btn:hover { background: #f1f5f9; color: var(--text); }
   .counter { font-size: 15px; font-weight: 700; color: var(--muted); min-width: 90px; text-align: center; }
-  .progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 5px;
-    background: var(--accent);
-    transition: width 0.2s ease;
-    z-index: 30;
-  }
+  .progress { position: fixed; top: 0; left: 0; height: 5px; background: var(--accent); transition: width 0.2s ease; z-index: 30; }
   .menu-fab {
     position: fixed;
     right: 20px;
@@ -344,7 +305,6 @@
     .menu-fab { right: 12px; bottom: 12px; padding: 8px 13px; font-size: 13px; }
   }
 
-  /* Widget Prompt Personalizzabile nelle slide */
   .prompt-customizer {
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
@@ -373,15 +333,8 @@
     cursor: pointer;
   }
   .prompt-reset-btn:hover { background: #f1f5f9; color: var(--text); }
-  .prompt-fields {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin-bottom: 10px;
-  }
-  @media (max-width: 700px) {
-    .prompt-fields { grid-template-columns: 1fr; }
-  }
+  .prompt-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+  @media (max-width: 700px) { .prompt-fields { grid-template-columns: 1fr; } }
   .prompt-field { display: flex; flex-direction: column; gap: 3px; }
   .prompt-field label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
   .prompt-field input {
@@ -413,7 +366,6 @@
   }
   .prompt-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; }
 
-  /* Tasti di avanzamento rapido in fondo alle slide */
   .slide-footer-nav {
     display: flex;
     align-items: center;
@@ -438,20 +390,9 @@
     gap: 6px;
     transition: transform 0.14s ease, background 0.14s ease, border-color 0.14s ease;
   }
-  .slide-step-btn:hover:not(:disabled) {
-    background: #f1f5f9;
-    border-color: var(--accent);
-    transform: translateY(-1px);
-  }
-  .slide-step-btn.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-  }
-  .slide-step-btn.primary:hover:not(:disabled) {
-    background: var(--accent);
-    filter: brightness(0.92);
-  }
+  .slide-step-btn:hover:not(:disabled) { background: #f1f5f9; border-color: var(--accent); transform: translateY(-1px); }
+  .slide-step-btn.primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+  .slide-step-btn.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(0.92); }
   .slide-step-btn:disabled { opacity: 0.38; cursor: default; }
   .slide-step-counter { font-size: 14px; font-weight: 700; color: var(--muted); text-align: center; }
   body.print-all .slide-footer-nav { display: none; }
@@ -475,7 +416,7 @@
     border-radius: 12px;
     padding: 12px 16px;
     margin: 12px 0;
-    font-size: 15.5px;
+    font-size: 15px;
     color: #134e4a;
   }
   .efficacy-box strong { color: #0f766e; }
@@ -485,147 +426,232 @@
 <div class="progress" id="progress"></div>
 <main class="deck">
 
+  <!-- SLIDE 1: COPERTINA -->
   <section class="slide active" data-index="0">
     <div class="slide-header">
-      <span class="badge">N3 · SPINA DORSALE · v2</span>
+      <span class="badge">N3 · SPINA DORSALE · HUB MULTI-ORDINE · v2</span>
       <span class="meta">Incontro 2 &nbsp;•&nbsp; ⏱ 1h 30 minuti (15 min Orientamento + 75 min Doppio Laboratorio)</span>
     </div>
     <h1 class="cover-title">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</h1>
     <p class="author-bar">✍️ <strong>Autore:</strong> Prof. Marco R. Cristaldi &nbsp;•&nbsp; ✨ Realizzato con l'intelligenza artificiale <strong>Google Gemini</strong></p>
     <div class="two-col">
       <div class="card accent-card">
-        <h2>🎯 Perché questo nodo serve</h2>
-        <p class="big-text">Il nodo <code>N3</code> è l&#x27;<strong>Hub Multimodale Multi-Ordine</strong> dell&#x27;Incontro 2. Invece di proporre un modello unico per tutti, apre <strong>due laboratori paralleli</strong> calibrati sull&#x27;età reale dei tuoi alunni:</p>
-        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> La lettura interattiva con immagini accelera il linguaggio fino a <strong>+7 mesi</strong> nei 3–6 anni; testo pulito + schema visivo alza la comprensione fino a <strong>Effect Size d = 1,35</strong>.</div>
-        <p class="small-note"><strong>Prerequisiti:</strong> N1 (Prompt R.C.O.V. e Casi-Studio ICF) · In raccordo diretto con N2 (Obiettivi PEI/PDP)</p>
+        <h2>🎯 Due binari paralleli calibrati sull'età</h2>
+        <p class="big-text">Il nodo <code>N3</code> apre due laboratori concreti pronti per la sezione e la classe:</p>
+        <ul>
+          <li><strong>Binario A (Infanzia e 1ª–2ª Primaria · 3–7 anni):</strong> Traccia Narrativa Visiva in 5 scene brevi + parole-simbolo + 3 domande dialogiche.</li>
+          <li><strong>Binario B (3ª–5ª Primaria e Secondaria · 8–14 anni):</strong> 2 livelli in <strong>Lexend</strong> + glossario di 5 parole + mappa a 3 livelli.</li>
+        </ul>
+        <div class="efficacy-box"><strong>📊 Impatto misurato:</strong> la lettura dialogica con immagini accelera il linguaggio fino a <strong>+7 mesi</strong> nei 3–6 anni; testo pulito + schema visivo alza la comprensione fino a <strong>Effect Size d = 1,35</strong>.</div>
       </div>
       <div class="card">
-        <h2>🧰 Strumenti e percorso delle slide</h2>
+        <h2>🧰 Strumenti e indice delle 10 slide</h2>
         <p><strong>Strumenti:</strong> Google Gemini, Google Docs (font Lexend), Google Slides</p>
         <ol class="toc-list">
-          <li><button class="toc-link" onclick="show(1)">Confronto PRIMA e DOPO — Binario A (Infanzia e 1ª–2ª Primaria)</button></li>
-          <li><button class="toc-link" onclick="show(2)">Confronto PRIMA e DOPO — Binario B (3ª–5ª Primaria e Secondaria)</button></li>
-          <li><button class="toc-link" onclick="show(3)">Regole Easy-to-Read, Tipografia Lexend e Evidenze Scientifiche</button></li>
-          <li><button class="toc-link" onclick="show(4)">Revisione Critica: Human-in-the-loop</button></li>
-          <li><button class="toc-link" onclick="show(5)">Prompt R.C.O.V. Pronti (Binario A, Binario B e Prompt Chaining) (1/2)</button></li>
-          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. Pronti (Binario A, Binario B e Prompt Chaining) (2/2)</button></li>
-          <li><button class="toc-link" onclick="show(7)">Laboratorio a 3 Livelli (75 min) e Bussola verso le 5 Foglie (`N3a`–`N3e`)</button></li>
-          <li><button class="toc-link" onclick="show(8)">Checklist di Verifica Finale del Nodo N3</button></li>
+          <li><button class="toc-link" onclick="show(1)">PRIMA / DOPO — Binario A (Infanzia · Edo &amp; Samira)</button></li>
+          <li><button class="toc-link" onclick="show(2)">PRIMA / DOPO — Binario B Primaria (Giulia · I fossili)</button></li>
+          <li><button class="toc-link" onclick="show(3)">PRIMA / DOPO — Binario B Secondaria (Youssef &amp; Sofia · Fotosintesi)</button></li>
+          <li><button class="toc-link" onclick="show(4)">Regole Easy-to-Read, Tipografia Lexend e Impatto Misurato</button></li>
+          <li><button class="toc-link" onclick="show(5)">Revisione Human-in-the-loop &amp; Output del Prompt Chaining</button></li>
+          <li><button class="toc-link" onclick="show(6)">Prompt R.C.O.V. Pronti — Binario A e Binario B (1/2)</button></li>
+          <li><button class="toc-link" onclick="show(7)">Prompt Chaining (2/2) e Impaginazione Docs/Slides</button></li>
+          <li><button class="toc-link" onclick="show(8)">Laboratorio a 3 Livelli (75 min) e Bussola 5 Foglie (N3a–N3e)</button></li>
+          <li><button class="toc-link" onclick="show(9)">Checklist di Verifica Finale del Nodo N3</button></li>
         </ol>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 2: BINARIO A INFANZIA -->
   <section class="slide" data-index="1">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 2 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 2 di 10</span>
+      <span class="meta">Binario A · Scuola dell'Infanzia e 1ª–2ª Primaria (3–7 anni)</span>
     </div>
-    <h1 class="slide-title">Confronto PRIMA e DOPO — Binario A (Infanzia e 1ª–2ª Primaria)</h1>
-    <div class="two-col">
-      <div class="card">
-<p>Osserva come prepari in 2 minuti una storia inclusiva per il cerchio con <strong>Edo</strong> (5 anni, autismo liv. 1, ama i numeri) e <strong>Samira</strong> (5–6 anni, italiano L2 emergente).</p>
-      </div>
-      <div class="card soft-card">
-<h2>PRIMA — Racconto orale lungo e improvvisato (da evitare)</h2>
-<div class="quote-box"><em>&quot;Bambini, oggi parliamo dell&#x27;autunno perché quando le giornate si accorciano gli animaletti del bosco, che d&#x27;inverno altrimenti resterebbero senza provviste, devono darsi da fare insieme senza litigare per raccogliere le ghiande prima del freddo.&quot;</em></div>
-<ul><li>Contiene <strong>35 parole</strong> in un solo respiro con subordinate e forme astratte.</li><li><strong>Samira</strong> perde il significato delle parole senza appoggi visivi.</li><li><strong>Edo</strong> fatica a prevedere quanto dura il racconto e quando tocca a lui parlare.</li></ul>
-<h2>DOPO — Traccia Narrativa Visiva in 5 Scene + Lettura Dialogica</h2>
-<p><strong>Titolo per il cerchio:</strong> <em>Le 5 Stazioni di Riccio Lino nel bosco</em></p>
-<ol><li><strong>Scena 1:</strong> <strong>Riccio Lino</strong> apre la mappa numero <strong>1</strong>. <em>(Simboli: <code>riccio</code>, <code>mappa</code>, <code>uno</code>)</em></li><li><strong>Scena 2:</strong> Alla stazione <strong>2</strong> raccoglie <strong>due foglie gialle</strong>. <em>(Simboli: <code>due</code>, <code>foglia</code>, <code>giallo</code>)</em></li><li><strong>Scena 3:</strong> Alla stazione <strong>3</strong> aspetta l&#x27;amico <strong>Scoiattolo</strong>. <em>(Simboli: <code>tre</code>, <code>aspettare</code>, <code>scoiattolo</code>)</em></li><li><strong>Scena 4:</strong> Alla stazione <strong>4</strong> contano insieme <strong>quattro ghiande</strong>. <em>(Simboli: <code>quattro</code>, <code>contare</code>, <code>ghianda</code>)</em></li><li><strong>Scena 5:</strong> Alla stazione <strong>5</strong> fanno merenda nella <strong>tana calda</strong>. <em>(Simboli: <code>cinque</code>, <code>mangiare</code>, <code>casa</code>)</em></li></ol>
-<p><strong>3 Domande aperte di Lettura Dialogica per la sezione:</strong></p>
-<ul><li><em>&quot;Chi arriva alla stazione numero 3 insieme a Riccio Lino?&quot;</em> (indicando l&#x27;immagine)</li><li><em>&quot;Quante ghiande contiamo insieme con le dita nella scena 4?&quot;</em></li><li><em>&quot;Quale amico chiami tu per fare merenda nella tana?&quot;</em></li></ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="slide" data-index="2">
-    <div class="slide-header">
-      <span class="badge">N3 · Slide 3 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
-    </div>
-    <h1 class="slide-title">Confronto PRIMA e DOPO — Binario B (3ª–5ª Primaria e Secondaria)</h1>
+    <h1 class="slide-title">PRIMA e DOPO — Binario A: Edo (5 anni) e Samira (5–6 anni)</h1>
     <div class="two-col">
       <div class="card bad-card">
-<p>Osserva l&#x27;adattamento di una pagina del sussidiario di Scienze (<em>I fossili e i dinosauri</em>) per <strong>Giulia</strong> (4ª Primaria, dislessia + discalculia, appassionata di dinosauri).</p>
+        <h2>❌ PRIMA — Racconto orale lungo e improvvisato</h2>
+        <div class="quote-box"><em>&quot;Bambini, oggi parliamo dell'autunno perché quando le giornate si accorciano gli animaletti del bosco, che d'inverno altrimenti resterebbero senza provviste, devono darsi da fare insieme senza litigare per raccogliere le ghiande prima del freddo.&quot;</em></div>
+        <ul>
+          <li><strong>35 parole in un solo respiro</strong> con subordinate e concetti astratti.</li>
+          <li><strong>Samira (L2)</strong> perde il significato senza appoggi visivi concreti.</li>
+          <li><strong>Edo (autismo liv. 1)</strong> fatica a prevedere la durata del racconto e il proprio turno di parola.</li>
+        </ul>
       </div>
-      <div class="card soft-card">
-<h2>PRIMA — Paragrafo denso del sussidiario (testo giustificato e passivo)</h2>
-<div class="quote-box"><em>&quot;I resti organici degli organismi vissuti in ere geologiche remote, qualora vengano rapidamente ricoperti da strati di sedimenti fangosi che ne impediscono la decomposizione, subiscono nel corso di milioni di anni un lento processo di mineralizzazione denominato fossilizzazione.&quot;</em></div>
-<h2>DOPO — Adattamento Multi-Livello in Font Lexend + Glossario + Mappa</h2>
-<p><strong>A. Livello Base — Alta Leggibilità (stessi contenuti della classe · Lexend 13–14 pt):</strong></p>
-<div class="quote-box"><strong>Come nasce un fossile di dinosauro?</strong><br/>Milioni di anni fa un <strong>dinosauro</strong> muore vicino a un fiume.<br/>Il <strong>fango</strong> copre subito le sue ossa e le protegge dall&#x27;aria.<br/>Con il tempo il fango diventa <strong>roccia dura</strong> intorno allo scheletro.<br/>I minerali trasformano lentamente le ossa in <strong>pietra</strong>: nasce così un <strong>fossile</strong>.</div>
-<p><strong>B. Livello Essenziale — 5 Nuclei Fondanti (ideale anche per L2 / NAI e audio <code>N5</code>):</strong></p>
-<ol><li>I <strong>fossili</strong> sono resti di animali o piante molto antichi trasformati in pietra.</li><li>Il <strong>fango</strong> copre lo scheletro del dinosauro subito dopo la morte.</li><li>In milioni di anni gli strati di fango diventano <strong>roccia</strong>.</li><li>Il <strong>paleontologo</strong> scava la roccia con pennelli e piccoli attrezzi.</li><li>I fossili mostrano <strong>come vivevano</strong> i dinosauri sulla Terra.</li></ol>
-<p><strong>C. Mini-Glossario Illustrabile:</strong></p>
-<ul><li><strong>Sedimento:</strong> strato di fango o sabbia che si posa sul fondo, come la sabbia in un secchiello d&#x27;acqua.</li><li><strong>Paleontologo:</strong> lo scienziato che cerca e studia i fossili antichi, come un detective della preistoria.</li></ul>
-<p><strong>D. Mappa Gerarchica a 3 Livelli pronta per Google Slides:</strong></p>
-<ul><li><strong>Livello 1 (Centro):</strong> <code>I FOSSILI</code></li><li><strong>Livello 2 (3 Rami):</strong> <code>1. Come si formano</code> · <code>2. Chi li studia</code> · <code>3. Cosa ci raccontano</code></li><li><strong>Livello 3 (Parole-gancio):</strong> <code>Ossa → Fango → Roccia</code> · <code>Paleontologo + scavo</code> · <code>Forma e cibo dei dinosauri</code></li></ul>
+      <div class="card ok-card">
+        <h2>✅ DOPO — Traccia Visiva in 5 Scene + Lettura Dialogica</h2>
+        <p><strong>Titolo:</strong> <em>Le 5 Stazioni di Riccio Lino nel bosco</em></p>
+        <ol>
+          <li><strong>Scena 1:</strong> <strong>Riccio Lino</strong> apre la mappa numero <strong>1</strong>. <em>(<code>riccio</code>, <code>mappa</code>, <code>uno</code>)</em></li>
+          <li><strong>Scena 2:</strong> Alla stazione <strong>2</strong> raccoglie <strong>due foglie gialle</strong>. <em>(<code>due</code>, <code>foglia</code>, <code>giallo</code>)</em></li>
+          <li><strong>Scena 3:</strong> Alla stazione <strong>3</strong> aspetta l'amico <strong>Scoiattolo</strong>. <em>(<code>tre</code>, <code>aspettare</code>, <code>scoiattolo</code>)</em></li>
+          <li><strong>Scena 4:</strong> Alla stazione <strong>4</strong> contano <strong>quattro ghiande</strong>. <em>(<code>quattro</code>, <code>contare</code>, <code>ghianda</code>)</em></li>
+          <li><strong>Scena 5:</strong> Alla stazione <strong>5</strong> fanno merenda nella <strong>tana calda</strong>. <em>(<code>cinque</code>, <code>mangiare</code>, <code>casa</code>)</em></li>
+        </ol>
+        <p class="small-note"><strong>3 Domande dialogiche:</strong> &quot;Chi arriva alla stazione 3?&quot; · &quot;Quante ghiande contiamo con le dita?&quot; · &quot;Quale amico chiami nella tana?&quot;</p>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 3: BINARIO B PRIMARIA -->
+  <section class="slide" data-index="2">
+    <div class="slide-header">
+      <span class="badge">N3 · Slide 3 di 10</span>
+      <span class="meta">Binario B · Scuola Primaria (4ª classe · Caso Giulia, DSA misto)</span>
+    </div>
+    <h1 class="slide-title">PRIMA e DOPO — Binario B Primaria: I fossili e i dinosauri</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Paragrafo denso del sussidiario</h2>
+        <div class="quote-box"><em>&quot;I resti organici degli organismi vissuti in ere geologiche remote, qualora vengano rapidamente ricoperti da strati di sedimenti fangosi che ne impediscono la decomposizione, subiscono nel corso di milioni di anni un lento processo di mineralizzazione denominato fossilizzazione.&quot;</em></div>
+        <h2 style="color: var(--ok-text); margin-top: 14px;">✅ DOPO — A. Livello Base (Lexend 14 pt)</h2>
+        <div class="quote-box" style="border-left-color: var(--ok-border);">
+          <strong>Come nasce un fossile di dinosauro?</strong><br/>
+          Milioni di anni fa un <strong>dinosauro</strong> muore vicino a un fiume.<br/>
+          Il <strong>fango</strong> copre subito le sue ossa e le protegge dall'aria.<br/>
+          Con il tempo il fango diventa <strong>roccia dura</strong> intorno allo scheletro.<br/>
+          I minerali trasformano le ossa in <strong>pietra</strong>: nasce un <strong>fossile</strong>.
+        </div>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — B. 5 Nuclei · C. Glossario (5 parole) · D. Mappa</h2>
+        <p><strong>B. 5 Nuclei Essenziali:</strong> (1) Fossili = resti in pietra · (2) Fango copre ossa · (3) Fango diventa roccia · (4) Paleontologo scava · (5) Mostra come vivevano i dinosauri.</p>
+        <p><strong>C. Mini-Glossario (5 parole concrete):</strong></p>
+        <ul>
+          <li><strong>Sedimento:</strong> fango o sabbia sul fondo (come nel secchiello d'acqua).</li>
+          <li><strong>Paleontologo:</strong> scienziato detective dei fossili antichi.</li>
+          <li><strong>Fossilizzazione:</strong> viaggio che trasforma ossa o foglie in pietra.</li>
+          <li><strong>Mineralizzazione:</strong> minerali che riempiono le ossa come gesso in uno stampo.</li>
+          <li><strong>Era geologica:</strong> tempo lunghissimo nella storia della Terra.</li>
+        </ul>
+        <p><strong>D. Mappa 3 Livelli:</strong> <code>I FOSSILI</code> → <code>1. Formazione</code> (Ossa→Fango→Roccia) · <code>2. Chi li studia</code> (Paleontologo) · <code>3. Cosa raccontano</code> (Forma e cibo).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: BINARIO B SECONDARIA -->
   <section class="slide" data-index="3">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 4 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 4 di 10</span>
+      <span class="meta">Binario B · Bivio Secondaria di I grado (Caso 4 — Youssef L2 e Sofia)</span>
     </div>
-    <h1 class="slide-title">Regole Easy-to-Read, Tipografia Lexend e Evidenze Scientifiche</h1>
-<div class="card">
-<table class="clean-table"><thead><tr><th>Regole Linguistiche (Easy-to-Read)</th><th>Regole Grafiche e Visive (DSA / UDL)</th></tr></thead><tbody><tr><td><strong>Frasi brevi:</strong> 6–8 parole all&#x27;Infanzia; 10–14 parole a Primaria e Medie.</td><td><strong>Font Lexend</strong> (gratuito su Docs e Slides), misura <strong>13–14 pt</strong>.</td></tr><tr><td><strong>Forma attiva:</strong> Soggetto + Verbo + Complemento in ordine diretto.</td><td><strong>Allineamento a sinistra</strong> (elimina sempre il testo giustificato).</td></tr><tr><td><strong>Forma affermativa diretta:</strong> zero doppie negazioni e zero incisi lunghi.</td><td><strong>Interlinea 1,5</strong>, righe corte e <strong>parole chiave in grassetto</strong>.</td></tr><tr><td><strong>Titoletti a domanda:</strong> anticipano subito l&#x27;idea principale del paragrafo.</td><td><strong>1 mappa pulita</strong> a 3 livelli con colori fissi per ramo in Slides.</td></tr></tbody></table>
+    <h1 class="slide-title">PRIMA e DOPO — Binario B Secondaria: La fotosintesi clorofilliana</h1>
+    <div class="two-col">
+      <div class="card bad-card">
+        <h2>❌ PRIMA — Libro di Scienze (38 parole, passivo)</h2>
+        <div class="quote-box"><em>&quot;La fotosintesi clorofilliana è il processo biochimico mediante il quale gli organismi autotrofi, utilizzando l'energia luminosa catturata dalla clorofilla contenuta nei cloroplasti, convertono sostanze inorganiche quali acqua e anidride carbonica in glucosio, liberando ossigeno nell'atmosfera.&quot;</em></div>
+        <h2 style="color: var(--ok-text); margin-top: 14px;">✅ DOPO — A. Livello Base (Lexend 13 pt)</h2>
+        <div class="quote-box" style="border-left-color: var(--ok-border);">
+          <strong>Come producono il cibo le piante?</strong><br/>
+          Le piante preparano il proprio cibo con la <strong>fotosintesi</strong>.<br/>
+          Le radici assorbono <strong>acqua</strong>; le foglie catturano <strong>anidride carbonica</strong>.<br/>
+          La <strong>clorofilla</strong> raccoglie l'energia della <strong>luce solare</strong>.<br/>
+          La pianta produce <strong>glucosio</strong> e libera <strong>ossigeno</strong> nell'aria.
+        </div>
+      </div>
+      <div class="card ok-card">
+        <h2>✅ DOPO — B. 5 Nuclei · C. Glossario · D. Mappa Slides</h2>
+        <p><strong>B. 5 Nuclei Essenziali (ripasso L2 / orale <code>E_B</code>):</strong></p>
+        <ol>
+          <li>La <strong>fotosintesi</strong> crea il nutrimento della pianta.</li>
+          <li>Servono 3 ingredienti: <strong>acqua</strong>, <strong>CO₂</strong> e <strong>luce</strong>.</li>
+          <li>La <strong>clorofilla</strong> verde cattura la luce del sole.</li>
+          <li>La pianta produce <strong>glucosio</strong> per crescere.</li>
+          <li>Le foglie rilasciano <strong>ossigeno</strong> nell'aria.</li>
+        </ol>
+        <p><strong>C. Glossario chiave:</strong> <strong>Autotrofo</strong> (fabbrica il cibo da solo) · <strong>Clorofilla</strong> (pannello solare verde) · <strong>Cloroplasto</strong> ("cucina" della cellula) · <strong>CO₂</strong> · <strong>Glucosio</strong>.</p>
+        <p><strong>D. Mappa 3 Livelli:</strong> <code>LA FOTOSINTESI</code> → <code>1. Entra</code> (Acqua+CO₂+Luce) · <code>2. Dove</code> (Foglie+Clorofilla) · <code>3. Esce</code> (Glucosio+Ossigeno).</p>
+      </div>
     </div>
   </section>
 
+  <!-- SLIDE 5: REGOLE EASY-TO-READ E IMPATTO -->
   <section class="slide" data-index="4">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 5 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 5 di 10</span>
+      <span class="meta">Standard Easy-to-Read, Tipografia Lexend e Impatto Misurato</span>
     </div>
-    <h1 class="slide-title">Revisione Critica: Human-in-the-loop</h1>
+    <h1 class="slide-title">Regole Easy-to-Read, Tipografia Lexend e Impatto Misurato</h1>
     <div class="two-col">
       <div class="card">
-<p>Controlla sempre il materiale generato da Gemini prima di stamparlo o proiettarlo:</p>
+        <h2>📐 Le 8 regole operative da applicare sempre</h2>
+        <table class="clean-table">
+          <thead><tr><th>Regole Linguistiche</th><th>Regole Grafiche (DSA / UDL)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Frasi brevi:</strong> 6–8 parole (Infanzia); 10–14 (Primaria/Medie).</td><td><strong>Font Lexend</strong> su Docs e Slides, misura <strong>13–14 pt</strong>.</td></tr>
+            <tr><td><strong>Forma attiva:</strong> Soggetto + Verbo + Complemento.</td><td><strong>Allineamento a sinistra</strong> (mai testo giustificato).</td></tr>
+            <tr><td><strong>Forma affermativa:</strong> zero doppie negazioni.</td><td><strong>Interlinea 1,5</strong> e <strong>parole chiave in grassetto</strong>.</td></tr>
+            <tr><td><strong>Titoletti a domanda:</strong> anticipano l'idea chiave.</td><td><strong>1 mappa pulita</strong> a 3 livelli con colori fissi.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card soft-card">
-<table class="clean-table"><thead><tr><th>Azione</th><th>Cosa controlli nella bozza di Gemini</th></tr></thead><tbody><tr><td><strong>✅ Tenere</strong></td><td>Scene numerate brevi, titoletti a domanda, esempi concreti vicini all&#x27;esperienza dei bambini e albero della mappa.</td></tr><tr><td><strong>✏️ Riscrivere</strong></td><td>Verbi rimasti al passivo (<em>viene formato</em>), vocaboli astratti nel glossario o domande chiuse che ammettono solo &quot;sì/no&quot;.</td></tr><tr><td><strong>🗑️ Scartare</strong></td><td>Imprecisioni scientifiche o storiche (<em>allucinazioni</em>), metafore ambigue per bambini nello spettro autistico e rami superflui nella mappa.</td></tr></tbody></table>
+      <div class="card info-card">
+        <h2>📊 Perché questo metodo funziona in aula</h2>
+        <div class="efficacy-box"><strong>+7 mesi di progresso linguistico (3–6 anni):</strong> leggere storie brevi con immagini e domande aperte accelera comunicazione e vocabolario nei bambini piccoli.</div>
+        <div class="efficacy-box"><strong>Effect Size fino a d = 1,35 (Dual Coding):</strong> unire testo essenziale pulito e schema visivo coerente moltiplica comprensione e ricordo rispetto al solo testo denso.</div>
+        <div class="efficacy-box"><strong>Riduzione del crowding visivo:</strong> font ad alta distinguibilità (Lexend), interlinea 1,5 e allineamento a sinistra migliorano fluenza e riducono l'affaticamento nella dislessia.</div>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 6: HUMAN-IN-THE-LOOP + OUTPUT PROMPT CHAINING -->
   <section class="slide" data-index="5">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 6 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 6 di 10</span>
+      <span class="meta">Controllo qualità docente e risultato del 2° messaggio</span>
     </div>
-    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Binario A, Binario B e Prompt Chaining) (1/2)</h1>
+    <h1 class="slide-title">Human-in-the-loop e Output del Prompt Chaining (Prompt C)</h1>
     <div class="two-col">
       <div class="card">
-<h2>Prompt A — Binario Infanzia e 1ª–2ª Primaria: Storia Visiva in 5 Scene + Lettura Dialogica</h2>
+        <h2>🔍 Griglia di Revisione Human-in-the-loop</h2>
+        <table class="clean-table">
+          <thead><tr><th>Azione</th><th>Cosa controlli nella bozza di Gemini</th></tr></thead>
+          <tbody>
+            <tr><td><strong>✅ Tenere</strong></td><td>Scene numerate brevi, titoletti a domanda, esempi concreti vicini all'esperienza e albero della mappa.</td></tr>
+            <tr><td><strong>✏️ Riscrivere</strong></td><td>Verbi rimasti al passivo (<em>viene formato</em>), vocaboli astratti o domande chiuse "sì/no".</td></tr>
+            <tr><td><strong>🗑️ Scartare</strong></td><td>Imprecisioni scientifiche/storiche (<em>allucinazioni</em>), metafore ambigue e rami superflui.</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="card soft-card">
-<pre class="prompt-box" id="prompt_1">[R] Agisci come insegnante esperto di narrazione inclusiva, lettura dialogica e CAA per [fascia: Scuola dell&#x27;Infanzia 3-6 anni / 1ª-2ª Primaria].
+      <div class="card ok-card">
+        <h2>✨ Esempio reale di Output del Prompt C (I Fossili)</h2>
+        <p><strong>Riscrittura attiva (da 16 a 10 parole):</strong><br/><em>&quot;I <strong>minerali</strong> della roccia trasformano lentamente le <strong>ossa</strong> in <strong>pietra</strong>.&quot;</em></p>
+        <table class="clean-table">
+          <thead><tr><th>Ramo (Liv. 2)</th><th>Parole-gancio (Liv. 3)</th><th>Icona Slides</th></tr></thead>
+          <tbody>
+            <tr><td><strong>1. Come si formano</strong></td><td>Ossa → Fango → Roccia → Pietra</td><td>🦴 🪨</td></tr>
+            <tr><td><strong>2. Chi li studia</strong></td><td>Paleontologo · Scavo · Pennello</td><td>🔍 🖌️</td></tr>
+            <tr><td><strong>3. Cosa raccontano</strong></td><td>Forma, cibo e ambiente dinosauri</td><td>🦕 🌿</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: PROMPT A e B -->
+  <section class="slide" data-index="6">
+    <div class="slide-header">
+      <span class="badge">N3 · Slide 7 di 10</span>
+      <span class="meta">Prompt R.C.O.V. personalizzabili (1/2)</span>
+    </div>
+    <h1 class="slide-title">Prompt R.C.O.V. Pronti — Binario A e Binario B</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🎨 Prompt A — Binario Infanzia e 1ª–2ª Primaria</h2>
+        <pre class="prompt-box" id="prompt_1">[R] Agisci come insegnante esperto di narrazione inclusiva, lettura dialogica e CAA per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [incolla Scheda Caso-Studio ICF, es. Edo 5 anni appassionato di numeri o Samira 6 anni italiano L2].
-    Tema o albo della settimana: [es. L&#x27;autunno nel bosco / Aspettare il turno in giardino / Il ciclo dell&#x27;acqua].
+    Tema o albo della settimana: [es. L'autunno nel bosco / Aspettare il turno in giardino / Il ciclo dell'acqua].
 [O] Crea una Traccia Narrativa Visiva pronta per il cerchio composta da:
     (1) 5 scene numerate con 1 sola frase attiva di 6-8 parole per scena;
     (2) 2-3 parole-simbolo concrete per ogni scena (facili da illustrare o cercare su ARASAAC);
     (3) 3 domande aperte e graduali di lettura dialogica per coinvolgere tutta la sezione/classe.
 [V] Linguaggio letterale e concreto, parole chiave in grassetto, zero metafore astratte e zero dati personali.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
-    </div>
-  </section>
-
-  <section class="slide" data-index="6">
-    <div class="slide-header">
-      <span class="badge">N3 · Slide 7 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
-    </div>
-    <h1 class="slide-title">Prompt R.C.O.V. Pronti (Binario A, Binario B e Prompt Chaining) (2/2)</h1>
-    <div class="two-col">
-      <div class="card bad-card">
-<h2>Prompt B — Binario 3ª–5ª Primaria e Secondaria: 2 Livelli Lexend + Glossario + Mappa</h2>
-<pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di semplificazione linguistica Easy-to-Read e didattica inclusiva per [classe: 3ª-5ª Primaria / Secondaria di I grado].
+      <div class="card soft-card">
+        <h2>📘 Prompt B — Binario 3ª–5ª Primaria e Secondaria</h2>
+        <pre class="prompt-box" id="prompt_2">[R] Agisci come esperto di semplificazione linguistica Easy-to-Read e didattica inclusiva per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [incolla Scheda Caso-Studio ICF, es. Giulia 4ª Primaria DSA o Youssef/Sofia Secondaria].
     Testo di partenza: [incolla il testo o allega la foto della pagina del sussidiario/libro senza nomi a margine].
 [O] Produci sullo stesso argomento:
@@ -634,62 +660,113 @@
     (C) Glossario di 5 parole difficili spiegate ciascuna con un esempio quotidiano concreto;
     (D) Mappa concettuale gerarchica su 3 livelli (1 Centro -&gt; 3-4 Rami -&gt; Parole-gancio) pronta da copiare in Google Slides.
 [V] Forma attiva obbligatoria, zero doppie negazioni, fedeltà assoluta ai fatti scientifici/storici del testo originale.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
-      </div>
-      <div class="card soft-card">
-<h2>Prompt C — Prompt Chaining (2° messaggio): Controllo Qualità e Conversione per Slides</h2>
-<pre class="prompt-box" id="prompt_3">[R] Mantieni il ruolo di progettista di materiali inclusivi Easy-to-Read.
-[C] Rileggi il materiale appena generato. Alcune frasi superano ancora il limite di lunghezza o contengono verbi passivi.
-[O] Accorcia ogni frase sopra le 12 parole (o 8 parole per l&#x27;Infanzia), trasforma tutti i verbi alla forma attiva e riscrivi la mappa in una tabella a 3 colonne (Ramo | Parole-gancio | Icona consigliata) pronta per Google Slides.
-[V] Mantieni le parole chiave in grassetto e verifica che ogni concetto essenziale sia presente.</pre>
-<button class="copy-btn">📋 Copia prompt</button>
+        <button class="copy-btn">📋 Copia prompt</button>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 8: PROMPT C + ESPORTAZIONE -->
   <section class="slide" data-index="7">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 8 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 8 di 10</span>
+      <span class="meta">Prompt Chaining (2/2) e impaginazione rapida</span>
     </div>
-    <h1 class="slide-title">Laboratorio a 3 Livelli (75 min) e Bussola verso le 5 Foglie (`N3a`–`N3e`)</h1>
+    <h1 class="slide-title">Prompt C (Chaining) e Impaginazione su Google Docs / Slides</h1>
     <div class="two-col">
-      <div class="card">
-<p>Esporta il lavoro in <strong>Google Docs</strong>, applica <strong>Lexend 13–14 pt</strong>, interlinea <code>1,5</code> e allineamento a sinistra, poi salva in <code>Kit_Inclusione_[Pseudonimo]</code> come <code>03_Materiale_Multimodale_[Tema]</code>.</p>
-<table class="clean-table"><thead><tr><th>Livello</th><th>Cosa realizzi nei 75 minuti + Peer Check ad alta voce</th></tr></thead><tbody><tr><td><strong>Livello Base</strong></td><td>Usa uno dei Casi-Guida (<strong>Edo/Samira</strong> col Prompt A oppure <strong>Giulia</strong> sui fossili col Prompt B), esporta in Google Docs in <strong>Lexend</strong> e leggi 5 righe a voce alta al collega.</td></tr><tr><td><strong>Livello Intermedio</strong></td><td>Fotografa un albo o una pagina reale della tua settimana, genera traccia o doppio testo + glossario e costruisci <strong>1 slide mappa/tavola</strong> su Google Slides.</td></tr><tr><td><strong>Livello Avanzato</strong></td><td>Completa il materiale reale, rifinisci con il <strong>Prompt C</strong> e aggiungi una nota bilingue L2 nel glossario o un ponte numerico personalizzato sull&#x27;interesse dell&#x27;alunno.</td></tr></tbody></table>
-      </div>
       <div class="card soft-card">
-<h2>Bussola: quale delle 5 Foglie scegliere adesso (e raccordo con l&#x27;Incontro 3)?</h2>
-<p>Il file creato in <code>N3</code> è la materia prima diretta per specializzarti nelle <strong>5 Foglie dell&#x27;Officina</strong> (e nell&#x27;Incontro 3):</p>
-<ul><li><strong><code>N3a</code> — Autoregolazione Emotiva (SEL), Storie Sociali &amp; Angolo della Calma:</strong> trasforma la traccia in Storia Sociale, <em>Termometro 1–4</em> e carte per l&#x27;Angolo della Calma (<em>ideale per Edo</em>).</li><li><strong><code>N3b</code> — Gioco Strutturato, Coding Unplugged su Carta &amp; Gamification:</strong> porta le 5 scene su un tappetino A4 a pavimento senza schermo o in un gioco senza timer.</li><li><strong><code>N3c</code> — CAA, Tabelle Fitzgerald &amp; Mini In-Book:</strong> abbina alle tue frasi i pittogrammi <strong>ARASAAC</strong> con bordi colorati per la lettura condivisa (<em>ideale per Samira e NAI</em>).</li><li><strong><code>N3d</code> — Albi Illustrati Coerenti, Filastrocche Metafonologiche &amp; Flashcard A4:</strong> illustra le 5 tavole con lo stesso personaggio fisso e stampa flashcard <code>2×4</code> di sillabe e rime.</li><li><strong><code>N3e</code> — Matematica Visiva (CPA), Tappetini Ten-Frame &amp; Storie-Problema a Barre:</strong> trasforma numeri e problemi verbosi in manipolazione concreta e vignette con modello a barre (<em>ideale per Giulia</em>).</li><li><strong>Nell&#x27;Incontro 3:</strong> userai questo stesso materiale per l&#x27;osservazione e le <em>Learning Stories</em> (<strong><code>N4i</code></strong>), per le prove scritte/orali UDL (<strong><code>N4</code> / <code>E_B</code></strong>) e per creare audio-fiabe o infografiche via QR code per la famiglia (<strong><code>N5</code></strong>).</li></ul>
+        <h2>🔁 Prompt C — 2° messaggio di controllo qualità</h2>
+        <pre class="prompt-box" id="prompt_3">[R] Mantieni il ruolo di progettista di materiali inclusivi Easy-to-Read.
+[C] Rileggi il materiale appena generato. Alcune frasi superano ancora il limite di lunghezza o contengono verbi passivi.
+[O] Accorcia ogni frase sopra le 12 parole (o 8 parole per l'Infanzia), trasforma tutti i verbi alla forma attiva e riscrivi la mappa in una tabella a 3 colonne (Ramo | Parole-gancio | Icona consigliata) pronta per Google Slides.
+[V] Mantieni le parole chiave in grassetto e verifica che ogni concetto essenziale sia presente.</pre>
+        <button class="copy-btn">📋 Copia prompt</button>
+      </div>
+      <div class="card accent-card">
+        <h2>⚡ 4 Passi per impaginare in 3 minuti</h2>
+        <ol>
+          <li>Clicca <strong>Esporta in Documenti</strong> sotto la risposta di Google Gemini.</li>
+          <li>Seleziona tutto (<code>Ctrl+A</code>) e imposta <strong>Lexend 13–14 pt</strong>, <strong>interlinea 1,5</strong> e <strong>allineamento a sinistra</strong>.</li>
+          <li>Copia la tabella 3 colonne del <strong>Prompt C</strong> in <strong>Google Slides</strong> per creare in un attimo la mappa visiva a colori fissi.</li>
+          <li>Salva nella cartella <code>Kit_Inclusione_[Pseudonimo]</code> come <code>03_Materiale_Multimodale_[Tema]</code>.</li>
+        </ol>
       </div>
     </div>
   </section>
 
+  <!-- SLIDE 9: LABORATORIO E BUSSOLA -->
   <section class="slide" data-index="8">
     <div class="slide-header">
-      <span class="badge">N3 · Slide 9 di 9</span>
-      <span class="meta">Officina Materiali Multimodali: Storie Visive (Infanzia) e Testi ad Alta Leggibilità (Primaria/Secondaria)</span>
+      <span class="badge">N3 · Slide 9 di 10</span>
+      <span class="meta">Laboratorio operativo (75 min) e scelta delle Foglie</span>
+    </div>
+    <h1 class="slide-title">Laboratorio a 3 Livelli e Bussola verso le 5 Foglie (N3a–N3e)</h1>
+    <div class="two-col">
+      <div class="card">
+        <h2>🛠️ Laboratorio ai tavoli (75 minuti)</h2>
+        <table class="clean-table">
+          <thead><tr><th>Livello</th><th>Cosa realizzi + Peer Check ad alta voce</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Base</strong></td><td>Usa un Caso-Guida (<strong>Edo/Samira</strong> o <strong>Giulia/Youssef</strong>), esporta in <strong>Lexend</strong> su Docs e leggi 5 righe a voce alta al collega.</td></tr>
+            <tr><td><strong>Intermedio</strong></td><td>Fotografa un albo o una pagina reale della settimana, genera traccia o doppio testo + glossario di 5 parole e crea <strong>1 slide mappa</strong>.</td></tr>
+            <tr><td><strong>Avanzato</strong></td><td>Rifinisci col <strong>Prompt C</strong> (tabella 3 colonne) e aggiungi nota bilingue L2 nel glossario o ponte numerico sull'interesse.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card soft-card">
+        <h2>🧭 Quale delle 5 Foglie scegli adesso?</h2>
+        <ul>
+          <li><strong><code>N3a</code> (SEL &amp; Storie Sociali):</strong> routine, Termometro 1–4 e Angolo della Calma (<em>Edo</em>).</li>
+          <li><strong><code>N3b</code> (Unplugged &amp; Gamification):</strong> tappetino 4×4 senza schermo o Escape Room senza timer.</li>
+          <li><strong><code>N3c</code> (CAA &amp; In-Book):</strong> pittogrammi ARASAAC e tabelle Fitzgerald (<em>Samira / NAI</em>).</li>
+          <li><strong><code>N3d</code> (Albi &amp; Flashcard A4):</strong> personaggio coerente in 5 tavole e metafonologia.</li>
+          <li><strong><code>N3e</code> (Matematica CPA):</strong> Ten-Frame e Storie-Problema a barre (<em>Giulia</em>).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: CHECKLIST -->
+  <section class="slide" data-index="9">
+    <div class="slide-header">
+      <span class="badge">N3 · Slide 10 di 10</span>
+      <span class="meta">Chiusura operativa del Nodo N3</span>
     </div>
     <h1 class="slide-title">Checklist di Verifica Finale del Nodo N3</h1>
-<div class="card">
-<ul class="chk-list"><li><span class="chk">☐</span> Ho scelto il binario adatto ai miei alunni (<strong>Binario A</strong> Storie Visive 3–7 anni o <strong>Binario B</strong> Testi 2 Livelli 8–14 anni).</li><li><span class="chk">☐</span> Ogni frase rispetta <strong>forma attiva</strong>, lunghezza breve e <strong>zero doppie negazioni</strong> (testata leggendo 5 righe ad alta voce).</li><li><span class="chk">☐</span> Ho formattato il file in <strong>Google Docs</strong> con font <strong>Lexend 13–14 pt</strong>, interlinea <strong>1,5</strong> e allineamento <strong>a sinistra</strong>.</li><li><span class="chk">☐</span> Ho incluso le <strong>parole-simbolo / domande dialogiche</strong> (Binario A) oppure <strong>glossario + mappa a 3 livelli</strong> (Binario B).</li><li><span class="chk">☐</span> Ho salvato <code>03_Materiale_Multimodale_[Tema]</code> nel mio <code>Kit_Inclusione_[Pseudonimo]</code> con <strong>zero dati sensibili</strong>.</li></ul>
+    <div class="two-col">
+      <div class="card">
+        <h2>✅ Contenuti e Linguaggio Easy-to-Read</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> Ho scelto il binario giusto: <strong>Binario A</strong> (3–7 anni) o <strong>Binario B</strong> (8–14 anni).</li>
+          <li><span class="chk">☐</span> Ogni frase usa <strong>forma attiva</strong>, lunghezza breve e <strong>zero doppie negazioni</strong>.</li>
+          <li><span class="chk">☐</span> Ho testato il ritmo leggendo <strong>5 righe ad alta voce</strong> a un collega.</li>
+          <li><span class="chk">☐</span> Ho incluso <strong>parole-simbolo + domande dialogiche</strong> (A) oppure <strong>glossario 5 parole + mappa 3 livelli</strong> (B).</li>
+        </ul>
+      </div>
+      <div class="card ok-card">
+        <h2>📁 Accessibilità, Privacy e Kit Drive</h2>
+        <ul class="chk-list">
+          <li><span class="chk">☐</span> File formattato in <strong>Google Docs</strong> con font <strong>Lexend 13–14 pt</strong>, interlinea <strong>1,5</strong> e allineamento <strong>a sinistra</strong>.</li>
+          <li><span class="chk">☐</span> Ho verificato l'assenza di imprecisioni scientifiche o metafore ambigue (<em>Human-in-the-loop</em>).</li>
+          <li><span class="chk">☐</span> Ho salvato <code>03_Materiale_Multimodale_[Tema]</code> nel <code>Kit_Inclusione_[Pseudonimo]</code> con <strong>zero dati sensibili</strong>.</li>
+        </ul>
+        <p class="small-note">Approfondimenti, esempi integrali ed evidenze scientifiche KSM nella <strong>Dispensa (.md)</strong> dal menù <code>☰</code>.</p>
+      </div>
     </div>
   </section>
 
   <div class="slide-footer-nav" id="slideFooterNav" aria-label="Navigazione tra le slide">
     <button type="button" class="slide-step-btn" id="btnSlidePrev" onclick="go(-1)">← Precedente</button>
-    <span class="slide-step-counter" id="slideStepCounter">1 / 9</span>
+    <span class="slide-step-counter" id="slideStepCounter">1 / 10</span>
     <button type="button" class="slide-step-btn primary" id="btnSlideNext" onclick="go(1)">Slide successiva →</button>
   </div>
 </main>
 
-<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 9</span></button>
+<button class="menu-fab" id="btnShowNav" onclick="setNavOpen(true)" aria-label="Apri menù di navigazione">☰ Menù · <span id="fabCounter">1 / 10</span></button>
 <nav class="nav-bar">
   <div class="nav-group">
     <a class="nav-btn" href="../index.html" title="Torna all'indice del corso" aria-label="Torna all'indice del corso">🏠</a>
     <button class="nav-btn" id="btnPrev" onclick="go(-1)">← Indietro</button>
-    <span class="counter" id="counter">1 / 9</span>
+    <span class="counter" id="counter">1 / 10</span>
     <button class="nav-btn primary" id="btnNext" onclick="go(1)">Avanti →</button>
   </div>
   <div class="nav-group">
@@ -747,7 +824,6 @@
     if (e.key === 'm' || e.key === 'M') setNavOpen(!navBarEl.classList.contains('open'));
   });
 
-  // Protezione tastiera mentre si scrive nei campi prompt
   document.addEventListener('keydown', (e) => {
     const tag = document.activeElement?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
@@ -768,9 +844,7 @@
       setTimeout(() => { btn.textContent = old; }, 1800);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(() => {
-        fallbackCopy(text); done();
-      });
+      navigator.clipboard.writeText(text).then(done).catch(() => { fallbackCopy(text); done(); });
     } else {
       fallbackCopy(text); done();
     }
@@ -791,8 +865,6 @@
     document.querySelectorAll('pre.prompt-box').forEach((pre, idx) => {
       const template = pre.textContent.trim();
       const origId = pre.id || ('promptEd_' + idx);
-
-      // Trova segnaposto unici [...] escludendo tag strutturali RCOV/RCNAF
       const rawMatches = template.match(/\[[^\]]+\]/g) || [];
       const placeholders = [];
       rawMatches.forEach(tok => {
@@ -857,9 +929,7 @@
         let out = template;
         inputs.forEach(inp => {
           const val = inp.value.trim();
-          if (val) {
-            out = out.split(inp.dataset.token).join(val);
-          }
+          if (val) out = out.split(inp.dataset.token).join(val);
         });
         ta.value = out;
       };
@@ -894,7 +964,6 @@
   }
   initInteractivePrompts();
 
-  // Sincronizza i tasti di navigazione in fondo alle slide
   (function initSlideFooterNav() {
     const prevBtn = document.getElementById('btnSlidePrev');
     const nextBtn = document.getElementById('btnSlideNext');

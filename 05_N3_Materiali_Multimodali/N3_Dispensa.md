@@ -13,9 +13,9 @@
 Il nodo `N3` è l'**Hub Multimodale Multi-Ordine** dell'Incontro 2. Invece di proporre un modello unico per tutti, apre **due laboratori paralleli** calibrati sull'età reale dei tuoi alunni:
 
 - **Binario A (Scuola dell'Infanzia e 1ª–2ª Primaria · 3–7 anni):** trasforma un albo illustrato, una stagione o una routine di sezione in una **Traccia Narrativa Visiva in 5 scene brevi (6–8 parole)**, corredata da **parole-simbolo** e **3 domande di lettura dialogica**.
-- **Binario B (3ª–5ª Primaria e Secondaria di I grado · 8–14 anni):** trasforma una pagina densa del sussidiario o del libro di testo in **2 livelli ad alta leggibilità** in font **Lexend**, più un **glossario illustrabile** e una **mappa gerarchica a 3 livelli** per Google Slides.
+- **Binario B (3ª–5ª Primaria e Secondaria di I grado · 8–14 anni):** trasforma una pagina densa del sussidiario o del libro di testo in **2 livelli ad alta leggibilità** in font **Lexend**, più un **glossario illustrabile di 5 parole** e una **mappa gerarchica a 3 livelli** per Google Slides.
 
-Questa dispensa applica le regole **Easy-to-Read**: frasi brevi di 10–15 parole, forma attiva e **parole chiave in grassetto**. Per la stampa usa il font **Lexend** (13–14 pt per i bambini, 12–13 pt per i docenti), allineamento a sinistra e interlinea 1,5.
+Questa dispensa applica le regole **Easy-to-Read**: frasi brevi di 10–15 parole, forma attiva e **parole chiave in grassetto**. Per la stampa usa il font **Lexend** (13–14 pt per gli alunni, 12–13 pt per i docenti), allineamento a sinistra e interlinea 1,5.
 
 ---
 
@@ -48,15 +48,15 @@ Osserva come prepari in 2 minuti una storia inclusiva per il cerchio con **Edo**
 
 ---
 
-## 3. Confronto PRIMA e DOPO — Binario B (3ª–5ª Primaria e Secondaria)
+## 3. Confronto PRIMA e DOPO — Binario B (3ª–5ª Primaria e Secondaria di I grado)
 
-Osserva l'adattamento di una pagina del sussidiario di Scienze (*I fossili e i dinosauri*) per **Giulia** (4ª Primaria, dislessia + discalculia, appassionata di dinosauri).
+### 3.1 Esempio Primaria (4ª classe · Caso 3 — Giulia, DSA misto, passione dinosauri)
 
-### PRIMA — Paragrafo denso del sussidiario (testo giustificato e passivo)
+#### PRIMA — Paragrafo denso del sussidiario (testo giustificato e passivo)
 
 > *"I resti organici degli organismi vissuti in ere geologiche remote, qualora vengano rapidamente ricoperti da strati di sedimenti fangosi che ne impediscono la decomposizione, subiscono nel corso di milioni di anni un lento processo di mineralizzazione denominato fossilizzazione."*
 
-### DOPO — Adattamento Multi-Livello in Font Lexend + Glossario + Mappa
+#### DOPO — Adattamento Multi-Livello in Font Lexend + Glossario Completo (5 parole) + Mappa
 
 **A. Livello Base — Alta Leggibilità (stessi contenuti della classe · Lexend 13–14 pt):**
 > **Come nasce un fossile di dinosauro?**  
@@ -72,14 +72,55 @@ Osserva l'adattamento di una pagina del sussidiario di Scienze (*I fossili e i d
 4. Il **paleontologo** scava la roccia con pennelli e piccoli attrezzi.
 5. I fossili mostrano **come vivevano** i dinosauri sulla Terra.
 
-**C. Mini-Glossario Illustrabile:**
+**C. Mini-Glossario Illustrabile (5 parole difficili spiegate con esempi concreti):**
 - **Sedimento:** strato di fango o sabbia che si posa sul fondo, come la sabbia in un secchiello d'acqua.
 - **Paleontologo:** lo scienziato che cerca e studia i fossili antichi, come un detective della preistoria.
+- **Fossilizzazione:** il lungo viaggio che trasforma un osso o una foglia in pietra dentro la roccia.
+- **Mineralizzazione:** il momento in cui i minerali della terra riempiono le ossa, come il gesso dentro uno stampo.
+- **Era geologica:** un periodo di tempo lunghissimo nella storia della Terra, lungo milioni di anni.
 
 **D. Mappa Gerarchica a 3 Livelli pronta per Google Slides:**
 - **Livello 1 (Centro):** `I FOSSILI`
 - **Livello 2 (3 Rami):** `1. Come si formano` · `2. Chi li studia` · `3. Cosa ci raccontano`
 - **Livello 3 (Parole-gancio):** `Ossa → Fango → Roccia` · `Paleontologo + scavo` · `Forma e cibo dei dinosauri`
+
+---
+
+### 3.2 Bivio Secondaria di I grado (2ª–3ª Media · Caso 4 — Youssef L2/BES e Sofia autismo liv. 1)
+
+Osserva lo stesso metodo applicato a una pagina di **Scienze (La fotosintesi clorofilliana)** per la Scuola Secondaria di I grado, con registro sobrio adatto ai 12–13 anni.
+
+#### PRIMA — Paragrafo del libro di Scienze (38 parole, passivo e denso)
+
+> *"La fotosintesi clorofilliana è il processo biochimico mediante il quale gli organismi autotrofi, utilizzando l'energia luminosa catturata dalla clorofilla contenuta nei cloroplasti, convertono sostanze inorganiche quali acqua e anidride carbonica in glucosio, liberando ossigeno nell'atmosfera."*
+
+#### DOPO — Doppio Livello Lexend + Glossario + Mappa a 3 Livelli
+
+**A. Livello Base — Alta Leggibilità (stessi contenuti scientifici della classe · Lexend 13 pt):**
+> **Come producono il cibo le piante?**  
+> Le piante preparano da sole il proprio cibo con la **fotosintesi clorofilliana**.  
+> Le radici assorbono **acqua** dal terreno e le foglie catturano **anidride carbonica** dall'aria.  
+> Dentro le foglie la **clorofilla** raccoglie l'energia della **luce solare**.  
+> Con questa energia la pianta produce **glucosio** (uno zucchero) e libera **ossigeno** nell'aria.
+
+**B. Livello Essenziale — 5 Nuclei Fondanti (ottimo per Youssef L2 e ripasso orale `E_B`):**
+1. La **fotosintesi** permette alle piante di produrre da sole il proprio nutrimento.
+2. Le piante usano tre ingredienti: **acqua**, **anidride carbonica** e **luce del sole**.
+3. La **clorofilla** (il pigmento verde delle foglie) cattura la luce solare.
+4. La pianta trasforma gli ingredienti in **glucosio**, cioè energia per crescere.
+5. Alla fine le foglie rilasciano **ossigeno**, indispensabile per respirare.
+
+**C. Mini-Glossario Disciplinare (5 termini chiave con esempio concreto):**
+- **Organismo autotrofo:** essere vivente che fabbrica il cibo da solo, come una pianta al sole.
+- **Clorofilla:** sostanza verde delle foglie che cattura la luce, come un piccolo pannello solare.
+- **Cloroplasto:** la piccola "cucina" dentro la cellula vegetale dove lavora la clorofilla.
+- **Anidride carbonica (CO₂):** gas presente nell'aria che noi espiriamo e le foglie assorbono.
+- **Glucosio:** zucchero semplice che dà energia alla pianta per crescere.
+
+**D. Mappa Gerarchica a 3 Livelli pronta per Google Slides:**
+- **Livello 1 (Centro):** `LA FOTOSINTESI`
+- **Livello 2 (3 Rami):** `1. Cosa entra` · `2. Dove avviene` · `3. Cosa esce`
+- **Livello 3 (Parole-gancio):** `Acqua + CO₂ + Luce` · `Foglie + Clorofilla` · `Glucosio (cibo) + Ossigeno`
 
 ---
 
@@ -106,7 +147,7 @@ Controlla sempre il materiale generato da Gemini prima di stamparlo o proiettarl
 
 | Azione | Cosa controlli nella bozza di Gemini |
 | :--- | :--- |
-| **✅ Tenere** | Scene numerate brevi, titoletti a domanda, esempi concreti vicini all'esperienza dei bambini e albero della mappa. |
+| **✅ Tenere** | Scene numerate brevi, titoletti a domanda, esempi concreti vicini all'esperienza degli alunni e albero della mappa. |
 | **✏️ Riscrivere** | Verbi rimasti al passivo (*viene formato*), vocaboli astratti nel glossario o domande chiuse che ammettono solo "sì/no". |
 | **🗑️ Scartare** | Imprecisioni scientifiche o storiche (*allucinazioni*), metafore ambigue per bambini nello spettro autistico e rami superflui nella mappa. |
 
@@ -117,7 +158,7 @@ Controlla sempre il materiale generato da Gemini prima di stamparlo o proiettarl
 ### Prompt A — Binario Infanzia e 1ª–2ª Primaria: Storia Visiva in 5 Scene + Lettura Dialogica
 
 ```text
-[R] Agisci come insegnante esperto di narrazione inclusiva, lettura dialogica e CAA per [fascia: Scuola dell'Infanzia 3-6 anni / 1ª-2ª Primaria].
+[R] Agisci come insegnante esperto di narrazione inclusiva, lettura dialogica e CAA per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [incolla Scheda Caso-Studio ICF, es. Edo 5 anni appassionato di numeri o Samira 6 anni italiano L2].
     Tema o albo della settimana: [es. L'autunno nel bosco / Aspettare il turno in giardino / Il ciclo dell'acqua].
 [O] Crea una Traccia Narrativa Visiva pronta per il cerchio composta da:
@@ -130,7 +171,7 @@ Controlla sempre il materiale generato da Gemini prima di stamparlo o proiettarl
 ### Prompt B — Binario 3ª–5ª Primaria e Secondaria: 2 Livelli Lexend + Glossario + Mappa
 
 ```text
-[R] Agisci come esperto di semplificazione linguistica Easy-to-Read e didattica inclusiva per [classe: 3ª-5ª Primaria / Secondaria di I grado].
+[R] Agisci come esperto di semplificazione linguistica Easy-to-Read e didattica inclusiva per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [incolla Scheda Caso-Studio ICF, es. Giulia 4ª Primaria DSA o Youssef/Sofia Secondaria].
     Testo di partenza: [incolla il testo o allega la foto della pagina del sussidiario/libro senza nomi a margine].
 [O] Produci sullo stesso argomento:
@@ -150,6 +191,19 @@ Controlla sempre il materiale generato da Gemini prima di stamparlo o proiettarl
 [V] Mantieni le parole chiave in grassetto e verifica che ogni concetto essenziale sia presente.
 ```
 
+### Esempio di Output del Prompt C (sul caso di Giulia — I Fossili)
+
+- **Frase prima del Prompt C (passiva, 16 parole):** *"Le ossa del dinosauro vengono lentamente trasformate in pietra dura dai minerali presenti nella roccia."*
+- **Frase dopo il Prompt C (attiva, 10 parole):** *"I **minerali** della roccia trasformano lentamente le **ossa** in **pietra**."*
+
+**Tabella Mappa a 3 Colonne pronta da incollare in Google Slides:**
+
+| Ramo (Livello 2) | Parole-gancio (Livello 3) | Icona consigliata (Slides / ARASAAC) |
+| :--- | :--- | :--- |
+| **1. Come si formano** | **Ossa** → **Fango** → **Roccia** → **Pietra** | 🦴 Ossa + 🪨 Roccia |
+| **2. Chi li studia** | **Paleontologo** · **Scavo** · **Pennello** | 🔍 Lente + 🖌️ Pennello |
+| **3. Cosa ci raccontano** | **Forma**, **cibo** e **ambiente** dei dinosauri | 🦕 Dinosauro + 🌿 Foglia |
+
 ---
 
 ## 7. Laboratorio a 3 Livelli (75 min) e Bussola verso le 5 Foglie (`N3a`–`N3e`)
@@ -158,9 +212,9 @@ Esporta il lavoro in **Google Docs**, applica **Lexend 13–14 pt**, interlinea 
 
 | Livello | Cosa realizzi nei 75 minuti + Peer Check ad alta voce |
 | :--- | :--- |
-| **Livello Base** | Usa uno dei Casi-Guida (**Edo/Samira** col Prompt A oppure **Giulia** sui fossili col Prompt B), esporta in Google Docs in **Lexend** e leggi 5 righe a voce alta al collega. |
-| **Livello Intermedio** | Fotografa un albo o una pagina reale della tua settimana, genera traccia o doppio testo + glossario e costruisci **1 slide mappa/tavola** su Google Slides. |
-| **Livello Avanzato** | Completa il materiale reale, rifinisci con il **Prompt C** e aggiungi una nota bilingue L2 nel glossario o un ponte numerico personalizzato sull'interesse dell'alunno. |
+| **Livello Base** | Usa uno dei Casi-Guida (**Edo/Samira** col Prompt A oppure **Giulia / Youssef** col Prompt B), esporta in Google Docs in **Lexend** e leggi 5 righe a voce alta al collega. |
+| **Livello Intermedio** | Fotografa un albo o una pagina reale della tua settimana, genera traccia o doppio testo + glossario di 5 parole e costruisci **1 slide mappa/tavola** su Google Slides. |
+| **Livello Avanzato** | Completa il materiale reale, rifinisci con il **Prompt C** (tabella 3 colonne per Slides) e aggiungi una nota bilingue L2 nel glossario o un ponte numerico personalizzato sull'interesse dell'alunno. |
 
 ### Bussola: quale delle 5 Foglie scegliere adesso (e raccordo con l'Incontro 3)?
 
@@ -179,7 +233,7 @@ Il file creato in `N3` è la materia prima diretta per specializzarti nelle **5 
 - [ ] Ho scelto il binario adatto ai miei alunni (**Binario A** Storie Visive 3–7 anni o **Binario B** Testi 2 Livelli 8–14 anni).
 - [ ] Ogni frase rispetta **forma attiva**, lunghezza breve e **zero doppie negazioni** (testata leggendo 5 righe ad alta voce).
 - [ ] Ho formattato il file in **Google Docs** con font **Lexend 13–14 pt**, interlinea **1,5** e allineamento **a sinistra**.
-- [ ] Ho incluso le **parole-simbolo / domande dialogiche** (Binario A) oppure **glossario + mappa a 3 livelli** (Binario B).
+- [ ] Ho incluso le **parole-simbolo / domande dialogiche** (Binario A) oppure **glossario di 5 parole + mappa a 3 livelli** (Binario B).
 - [ ] Ho salvato `03_Materiale_Multimodale_[Tema]` nel mio `Kit_Inclusione_[Pseudonimo]` con **zero dati sensibili**.
 
 ---

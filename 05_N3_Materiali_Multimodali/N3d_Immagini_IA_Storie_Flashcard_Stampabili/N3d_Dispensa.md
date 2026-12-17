@@ -4,7 +4,7 @@
 > **Ruolo nel corso:** FOGLIA AI TAVOLI (INFANZIA & PRIMARIA) · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 50 minuti  
 > **Prerequisiti:** N3 (Officina Multimodale)  
 > **Strumenti:** Google Gemini (Generazione Immagini / Imagen), Google Slides (griglia A4), Stampante e Plastificatrice  
-> **Versione:** v2 — Materiale completo con Character Consistency, Metafonologia 3–7 anni e fonti KSM
+> **Versione:** v2 — Materiale completo con Character Consistency, Filastrocca + 8 Carte Metafonologiche, Bivio Secondaria e fonti KSM
 
 ---
 
@@ -22,33 +22,59 @@ Questa dispensa usa criteri **Easy-to-Read**: frasi brevi, forma attiva, zero do
 > **Prompt generico:** *"Disegna un treno carino che aspetta il turno a scuola con scritto ASPETTO."*
 - **Risultato tipico:** ogni tavola cambia colore e forma del treno; lo sfondo è pieno di oggetti che distraggono; la scritta "ASPETTO" esce distorta o piena di lettere inventate.
 
-### DOPO — Mini-Albo coerente per "Edo" (Infanzia, 5 anni)
-Usiamo una **Carta d'Identità Visiva Fissa (*Character Seed Sheet*)** ripetuta uguale in tutte le 5 tavole, lasciando **zero testo dentro l'immagine** (il testo pulito in **Lexend** si aggiunge in Google Slides!):
+### DOPO — Mini-Albo coerente in 5 Tavole per "Edo" (Infanzia, 5 anni)
+Definiamo una **Carta d'Identità Visiva Fissa (*Character Seed Sheet*)** da incollare identica all'inizio di tutti e 5 i prompt immagine, lasciando **zero testo dentro l'immagine** (le frasi in **Lexend 24 pt** si aggiungono in Google Slides):
 
-> **Carta d'Identità Visiva Fissa:** *"Un piccolo trenino di legno blu con un grande numero 5 giallo dipinto sul fianco, occhi sorridenti semplici, stile illustrazione calda da albo per l'infanzia ad acquerello morbido, linee pulite, sfondo bianco puro uniforme, ZERO testo o lettere extra."*
-- **Tavola 1:** Il Trenino 5 arriva alla stazione della sezione.
-- **Tavola 2:** Davanti a lui ci sono 2 vagoni amici con le lettere A e M.
-- **Tavola 3:** Il Trenino 5 guarda il semaforo giallo e conta: *"Uno, due, tre"*.
-- **Tavola 4:** Il semaforo diventa verde e tutti i vagoni partono insieme.
-- **Tavola 5:** Il Trenino 5 sorride felice vicino ai suoi compagni.
+> **Carta d'Identità Visiva Fissa (`SEED`):** *"Piccolo trenino di legno blu con grande numero 5 giallo sul fianco, occhi sorridenti semplici, stile acquerello morbido da albo per l'infanzia, linee pulite, sfondo bianco puro uniforme, ZERO testo o scritte extra."*
+
+| Tavola | Frase breve in Lexend (≤ 8 parole) | Prompt visivo esatto per Gemini Immagini |
+| :---: | :--- | :--- |
+| **1** | **Il Trenino 5** arriva alla stazione. | `[SEED]` Il trenino arriva davanti a una piccola stazione di legno pulita, vista laterale semplice. |
+| **2** | Davanti a lui aspettano **due vagoni amici**. | `[SEED]` Davanti al trenino blu ci sono due piccoli vagoni verdi e rossi fermi in fila sui binari. |
+| **3** | Il Trenino 5 guarda il **semaforo giallo**. | `[SEED]` Il trenino è fermo e guarda un semaforo ferroviario con luce gialla accesa, espressione calma. |
+| **4** | Il **semaforo verde** apre la strada. | `[SEED]` Il semaforo mostra luce verde accesa e i tre vagoni si muovono insieme ordinati in fila. |
+| **5** | Il Trenino 5 sorride vicino agli **amici**. | `[SEED]` Il trenino blu e i due vagoni amici sorridono insieme al traguardo con una stellina dorata. |
 
 ---
 
-## 3. I 3 materiali stampabili ad altissimo impatto
+## 3. I 3 materiali stampabili ad altissimo impatto (3–14 anni)
 
 ### 3.1 Mini-Albo Illustrato Coerente (5 tavole A4 o A5)
 1. Chiedi a Gemini prima la **Carta d'Identità Visiva Fissa** e la scaletta delle 5 tavole (frasi da 6–8 parole per l'Infanzia).
 2. Genera le 5 immagini **nella stessa chat** incollando sempre la Carta d'Identità Fissa.
-3. Monta 1 immagine + 1 frase breve in font **Lexend 24 pt** per slide su Google Slides e rilega per l'angolo lettura!
+3. Monta 1 immagine + 1 frase breve in font **Lexend 24 pt** per slide su Google Slides e rilega per l'angolo lettura.
 
-### 3.2 Filastrocche Ritmiche e Giochi Metafonologici (3–7 anni · Caso "Samira")
-La ricerca sui prerequisiti della lettura è chiarissima: lavorare in modo **mirato su 1 o 2 abilità metafonologiche per volta** (invece di mescolare tutto insieme) moltiplica l'efficacia:
-- **Filastrocche di routine (3–5 anni):** 4–6 versi ritmati con rime facili per il riordino, il lavaggio mani o il passaggio al cerchio.
-- **Carte Sillabiche e Suono Iniziale (5–7 anni, Samira):** mazzo da 8 carte con oggetti ad alta concretezza (*MA-NO, MA-RE, ME-LA, MU-RO* vs intruso *SO-LE*) per giocare al **battito delle sillabe** e alla **Caccia al Suono Iniziale `/m/`**.
+### 3.2 Esempio svolto — Filastrocca Ritmica e Mazzo 8 Carte Metafonologiche (Caso 2 — Samira, 5–7 anni)
 
-### 3.3 Le 4 Regole d'Oro per Immagini Accessibili & Griglia A4 `2×4`
+Lavorare in modo **mirato su 1 o 2 abilità metafonologiche per volta** (qui: **battito sillabico + suono iniziale `/M/` vs intruso `/S/`**) moltiplica l'efficacia:
 
-| Regola | Cosa scrivi nel prompt | Perché funziona |
+**Filastrocca ritmica di 6 versi (*La Marcia della M* — batti le mani su ogni sillaba):**
+> *MA-NO che saluta forte,*  
+> *ME-LA rossa sulle torte,*  
+> *MA-RE blu che fa le onde,*  
+> *MU-RO alto che nasconde,*  
+> *MO-TO corre senza fretta,*  
+> *MA-GO ride e ci aspetta!*
+
+**Mazzo completo di 8 Flashcard A4 `2×4` (6 parole `/M/` + 2 intrusi `/S/`):**
+
+| Carta | Parola & Sillabe | Gruppo | Prompt immagine pulita (sfondo bianco, zero testo) |
+| :---: | :--- | :---: | :--- |
+| **1** | **MA-NO** (2 sillabe) | `/M/` | Illustrazione piatta colorata di una mano aperta sorridente, sfondo bianco puro, ZERO testo. |
+| **2** | **ME-LA** (2 sillabe) | `/M/` | Illustrazione piatta di una mela rossa lucida con una foglia verde, sfondo bianco puro, ZERO testo. |
+| **3** | **MA-RE** (2 sillabe) | `/M/` | Illustrazione semplice di tre onde azzurre del mare con una barchetta, sfondo bianco puro, ZERO testo. |
+| **4** | **MU-RO** (2 sillabe) | `/M/` | Illustrazione piatta di un muretto ordinato di mattoni arancioni, sfondo bianco puro, ZERO testo. |
+| **5** | **MO-TO** (2 sillabe) | `/M/` | Illustrazione semplice di una piccola moto rossa vista di profilo, sfondo bianco puro, ZERO testo. |
+| **6** | **MA-GO** (2 sillabe) | `/M/` | Illustrazione calda di un mago gentile con cappello blu a stelle, sfondo bianco puro, ZERO testo. |
+| **7** | **SO-LE** (2 sillabe) | *Intruso `/S/`* | Illustrazione piatta di un sole giallo luminoso con raggi puliti, sfondo bianco puro, ZERO testo. |
+| **8** | **SA-LE** (2 sillabe) | *Intruso `/S/`* | Illustrazione semplice di una saliera di vetro con cristalli bianchi, sfondo bianco puro, ZERO testo. |
+
+### 3.3 Bivio Primaria & Secondaria — Flashcard Disciplinari `2×4` + 4 Regole d'Oro
+
+- **Caso 3 — Giulia (4ª Primaria, 9 anni · Scienze, I Fossili):** 4 carte vettoriali pulite su sfondo bianco (*Ammonite a spirale · Scheletro di T-Rex nella roccia · Pennello del paleontologo · Strati di sedimento*), con retro in **Lexend 16 pt** contenente la definizione in 1 frase breve.
+- **Caso 4 — Youssef & Sofia (2ª Media, 12–13 anni · Scienze, Fotosintesi):** 4 carte in **stile infografico sobrio** (non infantile!) per ripasso visivo ed Esame orale: *Foglia con raggi solari (`Luce`) · Cloroplasto verde (`Clorofilla`) · Molecola di zucchero (`Glucosio`) · Bollicine d'aria (`Ossigeno`)*.
+
+| Regola d'Oro | Cosa scrivi nel prompt | Perché funziona |
 | :--- | :--- | :--- |
 | **1. Zero testo nell'immagine** | *"ZERO scritte, etichette o fumetti dentro l'immagine."* | Evita errori grafici dell'IA; scrivi tu le parole in **Lexend** su Slides. |
 | **2. Sfondo bianco puro** | *"Sfondo bianco uniforme, soggetto ben centrato."* | Elimina il carico visivo superfluo (autismo/ADHD) e risparmia inchiostro. |
@@ -78,7 +104,7 @@ La ricerca sui prerequisiti della lettura è chiarissima: lavorare in modo **mir
 ### Prompt 1 — Carta d'Identità Visiva + Mini-Albo Coerente in 5 Tavole (Caso Edo)
 
 ```text
-[R] Agisci come autore e illustratore di albi inclusivi per la [ordine di scuola: Scuola dell'Infanzia / 1ª-2ª Primaria].
+[R] Agisci come autore e illustratore di albi inclusivi per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [es. Edo, 5 anni, ama numeri e trenini, fatica ad aspettare il turno].
     Tema della storia: [es. Il Trenino Numero 5 impara ad aspettare il turno con 2 amici].
 [O] Crea: (1) una "Carta d'Identità Visiva Fissa" (3 righe) da copiare identica in ogni prompt immagini;
@@ -89,7 +115,7 @@ La ricerca sui prerequisiti della lettura è chiarissima: lavorare in modo **mir
 ### Prompt 2 — Filastrocca Ritmica e 8 Carte Metafonologiche (Caso Samira, 5–7 anni)
 
 ```text
-[R] Agisci come logopedista scolastico ed esperto di prerequisiti della lettura (5–7 anni).
+[R] Agisci come logopedista scolastico ed esperto di prerequisiti della lettura per [ordine di scuola: Infanzia / Primaria / Secondaria di I grado].
 [C] Profilo anonimo: [es. Samira, 6 anni, italiano L2 emergente, bisogno di consolidare sillabe e suono iniziale].
     Abilità mirata: [scegli 1 sola abilità: divisione in sillabe / riconoscimento suono iniziale /M/ vs /S/ / rime facili].
 [O] Produci: (1) una filastrocca ritmica di 6 versi brevi con battito sillabico chiaro;
@@ -97,13 +123,30 @@ La ricerca sui prerequisiti della lettura è chiarissima: lavorare in modo **mir
 [V] Parole concrete di oggetti/animali facilmente disegnabili, zero parole astratte.
 ```
 
-### Prompt 3 — Immagine singola per Flashcard (Primaria / Secondaria · Caso Giulia)
+### Prompt 3 — Immagine singola per Flashcard (Primaria / Secondaria · Giulia o Youssef/Sofia)
 
 ```text
-Crea un'illustrazione didattica pulita in stile vettoriale piatto, adatta a una bambina di 4ª Primaria (9 anni).
-Soggetto: [es. un fossile di ammonite a spirale dentro una roccia chiara].
+Crea un'illustrazione didattica pulita in stile vettoriale piatto, adatta a [ordine di scuola: Infanzia / Primaria / Secondaria di I grado] (registro visivo rispettoso dell'età).
+Soggetto: [es. un fossile di ammonite a spirale dentro una roccia chiara OPPURE un cloroplasto verde con freccia luce solare].
 Vincoli obbligatori: sfondo bianco puro uniforme, soggetto centrato ad alto contrasto, un solo concetto visivo, ZERO testo, lettere o numeri dentro l'immagine, formato quadrato pronto per flashcard A4.
 ```
+
+### Prompt 4 — Prompt Chaining (2° messaggio): Schema Fronte/Retro A4 `2×4` per Google Slides
+
+```text
+Ottimo lavoro. Organizza ora le 8 flashcard in due tabelle pronte per la stampa fronte/retro su Google Slides A4 (4 colonne x 2 righe):
+1) Tabella FRONTE (immagine + etichetta breve in Lexend 18 pt);
+2) Tabella RETRO specchiata orizzontalmente (sillabe o definizione in 1 frase breve) così da tagliare e plastificare in 5 minuti.
+```
+
+### Esempio di Output del Prompt Chaining (Griglia Fronte/Retro `2×4` per Samira)
+
+- **Slide 1 — FRONTE (Immagine centrata + Parola in Lexend 18 pt):**
+  - Riga 1: `[1. MANO]` | `[2. MELA]` | `[3. MARE]` | `[4. MURO]`
+  - Riga 2: `[5. MOTO]` | `[6. MAGO]` | `[7. SOLE]` | `[8. SALE]`
+- **Slide 2 — RETRO specchiato sul lato lungo (Sillabe + Pallini battito mani):**
+  - Riga 1: `[4. MU-RO ●●]` | `[3. MA-RE ●●]` | `[2. ME-LA ●●]` | `[1. MA-NO ●●]`
+  - Riga 2: `[8. SA-LE ●●]` | `[7. SO-LE ●●]` | `[6. MA-GO ●●]` | `[5. MO-TO ●●]`
 
 ---
 
@@ -111,7 +154,7 @@ Vincoli obbligatori: sfondo bianco puro uniforme, soggetto centrato ad alto cont
 
 1. **Livello Base:** genera **4 immagini coerenti** (sfondo bianco, zero testo) per un mazzo di flashcard metafonologiche o disciplinari e montale in una griglia A4 `2×4` su **Google Slides** aggiungendo le etichette in **Lexend 18 pt**.
 2. **Livello Intermedio:** applica la tecnica del **Character Seed Sheet** (Prompt 1) per realizzare le prime **3 tavole coerenti** del tuo mini-albo illustrato per la sezione.
-3. **Livello Avanzato:** abbina al mini-albo una **filastrocca ritmica** (Prompt 2) e crea la pagina finale con 3 domande di lettura dialogica pronta da stampare e plastificare.
+3. **Livello Avanzato:** abbina al mini-albo una **filastrocca ritmica** (Prompt 2) e applica il **Prompt 4 (Chaining)** per preparare la stampa fronte/retro `2×4` pronta da plastificare.
 
 Salva il file nella cartella Drive `Kit_Inclusione_[Pseudonimo]` come `03d_Albo_Filastrocca_Flashcard_A4`.
 
@@ -122,7 +165,7 @@ Salva il file nella cartella Drive `Kit_Inclusione_[Pseudonimo]` come `03d_Albo_
 - [ ] Ho definito una **Carta d'Identità Visiva Fissa** per mantenere coerente lo stile di tutte le immagini.
 - [ ] Nessuna immagine contiene testo distorto generato dall'IA; ho inserito le parole pulite in **Lexend** su Slides.
 - [ ] Per la metafonologia ho lavorato in modo mirato su **1 o 2 abilità precise** (sillabe, suono iniziale o rime).
-- [ ] Il documento A4 è pronto per stampa, taglio e plastificazione.
+- [ ] Il documento A4 `2×4` (fronte/retro specchiato) è pronto per stampa, taglio e plastificazione.
 
 ---
 

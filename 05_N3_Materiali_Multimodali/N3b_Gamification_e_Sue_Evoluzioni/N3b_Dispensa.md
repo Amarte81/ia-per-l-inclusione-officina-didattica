@@ -4,7 +4,7 @@
 > **Ruolo nel corso:** FOGLIA · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 50 minuti  
 > **Prerequisiti:** N3 (Officina Materiali Multimodali: Storie Visive e Testi ad Alta Leggibilità)  
 > **Strumenti:** Google Gemini, Gemini Canvas, Google Slides (stampa A4), Moduli Google, Wordwall  
-> **Versione:** v2 — Materiale completo con esempi operativi per l'aula
+> **Versione:** v2 — Materiale completo con esempi operativi multi-ordine (Infanzia, Primaria, Secondaria I grado)
 
 ---
 
@@ -31,15 +31,20 @@ Questa dispensa rispetta le regole **Easy-to-Read**: frasi brevi di 10–15 paro
 
 ### DOPO — Tappetino 4×4 di Storytelling & Coding Unplugged progettato con Gemini
 
-Il docente chiede a Gemini la mappa di una **griglia 4×4 stampabile su 4 fogli A4 uniti con lo scotch** (o disegnata su cartellone a pavimento) e un mazzo di **carte-freccia** (`⬆️ Avanti`, `↪️ Gira a destra`, `↩️ Gira a sinistra`):
+Il docente stampa su **4 fogli A4 uniti con lo scotch** questa **griglia `4×4` (`A1–D4`)** con Partenza, 4 tappe illustrate, 2 ostacoli buffi e Traguardo:
 
-1. **Missione Cooperativa per Edo (5 anni · Numeri e Compagni):**
-   - Edo ha il ruolo di **Programmatore dei Numeri**, un compagno fa il **Robot Esploratore**.
-   - Il robot parte dalla casella `1` e deve raggiungere la casella `10` evitando 2 caselle "pozzanghera".
-   - Lungo il percorso raccoglie i **biglietti con le lettere iniziali** (`M`, `S`, `L`) dei compagni seduti intorno al tappeto e li saluta per nome.
-2. **Missione Narrativa per Samira (5–7 anni · 4 Scene della Fiaba):**
-   - Sulle caselle della griglia `4×4` poggiano le **4 immagini chiave della storia** letta in `N3` (*1. Bosco · 2. Chiave d'oro · 3. Ponte · 4. Castello*).
-   - Samira dispone in fila sul banco le **carte-freccia** per guidare il personaggio dalla Scena 1 alla Scena 4 nell'ordine temporale giusto, nominando ogni parola-chiave insieme al compagno.
+| | **Colonna A** | **Colonna B** | **Colonna C** | **Colonna D** |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | 🚂 **PARTENZA (1)**<br/>*Stazione Bosco* (`treno`) | ⬜ Libera | 💦 **OSTACOLO**<br/>*Pozzanghera* (`acqua`) | 🔑 **TAPPA 2**<br/>*Chiave d'oro* (`chiave`) |
+| **2** | 🌲 **TAPPA 1**<br/>*Albero Lettera M* (`albero`) | ⬜ Libera | ⬜ Libera | ⬜ Libera |
+| **3** | ⬜ Libera | 💦 **OSTACOLO**<br/>*Pozzanghera* (`acqua`) | 🌉 **TAPPA 3**<br/>*Ponte Lettera S* (`ponte`) | ⬜ Libera |
+| **4** | ⬜ Libera | ⬜ Libera | ⬜ Libera | 🏰 **TRAGUARDO (10)**<br/>*Castello + Tappa 4* (`castello`) |
+
+**Le 4 Carte-Missione in coppia (Ruolo Programmatore + Ruolo Robot Esploratore):**
+1. **Missione 1 (Edo + Samira):** *Guida il Robot dalla **Partenza (A1)** alla **Tappa 1 (A2)**. Nomina la lettera **M** e l'albero.*
+2. **Missione 2:** *Evita la pozzanghera in **B3** e raggiungi il **Ponte (C3)**. Saluta un compagno che inizia con **S**.*
+3. **Missione 3:** *Sali fino alla **Chiave d'oro (D1)** evitando la pozzanghera in **C1**. Ripeti la parola chiave insieme.*
+4. **Missione 4:** *Scendi dritto al **Castello (D4)** contando i passi ad alta voce. Scambiatevi i ruoli e ripartite!*
 
 ---
 
@@ -49,17 +54,25 @@ Il docente chiede a Gemini la mappa di una **griglia 4×4 stampabile su 4 fogli 
 
 Il **Coding Unplugged** allena sequenze logiche, orientamento spaziale, linguaggio e turnazione **a schermo spento**:
 
-- **Griglia `4×4` (3–6 anni) o `5×5` (6–9 anni):** stampi 16 o 25 riquadri grandi con punto di **Partenza**, **Traguardo**, **2 ostacoli** e **3–4 tappe tematiche**.
-- **Separazione dei ruoli in coppia:** un bambino sceglie e ordina le **carte-freccia** sul banco (*Programmatore*), l'altro muove la pedina o cammina sul cartellone (*Esecutore*), poi si scambiano.
-- **Errore gentile (*Debugging* fisico):** se il robot finisce fuori pista, la coppia osserva la fila di frecce, cambia una sola carta e riprova subito ridendo insieme.
+- **Griglia `4×4` (3–6 anni) o `5×5` (6–9 anni):** stampi 16 o 25 riquadri grandi con **Partenza**, **Traguardo**, **2 ostacoli** e **3–4 tappe tematiche**.
+- **Separazione dei ruoli in coppia:** un bambino ordina le **carte-freccia** sul banco (*Programmatore*), l'altro cammina sul cartellone (*Robot Esploratore*), poi si scambiano.
+- **Errore gentile (*Debugging* fisico):** se il robot finisce nella pozzanghera, la coppia osserva le frecce, cambia una sola carta e riprova subito sorridendo.
 
 ### 3.2 Livello 2 — Gamification Cooperativa 2.0 senza Timer (Primaria e Secondaria)
 
-Nella Scuola Primaria (**Caso 3 — Giulia, 4ª Primaria**) e Secondaria (**Caso 4 — Youssef e Sofia**) evolviamo dai quiz competitivi 1.0 (*classifiche a velocità*) alla **Gamification Cooperativa 2.0**:
+Nella Scuola Primaria (**Caso 3 — Giulia, 4ª Primaria**) e Secondaria (**Caso 4 — Youssef e Sofia**) passiamo dai quiz competitivi a tempo alla **Gamification Cooperativa 2.0**:
 
-- **Zero cronometro punitivo:** disattiva sempre i punti legati alla velocità su **Wordwall**, **Moduli Google** o quiz d'aula. Chi ha dislessia o discalculia lavora con calma e precisione.
-- **Escape Room Didattica a Ruoli Differenziati:** in **Moduli Google** crei 3 stanze narrative sbloccate da un codice. Nel piccolo gruppo ognuno ha un incarico valorizzante (*Lettore delle piste*, *Custode della mappa visiva*, *Cercatore del codice*).
+- **Zero cronometro punitivo:** disattiva sempre i punti legati alla velocità su **Wordwall** o **Moduli Google**.
 - **Indizio graduato immediato:** ogni risposta imprecisa apre un suggerimento visivo gentile e permette di riprovare subito.
+
+#### Esempio svolto — Mini-Escape Room di 3 Stanze su Moduli Google (Caso 3 Giulia · 4ª Primaria: *Il Museo dei Dinosauri*)
+
+- **3 Cartellini-Ruolo per la squadra:** (1) **Lettore delle piste** (legge le 3 righe brevi a voce alta); (2) **Custode della mappa** (controlla glossario e immagini); (3) **Cercatore del codice** (inserisce il codice nel Modulo Google).
+- **Stanza 1 — La Sala del Fango:** *"Un dinosauro antico dorme vicino a un fiume. Uno strato morbido copre subito le sue ossa. Questo strato protegge lo scheletro dall'aria."* → **Enigma:** *Quale parola indica lo strato di fango o sabbia?* **Codice:** `SEDIMENTO` · **Indizio gentile:** *"Guarda la prima parola del tuo glossario: inizia con S."*
+- **Stanza 2 — Il Laboratorio dello Scavo:** *"La squadra trova un fossile dentro la roccia dura. Serve uno scienziato speciale con pennelli piccoli. Lui studia i resti antichi come un detective."* → **Enigma:** *Come si chiama questo scienziato?* **Codice:** `PALEONTOLOGO` · **Indizio gentile:** *"È la seconda parola del glossario: inizia con PALEO."*
+- **Stanza 3 — La Teca Finale:** *"Nella sala ci sono 4 teche con 12 fossili ciascuna. Il custode sposta 9 fossili per pulirli. Trovate quanti fossili restano esposti."* → **Enigma:** *Scrivi il numero esatto per aprire il tesoro.* **Codice:** `39` · **Indizio gentile:** *"Fai prima 4 × 12 = 48, poi togli 9."*
+
+**Bivio rapido Secondaria di I grado (Caso 4 — Youssef & Sofia · *Missione Fotosintesi*):** stessa struttura a 3 stanze e 3 ruoli su Moduli Google, con codici `CLOROFILLA` (Stanza 1: il pannello solare verde della foglia), `GLUCOSIO` (Stanza 2: lo zucchero prodotto per crescere) e `OSSIGENO` (Stanza 3: il gas liberato nell'aria).
 
 ### 3.3 Livello 3 — Mini-Giochi Audio-Visivi 3.0 con Gemini Canvas (3–14 anni)
 
@@ -147,6 +160,17 @@ Ottimo lavoro. Ora prepara in una pagina pulita solo i materiali da stampare e r
 1) Le 12 carte-freccia (6 Avanti, 3 Gira a destra, 3 Gira a sinistra) con simbolo grande ed etichetta in stampato;
 2) Le 4 Carte-Missione numerate con al massimo 8 parole per riga.
 ```
+
+### Esempio di Output del Prompt Chaining (Foglio pronto da stampare e ritagliare)
+
+**1) Mazzo da 12 Carte-Freccia (stampato maiuscolo su cartoncino):**
+- `6×` **[ ⬆️ AVANTI ]** · `3×` **[ ↪️ GIRA A DESTRA ]** · `3×` **[ ↩️ GIRA A SINISTRA ]**
+
+**2) 4 Carte-Missione brevi (≤ 8 parole per riga):**
+- **Carta 1:** *Vai da **Partenza** all'**Albero M**. Nomina l'albero.*
+- **Carta 2:** *Evita l'acqua e vai al **Ponte S**.*
+- **Carta 3:** *Raggiungi la **Chiave d'oro** e dillo forte.*
+- **Carta 4:** *Arriva al **Castello 10** e scambia i ruoli.*
 
 ---
 

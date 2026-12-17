@@ -4,15 +4,15 @@
 > **Ruolo nel corso:** FOGLIA · **Incontro:** Incontro 2 · 14 Dicembre · **Durata:** 50 minuti  
 > **Prerequisiti:** N3 (Officina Materiali Multimodali: Storie Visive e Testi ad Alta Leggibilità)  
 > **Strumenti:** Google Gemini, Google Slides, ARASAAC (`arasaac.org`), Stampante, Plastificatrice e Velcro  
-> **Versione:** v2 — Materiale completo con esempi operativi per l'aula
+> **Versione:** v2 — Materiale completo con esempi operativi multi-ordine (Infanzia, Primaria, Secondaria I grado)
 
 ---
 
 ## 1. Perché questo argomento serve a scuola
 
-Rendi prevedibili le routine quotidiane in sezione e in classe. Offri ai bambini strumenti visivi concreti per riconoscere e regolare le proprie emozioni.
+Rendi prevedibili le routine quotidiane in sezione e in classe. Offri agli alunni strumenti visivi concreti per riconoscere e regolare le proprie emozioni.
 
-I cambi improvvisi di attività e il rumore forte mandano in allarme molti alunni. Le parole dette a voce nei momenti di crisi spariscono in un secondo. Un **supporto visivo stabile** resta sotto gli occhi e guida il ritorno alla calma.
+I cambi improvvisi di attività e il rumore forte mandano in allarme molti bambini e ragazzi. Le parole dette a voce nei momenti di crisi spariscono in un secondo. Un **supporto visivo stabile** resta sotto gli occhi e guida il ritorno alla calma.
 
 Questa dispensa applica le regole **Easy-to-Read**: frasi brevi di 10–15 parole, forma attiva e **parole chiave in grassetto**. Per la stampa usa il font **Lexend** (12–14 pt), allineamento a sinistra e interlinea 1,5.
 
@@ -35,20 +35,22 @@ Questa dispensa applica le regole **Easy-to-Read**: frasi brevi di 10–15 parol
 Il team di sezione prepara in 15 minuti **tre facilitatori visivi coordinati** legati alla passione per i treni e i numeri:
 
 1. **Striscia "Prima → Dopo" con velcro:**
-   - **PRIMA:** `[Icona Tessere Numeri]` *Riordino i numeri da 1 a 5 nella scatola.*
-   - **DOPO:** `[Icona Cerchio + Biglietto]` *Porto il biglietto del giorno sul tappeto del cerchio.*
-2. **Mini Storia Sociale in 1ª persona (4 carte plastificate):**
-   - **Carta 1 (Descrittiva):** *A scuola giochiamo negli angoli e poi ci ritroviamo sul tappeto del cerchio.*
-   - **Carta 2 (Prospettiva):** *La maestra mostra il cartello col numero 3 per avvisare tutti i bambini.*
-   - **Carta 3 (Coaching positivo):** *Quando vedo il numero 3, conto 3-2-1 e metto i numeri nel vagone.*
-   - **Carta 4 (Affermativa):** *Arrivare calmo al cerchio come Capotreno è una cosa sicura e piacevole.*
+   - **PRIMA:** `[ARASAAC: scatola + numeri]` *Riordino i numeri da 1 a 5 nella scatola.*
+   - **DOPO:** `[ARASAAC: cerchio + biglietto]` *Porto il biglietto del giorno sul tappeto del cerchio.*
+2. **Storia Sociale in 1ª persona (6 carte plastificate con parola chiave ARASAAC):**
+   - **Carta 1 (Descrittiva):** *A scuola gioco negli angoli con i numeri e i treni.* (`treno`)
+   - **Carta 2 (Descrittiva):** *Dopo il gioco tutti i bambini vanno sul tappeto del cerchio.* (`cerchio`)
+   - **Carta 3 (Prospettiva):** *La maestra mostra il cartello numero 3 per avvisare tutti con calma.* (`numero tre`)
+   - **Carta 4 (Coaching positivo):** *Quando vedo il numero 3, conto 3-2-1 e metto i numeri nella scatola.* (`riordinare`)
+   - **Carta 5 (Coaching positivo):** *Se il salone è rumoroso, posso chiedere le cuffie alla maestra.* (`cuffie`)
+   - **Carta 6 (Affermativa):** *Arrivare calmo al cerchio come Capotreno è sicuro e piacevole.* (`sorriso`)
 3. **Termometro delle Emozioni a 4 Stazioni + Angolo della Calma:**
    - Se il rumore sale troppo, Edo indica la **Stazione 3 o 4** sul suo termometro.
    - Si sposta per 3 minuti nell'**Angolo della Calma** e sceglie una **carta-scelta** rilassante.
 
 ---
 
-## 3. Concetti chiave operativi
+## 3. Concetti chiave operativi e Bivi Multi-Ordine
 
 ### 3.1 Le 4 frasi della Storia Sociale (Metodo Carol Gray)
 
@@ -82,6 +84,23 @@ Dentro l'angolo appendi un tabellone A4 intitolato: **"Cosa aiuta il mio corpo a
 2. **Carta 2 — Cuffie del silenzio:** *Indossa le cuffie antirumore per abbassare i suoni del salone.*
 3. **Carta 3 — Clessidra e respiro lento:** *Guarda scendere la sabbia della clessidra e soffia piano come una piuma.*
 4. **Carta 4 — Cuscino morbido:** *Stringi forte il cuscino morbido tra le braccia e poi rilascia le spalle.*
+
+### 3.4 Esempi svolti per Primaria (Giulia) e Secondaria di I grado (Sofia)
+
+**A. Caso 3 — Giulia (4ª Primaria, 9 anni · DSA misto e ansia prima dei problemi):**
+- **Striscia da banco `PRIMA → DOPO`:** **PRIMA:** *Copro il foglio e leggo solo il problema numero 1 con la riga guida.* → **DOPO:** *Metto una spunta verde e bevo un sorso d'acqua.*
+- **4 Micro-strategie calme da banco:** (1) *Respiro 4-4* (inspiro contando 4, espiro contando 4); (2) *Riga guida colorata* per isolare una riga; (3) *Cartellino discreto "?"* appoggiato sul banco per chiamare la docente; (4) *Pausa acqua* di 30 secondi.
+
+**B. Bivio Secondaria di I grado — Sofia (2ª Media, 12 anni · Gestione ora di supplenza):**
+- **Promemoria visivo da diario in 5 passi:** (1) *Guardo il nome del docente supplente sulla lavagna*; (2) *Chiedo in silenzio se facciamo esercizi o lettura*; (3) *Apro il quaderno di riserva con la mia scheda pronta*; (4) *Se il brusio sale, indosso i tappi discreti*; (5) *Al suono della campanella riprendo l'orario normale*.
+- **Scala di Autoregolazione "Batteria Smartphone" (4 livelli sobri):**
+
+| Livello Batteria | Segnale percepito | Strategia discreta concordata in classe |
+| :--- | :--- | :--- |
+| **🔋 100% Verde** | Mente lucida, seguo la lezione con calma. | Prendo appunti o seguo la scaletta visiva. |
+| **🔋 60% Giallo** | Inizio a sentire tensione per un imprevisto. | Rileggo i 5 passi sul diario e faccio 3 respiri lenti. |
+| **🪫 30% Arancione** | Il brusio della classe mi blocca la concentrazione. | Metto il cartellino discreto sul banco o uso i tappi. |
+| **🪫 15% Rosso** | Sovraccarico forte: ho bisogno di ricaricare subito. | Uso il pass concordato per 5 minuti nello spazio tranquillo. |
 
 ### 📊 Perché questo metodo funziona (Evidenze scientifiche di efficacia)
 
@@ -158,6 +177,17 @@ Organizza il risultato in una tabella pronta da copiare su Google Slides con 3 c
 Numero Carta | Testo esatto in Lexend | Parola precisa da cercare su arasaac.org.
 ```
 
+### Esempio di Output del Prompt Chaining (Storia Sociale di Edo pronta per Slides)
+
+| Numero Carta | Testo esatto in Lexend (≤ 9 parole) | Parola da cercare su `arasaac.org` |
+| :--- | :--- | :--- |
+| **Carta 1** | Io gioco con i **numeri** e i **treni**. | `treno` |
+| **Carta 2** | Poi tutti i bambini vanno sul **tappeto**. | `cerchio` |
+| **Carta 3** | La maestra mostra il cartello **numero 3**. | `tre` |
+| **Carta 4** | Io conto **3-2-1** e ripongo i numeri. | `riordinare` |
+| **Carta 5** | Se sento rumore, chiedo le **cuffie**. | `cuffie` |
+| **Carta 6** | Arrivo calmo al cerchio e sono **al sicuro**. | `contento` |
+
 ---
 
 ## 6. Laboratorio pratico passo-passo a 3 livelli (50 minuti) e Raccordo
@@ -185,7 +215,7 @@ Numero Carta | Testo esatto in Lexend | Parola precisa da cercare su arasaac.org
 
 ## 7. Checklist di verifica finale
 
-- [ ] La Storia Sociale è scritta in **prima persona** con frasi letterali di massimo 10–12 parole.
+- [ ] La Storia Sociale è scritta in **prima persona** con 6 carte letterali di massimo 10–12 parole.
 - [ ] Le frasi descrittive e affermative superano in numero le indicazioni di azione (**coaching positivo**).
 - [ ] Ho preparato la striscia **Prima → Dopo** con due soli passaggi visivi immediati.
 - [ ] Il **Termometro delle Emozioni a 4 Stazioni** usa un tema motivante e rispettoso dell'età.
